@@ -24,10 +24,12 @@ export default async function Page() {
     title: p.title,
     tagline: p.tags[0] || 'PROJECT',
     category: p.tags[0] || 'Other',
+    tags: p.tags,
     description: p.description,
     role: 'Creator',
     year: new Date(p.createdAt).getFullYear().toString(),
     approach: p.link || 'No link provided',
+    link: p.link || '',
     image: p.imageUrl || '/placeholder.svg'
   }))
 

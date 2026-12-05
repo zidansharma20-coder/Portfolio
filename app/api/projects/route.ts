@@ -53,7 +53,6 @@ export async function PUT(request: Request) {
       data: updateData
     })
     revalidatePath('/')
-    revalidatePath(`/work/${id}`)
     return NextResponse.json({ project })
   } catch (error) {
     return NextResponse.json({ error: "Failed to update project" }, { status: 500 })
