@@ -2,6 +2,7 @@ import { SiteNav } from '@/components/site-nav'
 import { Hero } from '@/components/hero'
 import { About } from '@/components/about'
 import { Experience } from '@/components/experience'
+import { Brands } from '@/components/brands'
 import { Work } from '@/components/work'
 import { Stats } from '@/components/stats'
 import { Process } from '@/components/process'
@@ -13,9 +14,10 @@ export const dynamic = 'force-dynamic'
 export const revalidate = 0
 
 export default async function Page() {
-  const [dbProjects, dbExperiences, profile] = await Promise.all([
+  const [dbProjects, dbExperiences, dbBrands, profile] = await Promise.all([
     prisma.project.findMany({ orderBy: { order: 'asc' } }),
     prisma.experience.findMany({ orderBy: { order: 'asc' } }),
+    prisma.brand.findMany({ orderBy: { order: 'asc' } }),
     prisma.profile.findFirst(),
   ])
 
@@ -41,6 +43,12 @@ export default async function Page() {
     description: e.description,
   }))
 
+  const mappedBrands = dbBrands.map(b => ({
+    id: b.id,
+    name: b.name,
+    logoUrl: b.logoUrl,
+  }))
+
   return (
     <>
       <SiteNav />
@@ -48,6 +56,7 @@ export default async function Page() {
         <Hero profile={profile} />
         <About profile={profile} />
         <Experience items={mappedExperiences} />
+        <Brands items={mappedBrands} />
         <Work initialProjects={mappedProjects} />
         <Stats />
         <Process />

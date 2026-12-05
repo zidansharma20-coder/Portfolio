@@ -20,6 +20,7 @@ export default async function AdminLayout({
             <Link href="/admin/profile" className="px-3 py-2 rounded-md hover:bg-neutral-800 transition">Profile & Bio</Link>
             <Link href="/admin/projects" className="px-3 py-2 rounded-md hover:bg-neutral-800 transition">Projects</Link>
             <Link href="/admin/experience" className="px-3 py-2 rounded-md hover:bg-neutral-800 transition">Experience</Link>
+            <Link href="/admin/brands" className="px-3 py-2 rounded-md hover:bg-neutral-800 transition">Brands</Link>
           </nav>
           <div className="mt-auto">
             <Link href="/" className="px-3 py-2 rounded-md hover:bg-neutral-800 transition block text-neutral-400">← Back to Site</Link>

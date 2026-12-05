@@ -95,15 +95,30 @@
   .img-reveal.is-visible {
     clip-path: inset(0 0 0% 0);
   }
+
+  @keyframes brands-marquee {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+
+  .animate-brands-marquee {
+    animation: brands-marquee 28s linear infinite;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .reveal,
-  .img-reveal {
+  .img-reveal,
+  .animate-brands-marquee {
     opacity: 1;
     transform: none;
     clip-path: none;
     transition: none;
+    animation: none;
   }
 
   html {

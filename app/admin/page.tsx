@@ -37,6 +37,14 @@ export default async function AdminDashboard() {
             Manage Experience
           </a>
         </div>
+
+        <div className="bg-neutral-900 border border-neutral-800 p-6 rounded-xl">
+          <h2 className="text-xl font-semibold mb-2">Brands</h2>
+          <p className="text-neutral-400 mb-4 text-sm">Upload and order brand logos for the carousel.</p>
+          <a href="/admin/brands" className="inline-block bg-white text-black font-medium px-4 py-2 rounded-md hover:bg-neutral-200 transition">
+            Manage Brands
+          </a>
+        </div>
       </div>
     </div>
   )

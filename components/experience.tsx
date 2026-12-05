@@ -12,7 +12,7 @@ export function Experience({ items = [] }: { items?: ExperienceItem[] }) {
   return (
     <section id="experience" className="mx-auto max-w-7xl px-4 py-20 md:px-8 md:py-28">
       <Reveal>
-        <h2 className="text-xs font-medium uppercase tracking-widest text-foreground">
+        <h2 className="text-balance text-3xl font-bold tracking-tight text-foreground md:text-5xl">
           Experience
         </h2>
       </Reveal>
