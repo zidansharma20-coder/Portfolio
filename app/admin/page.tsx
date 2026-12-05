@@ -29,6 +29,14 @@ export default async function AdminDashboard() {
             Manage Projects
           </a>
         </div>
+
+        <div className="bg-neutral-900 border border-neutral-800 p-6 rounded-xl">
+          <h2 className="text-xl font-semibold mb-2">Experience</h2>
+          <p className="text-neutral-400 mb-4 text-sm">Manage your roles, companies, and career timeline.</p>
+          <a href="/admin/experience" className="inline-block bg-white text-black font-medium px-4 py-2 rounded-md hover:bg-neutral-200 transition">
+            Manage Experience
+          </a>
+        </div>
       </div>
     </div>
   )

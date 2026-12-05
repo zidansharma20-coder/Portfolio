@@ -10,75 +10,78 @@ const highlights = [
 ]
 
 export function About({ profile }: { profile: any }) {
-  // Ensure we only use the profile image if it's a valid string, otherwise strictly use the local image
-  const profileImg = (profile?.profileImage && profile.profileImage.trim() !== "" && profile.profileImage !== "null") 
-    ? profile.profileImage 
-    : "/images/zidan-portrait.jpg";
+  const profileImg =
+    profile?.profileImage && profile.profileImage.trim() !== '' && profile.profileImage !== 'null'
+      ? profile.profileImage
+      : '/images/zidan-portrait.jpg'
 
-  const name = profile?.name?.trim() ? profile.name : "Zidan Sharma";
-  const role = profile?.role?.trim() ? profile.role : "Visualizer / Visual Designer";
+  const name = profile?.name?.trim() ? profile.name : 'Zidan Sharma'
+  const role = profile?.role?.trim() ? profile.role : 'Visualizer / Visual Designer'
 
   return (
-    <section id="about" className="mx-auto max-w-7xl px-4 py-24 md:px-8 md:py-32">
+    <section id="about" className="mx-auto max-w-7xl px-4 py-14 md:px-8 md:py-20">
       <Reveal>
-        <p className="mb-4 inline-flex items-center gap-2 rounded-full bg-secondary px-4 py-2 text-xs font-medium uppercase tracking-widest text-muted-foreground">
-          <span className="size-1.5 rounded-full bg-accent" />
-          About Me
-        </p>
-        <h2 className="text-balance text-4xl font-bold tracking-tight md:text-6xl">
-          Behind <span className="font-serif font-normal italic">the visuals</span>
-        </h2>
-      </Reveal>
-
-      <div className="mt-14 grid gap-10 lg:grid-cols-2 lg:gap-16">
-        <Reveal>
-          <figure className="relative aspect-[5/6] overflow-hidden rounded-3xl bg-neutral-900">
-            <Image
-              src={profileImg}
-              alt={`Editorial portrait of ${name}`}
-              fill
-              sizes="(max-width: 1024px) 100vw, 50vw"
-              className="object-cover"
-              unoptimized
-            />
-            <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-6 pt-16">
-              <p className="text-2xl font-bold text-white">{name}</p>
-              <p className="text-sm text-white/80">{role}</p>
-            </figcaption>
-          </figure>
-        </Reveal>
-
-        <div className="flex flex-col justify-center gap-8">
-          <Reveal delay={100}>
-            <p className="text-pretty text-xl leading-relaxed md:text-2xl">
-              I&apos;m {profile?.name?.split(' ')[0] || 'Zidan'}, a {profile?.role || 'Visualizer'} focused on turning ideas into visuals that communicate, connect and
-              leave an impression.
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <p className="mb-3 inline-flex items-center gap-2 rounded-full bg-secondary px-3.5 py-1.5 text-xs font-medium uppercase tracking-widest text-muted-foreground">
+              <span className="size-1.5 rounded-full bg-accent" />
+              About Me
             </p>
-            <p className="mt-4 text-pretty leading-relaxed text-muted-foreground whitespace-pre-wrap">
-              {profile?.aboutText || 'My work combines composition, storytelling, design thinking and visual experimentation to create work that feels intentional and memorable.'}
-            </p>
-          </Reveal>
-
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-            {highlights.map((item, i) => (
-              <Reveal key={item.label} delay={150 + i * 80}>
-                <div className="flex items-center gap-3 rounded-2xl bg-card p-4 shadow-sm">
-                  <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-accent/10 text-accent">
-                    <item.icon className="size-5" />
-                  </span>
-                  <span className="font-medium">{item.label}</span>
-                </div>
-              </Reveal>
-            ))}
+            <h2 className="text-balance text-3xl font-bold tracking-tight md:text-5xl">
+              Behind <span className="font-serif font-normal italic">the visuals</span>
+            </h2>
           </div>
 
-          <Reveal delay={400}>
-            <blockquote className="border-l-2 border-accent pl-5 font-serif text-2xl italic text-muted-foreground">
-              &ldquo;Every visual should earn its attention.&rdquo;
-            </blockquote>
-          </Reveal>
+          <blockquote className="hidden border-l-2 border-accent pl-4 font-serif text-xl italic text-muted-foreground lg:block">
+            &ldquo;Every visual should earn its attention.&rdquo;
+          </blockquote>
         </div>
-      </div>
+      </Reveal>
+
+      <Reveal delay={100}>
+        <div className="mt-8 rounded-3xl border border-border/70 bg-card p-5 shadow-sm sm:p-7">
+          <div className="flex flex-col gap-6 md:flex-row md:items-center md:gap-8">
+            <figure className="flex shrink-0 items-center gap-4 md:flex-col md:items-start md:gap-3">
+              <div className="relative h-24 w-20 overflow-hidden rounded-2xl bg-neutral-900 sm:h-32 sm:w-28 md:h-36 md:w-32">
+                <Image
+                  src={profileImg}
+                  alt={`Portrait of ${name}`}
+                  fill
+                  sizes="128px"
+                  className="object-cover"
+                  unoptimized
+                />
+              </div>
+              <figcaption>
+                <p className="text-base font-bold leading-tight text-foreground">{name}</p>
+                <p className="mt-0.5 text-xs text-muted-foreground">{role}</p>
+              </figcaption>
+            </figure>
+
+            <div className="flex flex-1 flex-col gap-4">
+              <p className="text-pretty text-lg font-medium leading-snug text-foreground md:text-xl">
+                I&apos;m {profile?.name?.split(' ')[0] || 'Zidan'}, a {role} focused on turning ideas into visuals that communicate, connect and leave an impression.
+              </p>
+              <p className="text-pretty text-sm leading-relaxed text-muted-foreground whitespace-pre-wrap md:text-base">
+                {profile?.aboutText ||
+                  'My work combines composition, storytelling, design thinking and visual experimentation to create work that feels intentional and memorable.'}
+              </p>
+
+              <div className="flex flex-wrap gap-2 pt-1">
+                {highlights.map((item) => (
+                  <div
+                    key={item.label}
+                    className="inline-flex items-center gap-2 rounded-full bg-secondary px-3.5 py-1.5 text-xs font-medium text-foreground"
+                  >
+                    <item.icon className="size-3.5 text-accent" />
+                    <span>{item.label}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </Reveal>
     </section>
   )
 }
