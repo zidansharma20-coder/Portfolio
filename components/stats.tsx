@@ -3,7 +3,14 @@
 import { useEffect, useRef, useState } from 'react'
 import { Reveal } from '@/components/reveal'
 
-const stats = [
+export type StatItem = {
+  id?: string
+  target: number
+  suffix: string
+  label: string
+}
+
+const defaultStats: StatItem[] = [
   { target: 50, suffix: '+', label: 'Visual Projects' },
   { target: 25, suffix: '+', label: 'Creative Collaborations' },
   { target: 10, suffix: '+', label: 'Brands & Campaigns' },
@@ -57,9 +64,11 @@ function AnimatedCounter({
   )
 }
 
-export function Stats() {
+export function Stats({ items = [] }: { items?: StatItem[] }) {
   const sectionRef = useRef<HTMLElement>(null)
   const [hasEntered, setHasEntered] = useState(false)
+
+  const stats = items.length > 0 ? items : defaultStats
 
   useEffect(() => {
     const el = sectionRef.current
@@ -87,7 +96,7 @@ export function Stats() {
     >
       <div className="mx-auto grid max-w-7xl grid-cols-2 gap-x-6 gap-y-12 px-4 md:grid-cols-4 md:px-8">
         {stats.map((stat, i) => (
-          <Reveal key={stat.label} delay={i * 90} className="text-center">
+          <Reveal key={stat.id || stat.label} delay={i * 90} className="text-center">
             <p className="text-6xl font-bold tracking-tight md:text-7xl lg:text-8xl">
               <AnimatedCounter
                 target={stat.target}

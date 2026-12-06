@@ -12,10 +12,11 @@ export const dynamic = 'force-dynamic'
 export const revalidate = 0
 
 export default async function Page() {
-  const [dbProjects, dbExperiences, dbBrands, profile] = await Promise.all([
+  const [dbProjects, dbExperiences, dbBrands, dbStats, profile] = await Promise.all([
     prisma.project.findMany({ orderBy: { order: 'asc' } }),
     prisma.experience.findMany({ orderBy: { order: 'asc' } }),
     prisma.brand.findMany({ orderBy: { order: 'asc' } }),
+    prisma.stat.findMany({ orderBy: { order: 'asc' } }),
     prisma.profile.findFirst(),
   ])
 
@@ -27,7 +28,7 @@ export default async function Page() {
     tags: p.tags,
     description: p.description,
     role: 'Creator',
-    year: new Date(p.createdAt).getFullYear().toString(),
+    year: p.year?.trim() || new Date(p.createdAt).getFullYear().toString(),
     approach: p.link || 'No link provided',
     link: p.link || '',
     image: p.imageUrl || '/placeholder.svg',
@@ -47,6 +48,13 @@ export default async function Page() {
     logoUrl: b.logoUrl,
   }))
 
+  const mappedStats = dbStats.map(s => ({
+    id: s.id,
+    target: s.target,
+    suffix: s.suffix,
+    label: s.label,
+  }))
+
   return (
     <>
       <main>
@@ -54,7 +62,7 @@ export default async function Page() {
         <Experience items={mappedExperiences} />
         <Brands items={mappedBrands} />
         <Work initialProjects={mappedProjects} />
-        <Stats />
+        <Stats items={mappedStats} />
         <Process />
         <ContactCta profile={profile} />
       </main>

@@ -34,7 +34,7 @@ export function Hero({ profile }: { profile: any }) {
         : '/images/zidan-portrait.jpg'
 
   const name = profile?.name?.trim() ? profile.name : 'Zidan Sharma'
-  const role = profile?.role?.trim() ? profile.role : 'Visualizer / Visual Designer'
+  const role = profile?.role?.trim() ? profile.role.split('/')[0].trim() : 'Visualizer'
 
   return (
     <section id="home" className="relative overflow-hidden bg-black">
@@ -70,8 +70,8 @@ export function Hero({ profile }: { profile: any }) {
                 <h1 className="text-4xl font-bold uppercase leading-[0.98] tracking-tight text-white sm:text-5xl md:text-6xl">
                   {name}
                 </h1>
-                <p className="mt-2 font-serif text-xl italic text-white/80 sm:text-2xl">
-                  [{role}]
+                <p className="mt-2 font-sans text-lg font-normal not-italic text-white/80 sm:text-xl">
+                  {role}
                 </p>
               </div>
             </Reveal>

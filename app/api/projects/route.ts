@@ -29,6 +29,7 @@ export async function POST(request: Request) {
         link: data.link,
         repoUrl: data.repoUrl,
         tags: data.tags || [],
+        year: data.year || new Date().getFullYear().toString(),
         order: data.order || 0
       }
     })

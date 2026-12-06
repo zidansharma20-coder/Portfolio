@@ -22,10 +22,10 @@ export function ContactCta({ profile }: { profile: any }) {
         <Reveal delay={220}>
           <a
             href={`mailto:${email}`}
-            className="group mt-10 inline-flex items-center gap-3 rounded-full bg-accent px-8 py-5 text-base font-medium text-accent-foreground transition-transform hover:scale-[1.03]"
+            className="group mt-8 inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-xs font-medium uppercase tracking-wider text-black transition-transform hover:scale-[1.03]"
           >
             Start a Conversation
-            <ArrowUpRight className="size-5 transition-transform group-hover:rotate-45" />
+            <ArrowUpRight className="size-3.5 transition-transform group-hover:rotate-45" />
           </a>
         </Reveal>
       </div>

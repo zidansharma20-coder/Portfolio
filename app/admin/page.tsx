@@ -45,6 +45,14 @@ export default async function AdminDashboard() {
             Manage Brands
           </a>
         </div>
+
+        <div className="bg-neutral-900 border border-neutral-800 p-6 rounded-xl">
+          <h2 className="text-xl font-semibold mb-2">Stats</h2>
+          <p className="text-neutral-400 mb-4 text-sm">Edit the counter numbers and titles shown on the homepage.</p>
+          <a href="/admin/stats" className="inline-block bg-white text-black font-medium px-4 py-2 rounded-md hover:bg-neutral-200 transition">
+            Manage Stats
+          </a>
+        </div>
       </div>
     </div>
   )

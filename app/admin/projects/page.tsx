@@ -12,6 +12,7 @@ type Project = {
   link: string | null
   repoUrl: string | null
   tags: string[]
+  year: string | null
   order: number
 }
 
@@ -27,6 +28,7 @@ export default function ProjectsPage() {
     link: "",
     repoUrl: "",
     tags: [],
+    year: new Date().getFullYear().toString(),
     order: 0
   })
 
@@ -81,7 +83,7 @@ export default function ProjectsPage() {
 
       setIsEditing(null)
       setFormData({
-        title: "", description: "", imageUrl: "", link: "", repoUrl: "", tags: [], order: 0
+        title: "", description: "", imageUrl: "", link: "", repoUrl: "", tags: [], year: new Date().getFullYear().toString(), order: 0
       })
       fetchProjects()
     } catch (err) {
@@ -139,15 +141,27 @@ export default function ProjectsPage() {
             />
           </div>
 
-          <div>
-            <label className="block text-sm font-medium text-neutral-400 mb-1">Behance Link</label>
-            <input
-              type="url"
-              placeholder="https://www.behance.net/gallery/..."
-              className="w-full bg-neutral-950 border border-neutral-800 rounded-md p-3 text-white focus:outline-none focus:border-neutral-500"
-              value={formData.link || ""}
-              onChange={e => setFormData({ ...formData, link: e.target.value })}
-            />
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label className="block text-sm font-medium text-neutral-400 mb-1">Behance Link</label>
+              <input
+                type="url"
+                placeholder="https://www.behance.net/gallery/..."
+                className="w-full bg-neutral-950 border border-neutral-800 rounded-md p-3 text-white focus:outline-none focus:border-neutral-500"
+                value={formData.link || ""}
+                onChange={e => setFormData({ ...formData, link: e.target.value })}
+              />
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-neutral-400 mb-1">Year</label>
+              <input
+                type="text"
+                placeholder="e.g. 2024"
+                className="w-full bg-neutral-950 border border-neutral-800 rounded-md p-3 text-white focus:outline-none focus:border-neutral-500"
+                value={formData.year || ""}
+                onChange={e => setFormData({ ...formData, year: e.target.value })}
+              />
+            </div>
           </div>
           
           <div>
