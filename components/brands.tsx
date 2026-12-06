@@ -34,11 +34,11 @@ export function Brands({ items = [] }: { items?: BrandItem[] }) {
               className="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 bg-gradient-to-l from-background to-transparent md:w-24"
             />
 
-            <div className="animate-brands-marquee flex w-max items-center gap-10 hover:[animation-play-state:paused] md:gap-14">
+            <div className="animate-brands-marquee flex w-max items-center gap-6 hover:[animation-play-state:paused]">
               {track.map((brand, idx) => (
                 <div
                   key={`${brand.id}-${idx}`}
-                  className="group relative h-14 w-36 shrink-0 md:h-16 md:w-44"
+                  className="group relative h-20 w-44 shrink-0 overflow-hidden rounded-2xl border border-border/70 bg-card shadow-xs transition-all duration-300 hover:border-border hover:shadow-sm"
                   title={brand.name}
                 >
                   <Image
@@ -46,7 +46,7 @@ export function Brands({ items = [] }: { items?: BrandItem[] }) {
                     alt={brand.name}
                     fill
                     sizes="176px"
-                    className="object-contain transition-transform duration-300 ease-out group-hover:scale-110"
+                    className="object-cover transition-transform duration-300 ease-out group-hover:scale-110"
                     unoptimized
                   />
                 </div>
