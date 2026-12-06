@@ -1,13 +1,11 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import Image from 'next/image'
-import { ArrowUpRight, Menu, X } from 'lucide-react'
+import { Menu, X } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 const links = [
   { label: 'Home', href: '#home' },
-  { label: 'About', href: '#about' },
   { label: 'Experience', href: '#experience' },
   { label: 'Work', href: '#work' },
   { label: 'Contact', href: '#contact' },
@@ -35,21 +33,12 @@ export function SiteNav() {
   }, [])
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 bg-background/80 backdrop-blur-md">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 md:px-8">
-        <a href="#home" className="flex items-center gap-3" aria-label="Zidan Sharma — home">
-          <Image
-            src="/images/zidan-portrait.jpg"
-            alt=""
-            width={40}
-            height={40}
-            className="size-10 rounded-full border border-border object-cover"
-            unoptimized
-          />
-          <span className="font-serif text-2xl italic tracking-tight">Zidan Sharma</span>
-        </a>
-
-        <nav className="hidden items-center gap-1 rounded-full bg-secondary p-1.5 lg:flex" aria-label="Main">
+    <header className="absolute inset-x-0 top-0 z-30">
+      <div className="mx-auto flex max-w-7xl items-center justify-end px-4 py-5 md:justify-center md:px-8">
+        <nav
+          className="hidden items-center gap-1 rounded-full border border-white/15 bg-black/55 p-1.5 backdrop-blur-md lg:flex"
+          aria-label="Main"
+        >
           {links.map((link) => (
             <a
               key={link.href}
@@ -57,8 +46,8 @@ export function SiteNav() {
               className={cn(
                 'rounded-full px-4 py-2 text-sm transition-colors',
                 active === link.href.slice(1)
-                  ? 'bg-card text-foreground shadow-sm'
-                  : 'text-muted-foreground hover:text-foreground',
+                  ? 'bg-white text-black shadow-sm'
+                  : 'text-white/80 hover:text-white',
               )}
             >
               {link.label}
@@ -66,31 +55,22 @@ export function SiteNav() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-2">
-          <a
-            href="#contact"
-            className="group hidden items-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-medium text-primary-foreground transition-transform hover:scale-[1.03] sm:inline-flex"
-          >
-            Let&apos;s Work Together
-            <span className="flex size-6 items-center justify-center rounded-full bg-primary-foreground text-primary transition-transform group-hover:rotate-45">
-              <ArrowUpRight className="size-3.5" />
-            </span>
-          </a>
-
-          <button
-            type="button"
-            onClick={() => setOpen((v) => !v)}
-            className="flex size-10 items-center justify-center rounded-full bg-secondary lg:hidden"
-            aria-expanded={open}
-            aria-label={open ? 'Close menu' : 'Open menu'}
-          >
-            {open ? <X className="size-5" /> : <Menu className="size-5" />}
-          </button>
-        </div>
+        <button
+          type="button"
+          onClick={() => setOpen((v) => !v)}
+          className="flex size-10 items-center justify-center rounded-full border border-white/20 bg-black/60 text-white backdrop-blur-md lg:hidden"
+          aria-expanded={open}
+          aria-label={open ? 'Close menu' : 'Open menu'}
+        >
+          {open ? <X className="size-5" /> : <Menu className="size-5" />}
+        </button>
       </div>
 
       {open && (
-        <nav className="border-t border-border bg-background px-4 pb-6 pt-2 lg:hidden" aria-label="Mobile">
+        <nav
+          className="mx-4 rounded-2xl border border-white/15 bg-black/90 px-4 pb-4 pt-2 backdrop-blur-md lg:hidden"
+          aria-label="Mobile"
+        >
           <ul className="flex flex-col">
             {links.map((link) => (
               <li key={link.href}>
@@ -98,8 +78,10 @@ export function SiteNav() {
                   href={link.href}
                   onClick={() => setOpen(false)}
                   className={cn(
-                    'block rounded-xl px-4 py-3 text-lg',
-                    active === link.href.slice(1) ? 'bg-secondary font-medium' : 'text-muted-foreground',
+                    'block rounded-xl px-4 py-3 text-base',
+                    active === link.href.slice(1)
+                      ? 'bg-white font-medium text-black'
+                      : 'text-white/80 hover:text-white',
                   )}
                 >
                   {link.label}
@@ -107,14 +89,6 @@ export function SiteNav() {
               </li>
             ))}
           </ul>
-          <a
-            href="#contact"
-            onClick={() => setOpen(false)}
-            className="mt-3 inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-medium text-primary-foreground"
-          >
-            Let&apos;s Work Together
-            <ArrowUpRight className="size-4" />
-          </a>
         </nav>
       )}
     </header>

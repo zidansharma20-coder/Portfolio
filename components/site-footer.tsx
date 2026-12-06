@@ -1,14 +1,16 @@
 import type { ReactNode } from 'react'
+import { Mail } from 'lucide-react'
 
 const navLinks = [
   { label: 'Home', href: '#home' },
-  { label: 'About', href: '#about' },
-  { label: 'Services', href: '#services' },
+  { label: 'Experience', href: '#experience' },
   { label: 'Work', href: '#work' },
   { label: 'Contact', href: '#contact' },
 ]
 
 export function SiteFooter({ profile }: { profile: any }) {
+  const email = profile?.email || 'hello@zidansharma.com'
+
   // Build dynamic socials list
   const socials: { label: string; href: string; icon: ReactNode }[] = []
   
@@ -85,24 +87,33 @@ export function SiteFooter({ profile }: { profile: any }) {
             </ul>
           </nav>
 
-          <ul className="flex flex-wrap gap-x-6 gap-y-2">
-            {socials.map((social) => (
-              <li key={social.label}>
-                <a
-                  href={social.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group flex items-center gap-2 text-sm text-muted-foreground transition-all hover:text-foreground hover:-translate-y-0.5"
-                  aria-label={social.label}
-                >
-                  <span className="text-muted-foreground/60 transition-colors group-hover:text-foreground">
-                    {social.icon}
-                  </span>
-                  {social.label}
-                </a>
-              </li>
-            ))}
-          </ul>
+          <div className="flex flex-col items-start gap-3 md:items-end">
+            <a
+              href={`mailto:${email}`}
+              className="inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
+            >
+              <Mail className="size-4" />
+              {email}
+            </a>
+            <ul className="flex flex-wrap gap-x-6 gap-y-2">
+              {socials.map((social) => (
+                <li key={social.label}>
+                  <a
+                    href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group flex items-center gap-2 text-sm text-muted-foreground transition-all hover:text-foreground hover:-translate-y-0.5"
+                    aria-label={social.label}
+                  >
+                    <span className="text-muted-foreground/60 transition-colors group-hover:text-foreground">
+                      {social.icon}
+                    </span>
+                    {social.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
 
         <p className="text-sm text-muted-foreground">© 2026 Zidan Sharma. All rights reserved.</p>

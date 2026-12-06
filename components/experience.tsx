@@ -10,20 +10,20 @@ export type ExperienceItem = {
 
 export function Experience({ items = [] }: { items?: ExperienceItem[] }) {
   return (
-    <section id="experience" className="mx-auto max-w-7xl px-4 py-20 md:px-8 md:py-28">
+    <section id="experience" className="mx-auto max-w-7xl px-4 py-12 md:px-8 md:py-16">
       <Reveal>
         <h2 className="text-balance text-3xl font-bold tracking-tight text-foreground md:text-5xl">
-          Experience
+          Work <span className="font-serif font-normal italic">Experience</span>
         </h2>
       </Reveal>
 
       <Reveal delay={100}>
         {items.length === 0 ? (
-          <div className="mt-8 border-y border-border py-12 text-sm text-muted-foreground">
+          <div className="mt-6 border-y border-border py-10 text-sm text-muted-foreground">
             No experience entries added yet. Add roles from the admin dashboard.
           </div>
         ) : (
-          <div className="mt-8 border-b border-border">
+          <div className="mt-6 border-b border-border">
             {items.map((item) => (
               <article
                 key={item.id}

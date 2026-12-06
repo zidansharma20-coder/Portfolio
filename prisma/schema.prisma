@@ -18,9 +18,10 @@ model Profile {
   name         String?
   role         String?
   bio          String?
-  profileImage String?
-  heroImage    String?
-  aboutText    String?
+  profileImage      String?
+  heroImage         String?
+  heroImagePosition String?
+  aboutText         String?
   email        String?
   linkedin     String?
   instagram    String?

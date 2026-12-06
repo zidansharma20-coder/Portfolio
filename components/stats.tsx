@@ -1,20 +1,100 @@
+'use client'
+
+import { useEffect, useRef, useState } from 'react'
 import { Reveal } from '@/components/reveal'
 
-// Replace these values with real numbers as needed.
 const stats = [
-  { value: '50+', label: 'Visual Projects' },
-  { value: '25+', label: 'Creative Collaborations' },
-  { value: '10+', label: 'Brands & Campaigns' },
-  { value: '5+', label: 'Years Exploring Visuals' },
+  { target: 50, suffix: '+', label: 'Visual Projects' },
+  { target: 25, suffix: '+', label: 'Creative Collaborations' },
+  { target: 10, suffix: '+', label: 'Brands & Campaigns' },
+  { target: 5, suffix: '+', label: 'Years Exploring Visuals' },
 ]
 
-export function Stats() {
+function AnimatedCounter({
+  target,
+  suffix,
+  active,
+}: {
+  target: number
+  suffix: string
+  active: boolean
+}) {
+  const [count, setCount] = useState(0)
+
+  useEffect(() => {
+    if (!active) return
+
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (prefersReducedMotion) {
+      setCount(target)
+      return
+    }
+
+    const duration = 1400
+    const start = performance.now()
+    let rafId = 0
+
+    const tick = (now: number) => {
+      const elapsed = now - start
+      const progress = Math.min(elapsed / duration, 1)
+      const eased = 1 - Math.pow(1 - progress, 3)
+      setCount(Math.round(eased * target))
+
+      if (progress < 1) {
+        rafId = requestAnimationFrame(tick)
+      }
+    }
+
+    rafId = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(rafId)
+  }, [active, target])
+
   return (
-    <section className="bg-primary py-20 text-primary-foreground md:py-28" aria-label="Statistics">
+    <span className="tabular-nums">
+      {count}
+      {suffix}
+    </span>
+  )
+}
+
+export function Stats() {
+  const sectionRef = useRef<HTMLElement>(null)
+  const [hasEntered, setHasEntered] = useState(false)
+
+  useEffect(() => {
+    const el = sectionRef.current
+    if (!el) return
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setHasEntered(true)
+          observer.disconnect()
+        }
+      },
+      { threshold: 0.25 },
+    )
+
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [])
+
+  return (
+    <section
+      ref={sectionRef}
+      className="bg-primary py-12 text-primary-foreground md:py-16"
+      aria-label="Statistics"
+    >
       <div className="mx-auto grid max-w-7xl grid-cols-2 gap-x-6 gap-y-12 px-4 md:grid-cols-4 md:px-8">
         {stats.map((stat, i) => (
           <Reveal key={stat.label} delay={i * 90} className="text-center">
-            <p className="text-6xl font-bold tracking-tight md:text-7xl lg:text-8xl">{stat.value}</p>
+            <p className="text-6xl font-bold tracking-tight md:text-7xl lg:text-8xl">
+              <AnimatedCounter
+                target={stat.target}
+                suffix={stat.suffix}
+                active={hasEntered}
+              />
+            </p>
             <p className="mt-3 text-sm text-primary-foreground/70 md:text-base">{stat.label}</p>
           </Reveal>
         ))}

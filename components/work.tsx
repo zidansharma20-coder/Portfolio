@@ -1,6 +1,5 @@
 'use client'
 
-import { useState } from 'react'
 import Image from 'next/image'
 import { Reveal } from '@/components/reveal'
 
@@ -19,67 +18,29 @@ export type Project = {
 }
 
 export function Work({ initialProjects = [] }: { initialProjects?: Project[] }) {
-  const [filter, setFilter] = useState('All')
-
-  const uniqueCategories = Array.from(new Set(initialProjects.map(p => p.category)))
-  const categories = ['All', ...uniqueCategories]
-
-  const visible =
-    filter === 'All'
-      ? initialProjects
-      : initialProjects.filter(p => p.category === filter)
-
   return (
-    <section id="work" className="mx-auto max-w-7xl px-4 py-24 md:px-8 md:py-32">
+    <section id="work" className="mx-auto max-w-7xl px-4 py-12 md:px-8 md:py-16">
       <Reveal>
         <div className="flex items-baseline justify-between gap-4">
-          <h2 className="text-3xl font-semibold uppercase tracking-tight text-foreground md:text-5xl">
-            Selected Works
+          <h2 className="text-balance text-3xl font-bold tracking-tight text-foreground md:text-5xl">
+            Selected <span className="font-serif font-normal italic">Works</span>
           </h2>
           <span className="text-3xl font-medium tabular-nums tracking-tight text-foreground md:text-5xl">
-            {String(visible.length).padStart(2, '0')}
+            {String(initialProjects.length).padStart(2, '0')}
           </span>
         </div>
       </Reveal>
 
-      {categories.length > 1 && (
-        <Reveal delay={80}>
-          <div
-            className="mt-6 flex flex-wrap gap-2"
-            role="group"
-            aria-label="Filter projects by category"
-          >
-            {categories.map(cat => (
-              <button
-                key={cat}
-                type="button"
-                onClick={() => setFilter(cat)}
-                aria-pressed={filter === cat}
-                className={
-                  filter === cat
-                    ? 'rounded-full bg-primary px-4 py-1.5 text-xs font-medium uppercase tracking-wider text-primary-foreground transition-colors'
-                    : 'rounded-full bg-secondary px-4 py-1.5 text-xs font-medium uppercase tracking-wider text-muted-foreground transition-colors hover:text-foreground'
-                }
-              >
-                {cat}
-              </button>
-            ))}
-          </div>
-        </Reveal>
-      )}
-
-      <Reveal delay={140}>
-        {visible.length === 0 ? (
-          <div className="mt-6 border-y border-border py-20 text-center text-muted-foreground">
-            No projects in this category.
+      <Reveal delay={100}>
+        {initialProjects.length === 0 ? (
+          <div className="mt-6 border-y border-border py-16 text-center text-muted-foreground">
+            No projects added yet.
           </div>
         ) : (
           <div className="mt-6 grid grid-cols-1 border-t border-border sm:grid-cols-2 lg:grid-cols-4">
-            {visible.map((project, idx) => {
+            {initialProjects.map((project, idx) => {
               const tagsLabel =
-                project.tags && project.tags.length > 0
-                  ? project.tags.join(', ')
-                  : project.category
+                project.tags && project.tags.length > 0 ? project.tags.join(', ') : ''
               const subtitle = project.description?.trim()
                 ? project.description
                 : project.category
@@ -101,9 +62,13 @@ export function Work({ initialProjects = [] }: { initialProjects?: Project[] }) 
                 <>
                   {/* Top metadata bar */}
                   <div className="flex items-center justify-between gap-3 border-b border-border px-3 py-2.5">
-                    <span className="truncate text-xs font-medium text-foreground">
-                      {tagsLabel}
-                    </span>
+                    {tagsLabel ? (
+                      <span className="truncate text-xs font-medium text-foreground">
+                        {tagsLabel}
+                      </span>
+                    ) : (
+                      <span />
+                    )}
                     <span className="shrink-0 text-xs font-medium tabular-nums text-foreground">
                       {project.year}
                     </span>

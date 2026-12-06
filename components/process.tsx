@@ -25,17 +25,17 @@ const steps = [
 
 export function Process() {
   return (
-    <section className="mx-auto max-w-7xl px-4 py-24 md:px-8 md:py-32">
+    <section className="mx-auto max-w-7xl px-4 py-12 md:px-8 md:py-16">
       <Reveal>
-        <h2 className="text-balance text-center text-4xl font-bold tracking-tight md:text-6xl">
+        <h2 className="text-balance text-center text-3xl font-bold tracking-tight text-foreground md:text-5xl">
           From Idea <span className="font-serif font-normal italic">to Impact</span>
         </h2>
-        <p className="mx-auto mt-4 max-w-md text-center text-muted-foreground">
+        <p className="mx-auto mt-3 max-w-md text-center text-muted-foreground">
           A simple, deliberate process behind every project.
         </p>
       </Reveal>
 
-      <ol className="relative mt-16 grid gap-10 md:grid-cols-4 md:gap-6">
+      <ol className="relative mt-10 grid gap-8 md:grid-cols-4 md:gap-6">
         <div aria-hidden="true" className="absolute left-0 right-0 top-7 hidden h-px bg-border md:block" />
         {steps.map((step, i) => (
           <Reveal key={step.number} delay={i * 120} as="div" className="relative">

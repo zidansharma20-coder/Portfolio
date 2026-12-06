@@ -1,6 +1,4 @@
-import { SiteNav } from '@/components/site-nav'
 import { Hero } from '@/components/hero'
-import { About } from '@/components/about'
 import { Experience } from '@/components/experience'
 import { Brands } from '@/components/brands'
 import { Work } from '@/components/work'
@@ -51,10 +49,8 @@ export default async function Page() {
 
   return (
     <>
-      <SiteNav />
       <main>
         <Hero profile={profile} />
-        <About profile={profile} />
         <Experience items={mappedExperiences} />
         <Brands items={mappedBrands} />
         <Work initialProjects={mappedProjects} />

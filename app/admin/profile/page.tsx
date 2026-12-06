@@ -14,6 +14,7 @@ export default function ProfilePage() {
     bio: "",
     profileImage: "",
     heroImage: "",
+    heroImagePosition: "center center",
     aboutText: "",
     email: "",
     linkedin: "",
@@ -33,6 +34,7 @@ export default function ProfilePage() {
             bio: data.profile.bio || "",
             profileImage: data.profile.profileImage || "",
             heroImage: data.profile.heroImage || "",
+            heroImagePosition: data.profile.heroImagePosition || "center center",
             aboutText: data.profile.aboutText || "",
             email: data.profile.email || "",
             linkedin: data.profile.linkedin || "",
@@ -131,12 +133,40 @@ export default function ProfilePage() {
             />
           </div>
           
-          <div className="pt-4">
-            <label className="block text-sm font-medium text-neutral-400 mb-2">Hero / Banner Image (optional)</label>
+          <div className="pt-4 space-y-3">
+            <label className="block text-sm font-medium text-neutral-400">Hero / Banner Image (centered, object-cover)</label>
             <ImageUpload 
               value={formData.heroImage}
               onChange={(url) => setFormData({ ...formData, heroImage: url })}
             />
+            <div>
+              <label className="block text-xs text-neutral-500 mb-1">Or paste Hero Image URL directly</label>
+              <input
+                type="text"
+                placeholder="https://... or /images/..."
+                className="w-full bg-neutral-950 border border-neutral-800 rounded-md p-3 text-white text-sm focus:outline-none focus:border-neutral-500"
+                value={formData.heroImage}
+                onChange={e => setFormData({ ...formData, heroImage: e.target.value })}
+              />
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-neutral-400 mb-1">Hero Image Position</label>
+              <select
+                className="w-full bg-neutral-950 border border-neutral-800 rounded-md p-3 text-white text-sm focus:outline-none focus:border-neutral-500"
+                value={formData.heroImagePosition}
+                onChange={e => setFormData({ ...formData, heroImagePosition: e.target.value })}
+              >
+                <option value="center center">Center Center (center center)</option>
+                <option value="center top">Center Top (center top)</option>
+                <option value="center bottom">Center Bottom (center bottom)</option>
+                <option value="left center">Left Center (left center)</option>
+                <option value="right center">Right Center (right center)</option>
+                <option value="left top">Left Top (left top)</option>
+                <option value="right top">Right Top (right top)</option>
+                <option value="left bottom">Left Bottom (left bottom)</option>
+                <option value="right bottom">Right Bottom (right bottom)</option>
+              </select>
+            </div>
           </div>
         </div>
 
