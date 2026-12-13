@@ -44,23 +44,17 @@ export function Brands({ items = [] }: { items?: BrandItem[] }) {
               {track.map((brand, idx) => (
                 <div
                   key={`${brand.id}-${idx}`}
-                  className="group relative h-20 w-44 shrink-0 rounded-2xl border border-[#4a4a4a]/70 bg-[#0a0a0a] p-[2px] transition-colors duration-300 hover:border-white/60"
+                  className="group relative h-20 w-44 shrink-0 overflow-hidden rounded-xl"
                   title={brand.name}
                 >
-                  <div className="relative h-full w-full overflow-hidden rounded-[14px] bg-white/5">
-                    <Image
-                      src={brand.logoUrl}
-                      alt={brand.name}
-                      fill
-                      sizes="176px"
-                      className="object-cover transition-transform duration-300 ease-out group-hover:scale-110"
-                      unoptimized
-                    />
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 -translate-x-full -skew-x-12 bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-full"
-                    />
-                  </div>
+                  <Image
+                    src={brand.logoUrl}
+                    alt={brand.name}
+                    fill
+                    sizes="176px"
+                    className="object-cover grayscale transition-all duration-300 ease-out group-hover:scale-110 group-hover:grayscale-0"
+                    unoptimized
+                  />
                 </div>
               ))}
             </div>

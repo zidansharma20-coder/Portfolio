@@ -84,7 +84,7 @@ export function Stats({ items = [] }: { items?: StatItem[] }) {
           observer.disconnect()
         }
       },
-      { threshold: 0.25 },
+      { threshold: 0.2 },
     )
 
     observer.observe(el)
@@ -94,24 +94,55 @@ export function Stats({ items = [] }: { items?: StatItem[] }) {
   return (
     <section
       ref={sectionRef}
-      className="border-y border-[#4a4a4a]/60 bg-black py-16 text-white md:py-20"
+      className="w-full bg-black px-3 py-20 text-white sm:px-5 md:py-28"
       aria-label="Statistics"
     >
-      <div className="grid w-full grid-cols-2 gap-x-6 gap-y-12 px-3 sm:px-5 md:grid-cols-4">
-        {stats.map((stat, i) => (
-          <Reveal key={stat.id || stat.label} delay={i * 90} className="text-center">
-            <p className="text-5xl font-normal tracking-tight text-white md:text-6xl lg:text-7xl">
-              <AnimatedCounter
-                target={stat.target}
-                suffix={stat.suffix}
-                active={hasEntered}
-              />
-            </p>
-            <p className="mt-3 text-xs uppercase tracking-wider text-[#9e9e9e] md:text-sm">
-              {stat.label}
-            </p>
-          </Reveal>
-        ))}
+      {/* Top 3-part header matching Helium Haze screenshot */}
+      <Reveal>
+        <div
+          className="grid w-full grid-cols-3 items-baseline text-2xl font-normal uppercase leading-none tracking-[0.04em] text-white sm:text-3xl md:grid-cols-4 md:text-[36px]"
+          style={{ fontFamily: 'var(--font-display-medium)' }}
+        >
+          <span className="md:col-span-2">Impact</span>
+          <span className="text-center md:col-span-1 md:text-left">&amp;</span>
+          <span className="text-right md:col-span-1">Milestones</span>
+        </div>
+      </Reveal>
+
+      {/* Bottom 4-column asymmetric grid matching .framer-y7uqdz */}
+      <div className="mt-6 grid w-full grid-cols-1 gap-8 md:grid-cols-4 md:gap-0">
+        {/* Left description column */}
+        <Reveal delay={80} className="md:col-span-1 md:pr-6">
+          <p className="text-[13px] leading-[1.35em] tracking-[-0.01em] text-[#9e9e9e] md:text-[14px]">
+            A measurable look at the visual projects, creative collaborations, and brand campaigns
+            crafted over the years.
+          </p>
+        </Reveal>
+
+        {/* Spacer column */}
+        <div className="hidden md:col-span-1 md:block" aria-hidden="true" />
+
+        {/* Right stacked stats list (col-span-2, offset down like .framer-vzfv1a) */}
+        <div className="flex flex-col gap-3 pt-4 md:col-span-2 md:pt-28">
+          {stats.map((stat, i) => (
+            <Reveal
+              key={stat.id || stat.label}
+              delay={i * 80}
+              className="flex items-baseline gap-4"
+            >
+              <span className="min-w-[4.5rem] text-2xl font-normal tracking-tight text-white sm:text-3xl md:text-4xl">
+                <AnimatedCounter
+                  target={stat.target}
+                  suffix={stat.suffix}
+                  active={hasEntered}
+                />
+              </span>
+              <span className="text-base font-normal uppercase tracking-[0.04em] text-white sm:text-lg md:text-xl">
+                {stat.label}
+              </span>
+            </Reveal>
+          ))}
+        </div>
       </div>
     </section>
   )

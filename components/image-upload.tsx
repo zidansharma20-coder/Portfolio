@@ -9,11 +9,22 @@ interface ImageUploadProps {
 }
 
 export function ImageUpload({ value, onChange }: ImageUploadProps) {
+  const previewSrc =
+    value && value.includes("res.cloudinary.com") && value.includes("/upload/")
+      ? value.replace("/upload/", "/upload/f_auto,q_auto,w_400,c_limit/")
+      : value
+
   return (
     <div className="space-y-4">
       {value && (
         <div className="relative w-40 h-40 rounded-lg overflow-hidden border border-neutral-800">
-          <img src={value} alt="Upload" className="object-cover w-full h-full" />
+          <img
+            src={previewSrc}
+            alt="Upload"
+            loading="lazy"
+            decoding="async"
+            className="object-cover w-full h-full"
+          />
           <button
             onClick={() => onChange("")}
             className="absolute top-2 right-2 bg-red-500/80 p-1 rounded-md text-white hover:bg-red-500 transition"
