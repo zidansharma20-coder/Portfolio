@@ -45,7 +45,7 @@ export function SiteFooter({ profile }: { profile: any }) {
   return (
     <footer
       id="contact"
-      className="border-t border-[#4a4a4a]/60 bg-black pt-24 pb-8 text-white md:pt-36"
+      className="border-t border-[#4a4a4a]/60 bg-black pt-16 pb-8 text-white md:pt-20"
     >
       <div className="flex w-full flex-col gap-16 px-3 sm:px-5 md:gap-24">
         {/* Top CTA Block */}

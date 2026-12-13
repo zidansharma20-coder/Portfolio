@@ -26,7 +26,7 @@ export function Work({ initialProjects = [] }: { initialProjects?: Project[] }) 
   return (
     <section
       id="work"
-      className="w-full px-3 py-16 sm:px-5 md:py-24"
+      className="w-full px-3 py-16 sm:px-5 md:py-20"
     >
       <Reveal>
         <div className="flex items-baseline justify-between gap-4">
