@@ -57,7 +57,10 @@ function AnimatedCounter({
   }, [active, target])
 
   return (
-    <span className="tabular-nums" style={{ fontFamily: 'var(--font-mono)' }}>
+    <span
+      className="tabular-nums"
+      style={{ fontFamily: '"Neue Power Ultra", "Neue Power Ultra Placeholder", sans-serif' }}
+    >
       {count}
       {suffix}
     </span>
@@ -94,7 +97,7 @@ export function Stats({ items = [] }: { items?: StatItem[] }) {
       className="border-y border-[#4a4a4a]/60 bg-black py-16 text-white md:py-20"
       aria-label="Statistics"
     >
-      <div className="mx-auto grid w-full max-w-[1280px] grid-cols-2 gap-x-6 gap-y-12 px-3 sm:px-5 md:grid-cols-4">
+      <div className="grid w-full grid-cols-2 gap-x-6 gap-y-12 px-3 sm:px-5 md:grid-cols-4">
         {stats.map((stat, i) => (
           <Reveal key={stat.id || stat.label} delay={i * 90} className="text-center">
             <p className="text-5xl font-normal tracking-tight text-white md:text-6xl lg:text-7xl">

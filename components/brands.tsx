@@ -13,7 +13,7 @@ export function Brands({ items = [] }: { items?: BrandItem[] }) {
   return (
     <section
       id="brands"
-      className="mx-auto w-full max-w-[1280px] px-3 py-16 sm:px-5 md:py-20"
+      className="w-full px-3 py-16 sm:px-5 md:py-20"
     >
       <Reveal>
         <h2

@@ -3,8 +3,6 @@ import { Experience } from '@/components/experience'
 import { Brands } from '@/components/brands'
 import { Work } from '@/components/work'
 import { Stats } from '@/components/stats'
-import { Process } from '@/components/process'
-import { ContactCta } from '@/components/contact-cta'
 import { SiteFooter } from '@/components/site-footer'
 import prisma from '@/lib/prisma'
 
@@ -63,8 +61,6 @@ export default async function Page() {
         <Brands items={mappedBrands} />
         <Work initialProjects={mappedProjects} />
         <Stats items={mappedStats} />
-        <Process />
-        <ContactCta profile={profile} />
       </main>
       <SiteFooter profile={profile} />
     </>

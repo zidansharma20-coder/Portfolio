@@ -26,7 +26,7 @@ export function Work({ initialProjects = [] }: { initialProjects?: Project[] }) 
   return (
     <section
       id="work"
-      className="mx-auto w-full max-w-[1280px] px-3 py-16 sm:px-5 md:py-24"
+      className="w-full px-3 py-16 sm:px-5 md:py-24"
     >
       <Reveal>
         <div className="flex items-baseline justify-between gap-4">
@@ -113,7 +113,7 @@ export function Work({ initialProjects = [] }: { initialProjects?: Project[] }) 
             )
 
             const cardClassName =
-              'group flex flex-col pb-8 transition-colors hover:bg-white/[0.02]'
+              'group flex flex-col bg-black pb-8 transition-[filter] duration-300 ease-out hover:invert'
 
             return (
               <motion.div

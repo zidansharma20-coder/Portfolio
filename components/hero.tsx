@@ -83,7 +83,7 @@ export function Hero({ profile }: { profile: any }) {
           className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/50 via-transparent to-black/50"
         />
 
-        <div className="relative z-10 mx-auto flex h-full max-w-[1280px] flex-col justify-end px-3 pb-6 pt-24 sm:px-5 md:pb-8">
+        <div className="relative z-10 flex h-full w-full flex-col justify-end px-3 pb-6 pt-24 sm:px-5 md:pb-8">
           <motion.div
             initial={prefersReducedMotion ? false : { opacity: 0.001, y: 80 }}
             animate={{ opacity: 1, y: 0 }}
@@ -136,7 +136,7 @@ export function Hero({ profile }: { profile: any }) {
           initial={prefersReducedMotion ? false : { opacity: 0, y: -24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.3, ease: FRAMER_EASE }}
-          className="mx-auto grid max-w-[1280px] grid-cols-1 gap-6 px-3 py-6 sm:grid-cols-3 sm:px-5"
+          className="grid w-full grid-cols-1 gap-6 px-3 py-6 sm:grid-cols-3 sm:px-5"
         >
           {/* Location & Live Time */}
           <div className="flex gap-4 text-xs uppercase tracking-wider sm:text-sm">

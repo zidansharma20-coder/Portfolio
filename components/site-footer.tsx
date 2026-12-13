@@ -1,6 +1,9 @@
-import type { ReactNode } from 'react'
-import { Mail } from 'lucide-react'
+'use client'
+
+import { useEffect, useState } from 'react'
+import { motion, useReducedMotion } from 'framer-motion'
 import { FramerFlipLink } from '@/components/framer-flip-link'
+import { Reveal } from '@/components/reveal'
 
 const navLinks = [
   { label: 'Home', href: '#home' },
@@ -10,75 +13,140 @@ const navLinks = [
 ]
 
 export function SiteFooter({ profile }: { profile: any }) {
-  const email = profile?.email || 'hello@zidansharma.com'
+  const [time, setTime] = useState('')
+  const prefersReducedMotion = useReducedMotion()
 
-  // Build dynamic socials list
-  const socials: { label: string; href: string; icon: ReactNode }[] = []
+  useEffect(() => {
+    const updateClock = () => {
+      setTime(
+        new Intl.DateTimeFormat('en-US', {
+          timeZone: 'Asia/Dhaka',
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit',
+          hour12: true,
+        }).format(new Date()),
+      )
+    }
+    updateClock()
+    const timer = setInterval(updateClock, 1000)
+    return () => clearInterval(timer)
+  }, [])
 
-  if (profile?.instagram) {
-    socials.push({
-      label: 'Instagram',
-      href: profile.instagram,
-      icon: (
-        <svg className="size-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
-          <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
-          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-          <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
-        </svg>
-      ),
-    })
-  }
-  if (profile?.behance) {
-    socials.push({
-      label: 'Behance',
-      href: profile.behance,
-      icon: (
-        <svg className="size-4" fill="currentColor" viewBox="0 0 24 24">
-          <path d="M22 7h-7v-2h7v2zM11.5 14.6c0-3.1-2.4-5.2-6.1-5.2H0v15h5.5c3.7 0 6-2.1 6-5.2 0-2.3-1.2-3.8-3.3-4.4 1.7-.5 3.3-1.9 3.3-4.6v-.6zm-6.1-2H3v-3.7h2.4c1.8 0 2.5 1 2.5 2 0 .9-.8 1.7-2.5 1.7zm.2 6H3v-3.8h2.6c1.8 0 2.9.9 2.9 1.9 0 1-1 1.9-2.9 1.9zM24 14.5c0-4.6-3.7-7-7.5-7-4.1 0-7.3 3.1-7.3 7 0 4.2 3.1 7.2 7.5 7.2 3.9 0 7-2.1 7.2-6h-3c-.2 1.9-2 2.9-4.2 2.9-2.2 0-4.2-1.2-4.2-4.2h11.4v.1zm-7.6-4c1.8 0 3.7 1 4 3H13c.4-1.9 1.9-3 3.4-3z" />
-        </svg>
-      ),
-    })
-  }
-  if (profile?.linkedin) {
-    socials.push({
-      label: 'LinkedIn',
-      href: profile.linkedin,
-      icon: (
-        <svg className="size-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
-          <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
-          <rect width="4" height="12" x="2" y="9" />
-          <circle cx="4" cy="4" r="2" />
-        </svg>
-      ),
-    })
-  }
-  if (profile?.dribbble) {
-    socials.push({
-      label: 'Dribbble',
-      href: profile.dribbble,
-      icon: (
-        <svg className="size-4" fill="currentColor" viewBox="0 0 24 24">
-          <path d="M12 24C5.385 24 0 18.615 0 12S5.385 0 12 0s12 5.385 12 12-5.385 12-12 12zm8.795-12.023c-.22-.058-2.585-.634-5.405-.285.918 2.533 1.488 4.793 1.636 5.433 1.706-1.393 2.92-3.376 3.42-5.7-1.392-.61-2.91-1.026-4.52-1.228-2.195 4.604-4.843 8.358-5.112 8.74 3.738.934 7.625-.138 10.02-3.11-1.46-1.503-3.415-2.518-5.63-2.934.34-3.52-1.332-6.528-1.554-6.852-2.128 3.5-5.12 6.55-7.464 8.528-1.09-3.238-.344-7.228.318-9.45.626 2.384 3.326 5.093 6.136 5.86 2.65-.664 5.385-1.928 6.556-2.59-1.986-1.983-4.708-3.21-7.734-3.21-2.73 0-5.232 1.01-7.14 2.673 2.222 1.098 5.494 2.112 8.24 2.176 1.155.025 2.155-.098 3.01-.26-1.635-4.594-4.38-8.232-4.66-8.59-3.93.817-7.202 3.31-8.9 6.74 1.763-1.676 4.722-2.887 7.74-3.08-1.1-1.89-2.483-3.66-4.067-5.26C3.99 4.316 1.764 7.842 1.764 12c0 2.99 1.114 5.72 2.956 7.784 1.95-1.928 4.364-4.636 6.302-7.854-3.09-1.29-6.3-2.127-6.59-2.203.748 4.544 4.148 8.082 8.563 8.868.514-.627 3.308-4.225 5.568-9.213C20.316 11.238 21.033 11.838 21.378 12c-.524 3.125-2.25 5.797-4.582 7.553C19.345 17.518 20.89 14.935 20.8 11.977z" />
-        </svg>
-      ),
-    })
-  }
+  const name = profile?.name?.trim() ? profile.name : 'Zidan Sharma'
+  const email = profile?.email?.trim() ? profile.email : 'hello@zidansharma.com'
+
+  const socials: { label: string; href: string }[] = []
+  if (profile?.instagram) socials.push({ label: 'Instagram', href: profile.instagram })
+  if (profile?.behance) socials.push({ label: 'Behance', href: profile.behance })
+  if (profile?.linkedin) socials.push({ label: 'LinkedIn', href: profile.linkedin })
+  if (profile?.dribbble) socials.push({ label: 'Dribbble', href: profile.dribbble })
 
   return (
-    <footer className="border-t border-[#4a4a4a]/60 bg-black py-14 text-white">
-      <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-10 px-3 sm:px-5">
-        <div className="flex flex-col justify-between gap-8 md:flex-row md:items-start">
-          <div>
+    <footer
+      id="contact"
+      className="border-t border-[#4a4a4a]/60 bg-black pt-24 pb-8 text-white md:pt-36"
+    >
+      <div className="flex w-full flex-col gap-16 px-3 sm:px-5 md:gap-24">
+        {/* Top CTA Block */}
+        <div className="flex flex-col items-start gap-2">
+          <Reveal>
             <p
-              className="text-3xl uppercase tracking-[0.02em] text-white"
-              style={{ fontFamily: 'var(--font-display)' }}
+              className="text-[13px] font-normal uppercase leading-[1.3em] tracking-[-0.01em] text-white sm:text-[14px]"
+              style={{ fontFamily: 'var(--font-sans)' }}
             >
-              {profile?.name || 'Zidan Sharma'}
+              Have an Idea Worth Visualizing?
             </p>
-            <p className="mt-1 text-[14px] uppercase tracking-[-0.01em] text-[#9e9e9e]">
-              {profile?.role || 'Visualizer'}
-            </p>
+          </Reveal>
+
+          <Reveal delay={80}>
+            <motion.a
+              whileHover={prefersReducedMotion ? undefined : { opacity: 0.75 }}
+              transition={{ duration: 0.2 }}
+              href={`mailto:${email}`}
+              className="inline-block break-all text-2xl font-normal uppercase leading-[1.1em] tracking-[-0.01em] text-white transition-opacity sm:text-3xl md:text-[38px]"
+              style={{ fontFamily: 'var(--font-display-medium)' }}
+            >
+              {email}
+            </motion.a>
+          </Reveal>
+
+          {/* Giant Display Name Wordmark */}
+          <Reveal delay={140} className="mt-4 w-full overflow-hidden">
+            <h2
+              className="w-full text-[clamp(2.5rem,10.2vw,8.5rem)] font-normal uppercase leading-[0.88] tracking-[-0.01em] text-white"
+              style={{ fontFamily: 'var(--font-display-ultra)' }}
+            >
+              {name}
+            </h2>
+          </Reveal>
+        </div>
+
+        {/* Bottom 4-Column Metadata Row (Helium Haze style) */}
+        <div className="grid grid-cols-1 gap-8 pt-4 sm:grid-cols-2 lg:grid-cols-4">
+          {/* Social */}
+          <div className="flex gap-4 text-[13px] uppercase leading-[1.3em] tracking-[-0.01em] sm:text-[14px]">
+            <span className="shrink-0 text-[#9e9e9e]">Social:</span>
+            <div className="flex flex-col gap-1">
+              {socials.length > 0 ? (
+                socials.map((s) => (
+                  <FramerFlipLink
+                    key={s.label}
+                    label={s.label}
+                    href={s.href}
+                    external
+                    className="text-white"
+                  />
+                ))
+              ) : (
+                <span className="text-[#9e9e9e]">—</span>
+              )}
+            </div>
           </div>
+
+          {/* Location */}
+          <div className="flex gap-4 text-[13px] uppercase leading-[1.3em] tracking-[-0.01em] sm:text-[14px]">
+            <span className="shrink-0 text-[#9e9e9e]">Location:</span>
+            <div className="flex flex-col gap-1 text-white">
+              <span>Dhaka, Bangladesh</span>
+              <span
+                className="tabular-nums text-white"
+                style={{ fontFamily: 'var(--font-mono)' }}
+              >
+                {time || '—'}
+              </span>
+            </div>
+          </div>
+
+          {/* Contact */}
+          <div className="flex gap-4 text-[13px] uppercase leading-[1.3em] tracking-[-0.01em] sm:text-[14px]">
+            <span className="shrink-0 text-[#9e9e9e]">Contact:</span>
+            <div className="flex flex-col gap-1 text-white">
+              <a
+                href="tel:+8801305586553"
+                className="tabular-nums transition-opacity hover:opacity-75"
+                style={{ fontFamily: 'var(--font-mono)' }}
+              >
+                +8801305586553
+              </a>
+            </div>
+          </div>
+
+          {/* Expertise */}
+          <div className="flex gap-4 text-[13px] uppercase leading-[1.3em] tracking-[-0.01em] sm:text-[14px]">
+            <span className="shrink-0 text-[#9e9e9e]">Expertise:</span>
+            <div className="flex flex-col gap-1 text-white">
+              <span>Creative Visualization</span>
+              <span>&amp; Art Direction</span>
+            </div>
+          </div>
+        </div>
+
+        {/* Bottom Copyright & Quick Nav */}
+        <div className="flex flex-col justify-between gap-4 border-t border-[#4a4a4a]/40 pt-6 sm:flex-row sm:items-center">
+          <p className="text-xs uppercase tracking-[-0.01em] text-[#9e9e9e]">
+            © 2026 {name}. All rights reserved.
+          </p>
 
           <nav aria-label="Footer">
             <ul className="flex flex-wrap gap-x-6 gap-y-2">
@@ -89,31 +157,7 @@ export function SiteFooter({ profile }: { profile: any }) {
               ))}
             </ul>
           </nav>
-
-          <div className="flex flex-col items-start gap-3 md:items-end">
-            <a
-              href={`mailto:${email}`}
-              className="inline-flex items-center gap-2 text-sm text-[#9e9e9e] transition-colors hover:text-white"
-            >
-              <Mail className="size-4" />
-              {email}
-            </a>
-            <ul className="flex flex-wrap gap-x-6 gap-y-2">
-              {socials.map((social) => (
-                <li key={social.label}>
-                  <div className="flex items-center gap-2">
-                    <span className="text-[#9e9e9e]">{social.icon}</span>
-                    <FramerFlipLink label={social.label} href={social.href} external />
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </div>
         </div>
-
-        <p className="text-xs uppercase tracking-[-0.01em] text-[#9e9e9e]">
-          © 2026 {profile?.name || 'Zidan Sharma'}. All rights reserved.
-        </p>
       </div>
     </footer>
   )
