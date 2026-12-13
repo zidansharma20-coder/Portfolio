@@ -1,3 +1,6 @@
+'use client'
+
+import { motion, useReducedMotion } from 'framer-motion'
 import { Reveal } from '@/components/reveal'
 
 export type ExperienceItem = {
@@ -8,59 +11,80 @@ export type ExperienceItem = {
   description: string
 }
 
+const FRAMER_EASE = [0.22, 1, 0.36, 1] as const
+
 export function Experience({ items = [] }: { items?: ExperienceItem[] }) {
+  const prefersReducedMotion = useReducedMotion()
+
   return (
-    <section id="experience" className="mx-auto max-w-7xl px-4 py-12 md:px-8 md:py-16">
+    <section
+      id="experience"
+      className="mx-auto w-full max-w-[1280px] px-3 py-16 sm:px-5 md:py-20"
+    >
       <Reveal>
-        <h2 className="text-balance text-3xl font-bold tracking-tight text-foreground md:text-5xl">
-          Work <span className="font-serif font-normal italic">Experience</span>
+        <h2
+          className="text-balance text-[32px] font-normal uppercase leading-[1.1em] tracking-[0.04em] text-white md:text-[40px]"
+          style={{ fontFamily: 'var(--font-display-medium)' }}
+        >
+          Work Experience
         </h2>
       </Reveal>
 
-      <Reveal delay={100}>
-        {items.length === 0 ? (
-          <div className="mt-6 border-y border-border py-10 text-sm text-muted-foreground">
+      {items.length === 0 ? (
+        <Reveal delay={100}>
+          <div className="mt-8 border-y border-[#4a4a4a] py-10 text-sm text-[#9e9e9e]">
             No experience entries added yet. Add roles from the admin dashboard.
           </div>
-        ) : (
-          <div className="mt-6 border-b border-border">
-            {items.map((item) => (
-              <article
-                key={item.id}
-                className="group border-t border-border transition-colors hover:border-accent"
-              >
-                <div className="grid grid-cols-1 md:grid-cols-12">
-                  <div className="py-3 pr-4 md:col-span-2">
-                    <span className="text-xs font-medium uppercase tracking-wide tabular-nums text-muted-foreground transition-colors group-hover:text-foreground md:text-[13px]">
-                      {item.period}
-                    </span>
-                  </div>
-
-                  <div className="pb-2 md:col-span-7 md:border-l md:border-border md:px-4 md:py-3">
-                    <h3 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground transition-colors group-hover:text-foreground md:text-[13px]">
-                      {item.role}
-                    </h3>
-                  </div>
-
-                  <div className="pb-3 md:col-span-3 md:border-l md:border-border md:py-3 md:pl-4">
-                    <span className="text-xs font-medium uppercase tracking-wide text-muted-foreground transition-colors group-hover:text-foreground md:text-[13px]">
-                      {item.company}
-                    </span>
-                  </div>
+        </Reveal>
+      ) : (
+        <div className="mt-8 border-b border-[#4a4a4a]">
+          {items.map((item, idx) => (
+            <motion.article
+              key={item.id}
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.1 }}
+              transition={{
+                duration: 0.65,
+                delay: idx * 0.06,
+                ease: FRAMER_EASE,
+              }}
+              className="group border-t border-[#4a4a4a] transition-colors hover:border-white"
+            >
+              <div className="grid grid-cols-1 md:grid-cols-12">
+                <div className="py-3 pr-4 md:col-span-2">
+                  <span
+                    className="text-xs font-normal uppercase tracking-wide tabular-nums text-[#9e9e9e] transition-colors group-hover:text-white md:text-[13px]"
+                    style={{ fontFamily: 'var(--font-mono)' }}
+                  >
+                    {item.period}
+                  </span>
                 </div>
 
-                <div className="grid grid-cols-1 border-t border-border md:grid-cols-12">
-                  <div className="py-4 md:col-span-7 md:col-start-3 md:px-4 md:py-5">
-                    <p className="text-xs leading-relaxed text-muted-foreground transition-colors group-hover:text-foreground md:text-sm">
-                      {item.description}
-                    </p>
-                  </div>
+                <div className="pb-2 md:col-span-7 md:border-l md:border-[#4a4a4a] md:px-4 md:py-3">
+                  <h3 className="text-xs font-medium uppercase tracking-wide text-[#9e9e9e] transition-colors group-hover:text-white md:text-[13px]">
+                    {item.role}
+                  </h3>
                 </div>
-              </article>
-            ))}
-          </div>
-        )}
-      </Reveal>
+
+                <div className="pb-3 md:col-span-3 md:border-l md:border-[#4a4a4a] md:py-3 md:pl-4">
+                  <span className="text-xs font-normal uppercase tracking-wide text-[#9e9e9e] transition-colors group-hover:text-white md:text-[13px]">
+                    {item.company}
+                  </span>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 border-t border-[#4a4a4a]/60 md:grid-cols-12">
+                <div className="py-4 md:col-span-7 md:col-start-3 md:px-4 md:py-5">
+                  <p className="text-xs leading-relaxed text-[#9e9e9e] transition-colors group-hover:text-white/90 md:text-sm">
+                    {item.description}
+                  </p>
+                </div>
+              </div>
+            </motion.article>
+          ))}
+        </div>
+      )}
     </section>
   )
 }

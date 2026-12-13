@@ -57,7 +57,7 @@ function AnimatedCounter({
   }, [active, target])
 
   return (
-    <span className="tabular-nums">
+    <span className="tabular-nums" style={{ fontFamily: 'var(--font-mono)' }}>
       {count}
       {suffix}
     </span>
@@ -91,20 +91,22 @@ export function Stats({ items = [] }: { items?: StatItem[] }) {
   return (
     <section
       ref={sectionRef}
-      className="bg-primary py-12 text-primary-foreground md:py-16"
+      className="border-y border-[#4a4a4a]/60 bg-black py-16 text-white md:py-20"
       aria-label="Statistics"
     >
-      <div className="mx-auto grid max-w-7xl grid-cols-2 gap-x-6 gap-y-12 px-4 md:grid-cols-4 md:px-8">
+      <div className="mx-auto grid w-full max-w-[1280px] grid-cols-2 gap-x-6 gap-y-12 px-3 sm:px-5 md:grid-cols-4">
         {stats.map((stat, i) => (
           <Reveal key={stat.id || stat.label} delay={i * 90} className="text-center">
-            <p className="text-6xl font-bold tracking-tight md:text-7xl lg:text-8xl">
+            <p className="text-5xl font-normal tracking-tight text-white md:text-6xl lg:text-7xl">
               <AnimatedCounter
                 target={stat.target}
                 suffix={stat.suffix}
                 active={hasEntered}
               />
             </p>
-            <p className="mt-3 text-sm text-primary-foreground/70 md:text-base">{stat.label}</p>
+            <p className="mt-3 text-xs uppercase tracking-wider text-[#9e9e9e] md:text-sm">
+              {stat.label}
+            </p>
           </Reveal>
         ))}
       </div>
