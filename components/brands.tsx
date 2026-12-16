@@ -13,7 +13,7 @@ export function Brands({ items = [] }: { items?: BrandItem[] }) {
   return (
     <section
       id="brands"
-      className="w-full bg-[#060b04] py-8 md:py-12"
+      className="w-full bg-transparent py-8 md:py-12"
       aria-label="Brands I worked with"
     >
       <Reveal>
@@ -22,15 +22,15 @@ export function Brands({ items = [] }: { items?: BrandItem[] }) {
             No brand logos added yet. Upload logos from the admin dashboard.
           </div>
         ) : (
-          <div className="relative overflow-hidden py-2">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 bg-gradient-to-r from-[#060b04] to-transparent md:w-24"
-            />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 bg-gradient-to-l from-[#060b04] to-transparent md:w-24"
-            />
+          <div
+            className="relative overflow-hidden py-2"
+            style={{
+              WebkitMaskImage:
+                'linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%)',
+              maskImage:
+                'linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%)',
+            }}
+          >
 
             <div className="animate-brands-marquee flex w-max items-center gap-4 hover:[animation-play-state:paused]">
               {track.map((brand, idx) => (

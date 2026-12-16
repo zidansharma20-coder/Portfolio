@@ -56,10 +56,10 @@ export function SiteNav({ brandName }: { brandName?: string }) {
           : 'bg-gradient-to-b from-black/60 via-black/25 to-transparent',
       )}
     >
-      <div className="relative flex w-full items-center justify-between px-4 py-4 sm:px-6 md:px-8">
+      <div className="relative flex w-full items-center justify-between px-5 py-4 sm:px-8">
         {/* Left: Brand Mark + Name */}
-        <a href="#home" className="flex items-center gap-2.5 text-white">
-          <span className="flex size-6 items-center justify-center rounded-full border border-white/30 bg-white/10 text-[10px] font-semibold uppercase tracking-tighter">
+        <a href="#home" className="flex items-center gap-2 text-white">
+          <span className="flex size-5 items-center justify-center rounded-full bg-white text-[9px] font-bold uppercase tracking-tighter text-black">
             {label
               .split(' ')
               .map((w) => w[0])
@@ -67,7 +67,7 @@ export function SiteNav({ brandName }: { brandName?: string }) {
               .join('')}
           </span>
           <span
-            className="text-sm font-medium tracking-tight text-white"
+            className="text-[15px] font-medium tracking-[-0.01em] text-white"
             style={{ fontFamily: 'var(--font-sans)' }}
           >
             {label}
@@ -85,7 +85,7 @@ export function SiteNav({ brandName }: { brandName?: string }) {
               label={link.label}
               href={link.href}
               isActive={active === link.href.slice(1)}
-              className="text-[11px] font-medium tracking-[0.14em] md:text-[11px]"
+              className="text-[10.5px] font-medium tracking-[0.14em] md:text-[10.5px]"
             />
           ))}
         </nav>
@@ -94,7 +94,7 @@ export function SiteNav({ brandName }: { brandName?: string }) {
         <div className="flex items-center gap-3">
           <a
             href="#contact"
-            className="hidden rounded-full bg-white px-5 py-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-black transition-transform hover:scale-[1.03] hover:bg-[#e5e5e5] sm:inline-flex"
+            className="hidden rounded-full bg-white px-5 py-2.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-black transition-transform hover:scale-[1.03] hover:bg-[#e5e5e5] sm:inline-flex"
           >
             Let&apos;s Talk
           </a>

@@ -22,7 +22,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="dark bg-[#060b04] text-white">
-      <body className="antialiased bg-[#060b04] text-white font-sans selection:bg-[#b6f42c] selection:text-black">
+      <body className="antialiased text-white font-sans selection:bg-[#b6f42c] selection:text-black">
         <SmoothScroll />
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}

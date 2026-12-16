@@ -2,6 +2,7 @@ import { Hero } from '@/components/hero'
 import { Experience } from '@/components/experience'
 import { Brands } from '@/components/brands'
 import { Work } from '@/components/work'
+import { Process } from '@/components/process'
 import { Stats } from '@/components/stats'
 import { SiteFooter } from '@/components/site-footer'
 import prisma from '@/lib/prisma'
@@ -61,6 +62,7 @@ export default async function Page() {
         <Brands items={mappedBrands} />
         <Experience items={mappedExperiences} />
         <Work initialProjects={mappedProjects} />
+        <Process />
       </main>
       <SiteFooter profile={profile} />
     </>

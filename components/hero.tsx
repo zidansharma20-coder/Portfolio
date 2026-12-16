@@ -3,6 +3,7 @@
 import { useRef } from 'react'
 import Image from 'next/image'
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
+import { Sparkles } from 'lucide-react'
 import { SiteNav } from '@/components/site-nav'
 
 const FRAMER_EASE = [0.22, 1, 0.36, 1] as const
@@ -10,27 +11,33 @@ const FRAMER_EASE = [0.22, 1, 0.36, 1] as const
 const floatingBadges = [
   {
     label: 'Visual Storytelling',
-    dotClass: 'bg-sky-400',
-    positionClass: 'left-[10%] top-[44%] lg:left-[18%]',
-    delay: 0.25,
+    dotClass: 'bg-[#7dd3fc]',
+    positionClass: 'left-[16%] top-[44%] lg:left-[21%]',
+    delay: 0.22,
   },
   {
     label: 'Art Direction',
     dotClass: 'bg-[#b6f42c]',
-    positionClass: 'right-[10%] top-[46%] lg:right-[18%]',
-    delay: 0.35,
+    positionClass: 'right-[16%] top-[45%] lg:right-[21%]',
+    delay: 0.3,
   },
   {
     label: 'Brand Strategy',
-    dotClass: 'bg-[#d9f99d]',
-    positionClass: 'left-[7%] bottom-[26%] lg:left-[12%]',
-    delay: 0.45,
+    dotClass: 'bg-[#ecfccb]',
+    positionClass: 'left-[8%] bottom-[27%] lg:left-[13%]',
+    delay: 0.38,
   },
   {
     label: 'Campaign Design',
-    dotClass: 'bg-fuchsia-400',
-    positionClass: 'right-[7%] bottom-[24%] lg:right-[12%]',
-    delay: 0.55,
+    dotClass: 'bg-[#f472b6]',
+    positionClass: 'right-[8%] bottom-[31%] lg:right-[13%]',
+    delay: 0.46,
+  },
+  {
+    label: 'Creative Direction',
+    dotClass: 'bg-[#d8b4fe]',
+    positionClass: 'right-[14%] bottom-[15%] lg:right-[19%]',
+    delay: 0.54,
   },
 ]
 
@@ -52,67 +59,74 @@ export function Hero({ profile }: { profile: any }) {
         : '/images/zidan-portrait.jpg'
 
   const name = profile?.name?.trim() ? profile.name : 'Zidan Sharma'
-  const role = profile?.role?.trim() ? profile.role.split('/')[0].trim() : 'Visualizer'
   const bio =
     profile?.bio?.trim() ||
     'Creating striking visuals, compositions and creative experiences that help brands, campaigns and ideas stand out.'
 
   return (
-    <section id="home" className="relative overflow-hidden bg-[#060b04] text-white">
+    <section id="home" className="relative overflow-hidden bg-transparent text-white">
       <SiteNav brandName={name} />
 
-      {/* ── Upper Visual Stage (Centered editorial hero matching reference header) ── */}
+      {/* ── Upper Visual Stage (Exact proportion & atmosphere of reference header) ── */}
       <div
         ref={stageRef}
-        className="relative h-[88vh] min-h-[600px] w-full overflow-hidden bg-[#060b04]"
+        className="relative h-[92vh] min-h-[640px] w-full overflow-hidden bg-transparent"
       >
-        <motion.div
-          initial={prefersReducedMotion ? false : { opacity: 0.001, scale: 1.15 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1.15, ease: FRAMER_EASE }}
-          style={prefersReducedMotion ? undefined : { y: imageY }}
-          className="absolute inset-0 will-change-transform"
-        >
-          <Image
-            src={portraitSrc}
-            alt={`Portrait of ${name}`}
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover brightness-95"
-            style={{ objectPosition: profile?.heroImagePosition || 'center 25%' }}
-            unoptimized
-          />
-        </motion.div>
-
-        {/* Signature lime-olive atmospheric glow + bottom fade matching reference SS */}
         <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0"
+          className="absolute inset-0"
           style={{
-            background:
-              'radial-gradient(ellipse 65% 50% at 24% 62%, rgba(182, 244, 44, 0.32), transparent 68%), radial-gradient(ellipse 55% 45% at 75% 48%, rgba(163, 230, 53, 0.14), transparent 70%)',
+            WebkitMaskImage: 'linear-gradient(to bottom, black 64%, transparent 100%)',
+            maskImage: 'linear-gradient(to bottom, black 64%, transparent 100%)',
           }}
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#060b04]/55 via-transparent to-[#060b04]"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-60 bg-gradient-to-t from-[#060b04] via-[#060b04]/85 to-transparent"
-        />
+        >
+          <motion.div
+            initial={prefersReducedMotion ? false : { opacity: 0.001, scale: 1.12 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 1.15, ease: FRAMER_EASE }}
+            style={prefersReducedMotion ? undefined : { y: imageY }}
+            className="absolute inset-0 will-change-transform"
+          >
+            <Image
+              src={portraitSrc}
+              alt={`Portrait of ${name}`}
+              fill
+              priority
+              sizes="100vw"
+              className="object-cover brightness-95"
+              style={{ objectPosition: profile?.heroImagePosition || 'center 22%' }}
+              unoptimized
+            />
+          </motion.div>
 
-        {/* Floating glass badges */}
+          {/* Diagonal lime-olive atmospheric sweep */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0"
+            style={{
+              background:
+                'radial-gradient(ellipse 68% 52% at 22% 58%, rgba(176, 224, 72, 0.36), transparent 65%), radial-gradient(ellipse 50% 42% at 78% 48%, rgba(163, 230, 53, 0.14), transparent 70%)',
+            }}
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/45 via-transparent to-transparent"
+          />
+        </div>
+
+        {/* Floating frosted-glass pills with colored sparkle badges */}
         {floatingBadges.map((badge) => (
           <motion.div
             key={badge.label}
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: badge.delay, ease: FRAMER_EASE }}
-            className={`pointer-events-none absolute z-10 hidden items-center gap-2 rounded-full border border-white/15 bg-[#12180e]/65 px-3.5 py-1.5 text-[11px] font-medium tracking-wide text-white/90 backdrop-blur-md md:inline-flex ${badge.positionClass}`}
+            className={`pointer-events-none absolute z-10 hidden items-center gap-2 rounded-full border border-white/15 bg-white/10 py-1 pl-1 pr-3 text-[10.5px] font-normal tracking-wide text-white/90 backdrop-blur-md md:inline-flex ${badge.positionClass}`}
           >
-            <span className={`size-2 rounded-full ${badge.dotClass}`} />
+            <span
+              className={`flex size-5 items-center justify-center rounded-full text-black ${badge.dotClass}`}
+            >
+              <Sparkles className="size-2.5 fill-current" />
+            </span>
             <span>{badge.label}</span>
           </motion.div>
         ))}
@@ -120,24 +134,25 @@ export function Hero({ profile }: { profile: any }) {
         {/* Centered Headline, Subtitle & Dual Pill Buttons */}
         <div className="relative z-10 flex h-full w-full flex-col items-center justify-end px-4 pb-16 pt-28 text-center sm:px-6 md:pb-24">
           <motion.div
-            initial={prefersReducedMotion ? false : { opacity: 0.001, y: 40 }}
+            initial={prefersReducedMotion ? false : { opacity: 0.001, y: 36 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, delay: 0.15, ease: FRAMER_EASE }}
-            className="flex max-w-2xl flex-col items-center"
+            className="flex max-w-3xl flex-col items-center"
           >
-            <h1 className="text-balance text-4xl font-normal leading-[1.08] tracking-[-0.025em] text-white sm:text-5xl md:text-[52px]">
-              {name}
+            <h1 className="text-[28px] font-normal leading-[1.15] tracking-[-0.02em] text-white sm:text-[36px] md:text-[42px]">
+              <span className="block">Clear insights. Real strategy.</span>
+              <span className="block">Sustainable growth.</span>
             </h1>
-            <p className="mt-4 max-w-md text-pretty text-[13px] font-normal leading-[1.55] text-white/80 sm:text-[14px]">
+            <p className="mt-3.5 max-w-md text-pretty text-[11px] font-normal leading-[1.55] text-white/75 sm:text-[12px]">
               {bio}
             </p>
 
-            <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+            <div className="mt-7 flex flex-wrap items-center justify-center gap-2.5">
               <motion.a
                 whileHover={prefersReducedMotion ? undefined : { scale: 1.03 }}
                 whileTap={prefersReducedMotion ? undefined : { scale: 0.98 }}
                 href="#work"
-                className="inline-flex items-center rounded-full border border-white/20 bg-white/15 px-6 py-2.5 text-[11px] font-semibold uppercase tracking-[0.1em] text-white backdrop-blur-md transition-colors hover:bg-white/25"
+                className="inline-flex items-center rounded-full border border-white/15 bg-white/15 px-5 py-2.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-white backdrop-blur-md transition-colors hover:bg-white/25"
               >
                 View My Work
               </motion.a>
@@ -145,7 +160,7 @@ export function Hero({ profile }: { profile: any }) {
                 whileHover={prefersReducedMotion ? undefined : { scale: 1.03 }}
                 whileTap={prefersReducedMotion ? undefined : { scale: 0.98 }}
                 href="#contact"
-                className="inline-flex items-center rounded-full bg-[#b6f42c] px-6 py-2.5 text-[11px] font-semibold uppercase tracking-[0.1em] text-black transition-colors hover:bg-[#c8fa52]"
+                className="inline-flex items-center rounded-full bg-[#b6f42c] px-5 py-2.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-black transition-colors hover:bg-[#c8fa52]"
               >
                 Let&apos;s Collaborate
               </motion.a>

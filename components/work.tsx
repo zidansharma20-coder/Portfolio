@@ -2,6 +2,7 @@
 
 import Image from 'next/image'
 import { motion, useReducedMotion } from 'framer-motion'
+import { ArrowUpRight } from 'lucide-react'
 import { Reveal } from '@/components/reveal'
 
 export type Project = {
@@ -26,7 +27,7 @@ export function Work({ initialProjects = [] }: { initialProjects?: Project[] }) 
   return (
     <section
       id="work"
-      className="w-full bg-[#060b04] px-4 py-16 text-white sm:px-6 md:px-8 md:py-20"
+      className="w-full bg-transparent px-4 py-16 text-white sm:px-6 md:px-8 md:py-20"
     >
       <Reveal>
         <div className="mb-3 inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.14em] text-[#b6f42c]">
@@ -67,7 +68,7 @@ export function Work({ initialProjects = [] }: { initialProjects?: Project[] }) 
 
             const cardContent = (
               <>
-                <div className="flex h-10 items-end justify-between gap-3 border-t border-r border-white/15 px-4 pb-1.5 transition-colors group-hover:border-white">
+                <div className="flex h-10 items-end justify-between gap-3 border-t border-r border-white/15 px-4 pb-1.5">
                   {tagsLabel ? (
                     <span className="truncate text-[11px] font-medium uppercase tracking-[0.08em] text-white">
                       {tagsLabel}
@@ -75,7 +76,7 @@ export function Work({ initialProjects = [] }: { initialProjects?: Project[] }) 
                   ) : (
                     <span />
                   )}
-                  <span className="shrink-0 text-[11px] font-normal tabular-nums text-[#8d9984] transition-colors group-hover:text-white">
+                  <span className="shrink-0 text-[11px] font-normal tabular-nums text-[#8d9984]">
                     {project.year}
                   </span>
                 </div>
@@ -87,35 +88,43 @@ export function Work({ initialProjects = [] }: { initialProjects?: Project[] }) 
                       alt={project.title}
                       fill
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                      className="object-cover transition-[transform,filter] duration-500 ease-out group-hover:scale-[1.04] group-hover:invert group-hover:contrast-110 group-hover:brightness-95"
+                      className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.06]"
                       unoptimized
                     />
+                    {href && (
+                      <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute right-3 top-3 flex size-8 translate-y-1.5 items-center justify-center rounded-full border border-white/25 bg-black/55 text-white opacity-0 backdrop-blur-md transition-all duration-300 ease-out group-hover:translate-y-0 group-hover:opacity-100"
+                      >
+                        <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:rotate-12" />
+                      </span>
+                    )}
                   </div>
                 </div>
 
                 <div className="pt-3 pl-4 pr-2">
-                  <h3 className="line-clamp-1 text-[15px] font-medium tracking-[-0.01em] text-white transition-colors group-hover:text-[#c9c9c9]">
+                  <h3 className="line-clamp-1 text-[15px] font-medium tracking-[-0.01em] text-white transition-transform duration-300 ease-out group-hover:translate-x-1">
                     {project.title}
                   </h3>
-                  <p className="mt-1 line-clamp-1 text-[13px] font-normal text-[#8d9984]">
+                  <p className="mt-1 line-clamp-1 text-[13px] font-normal text-[#8d9984] transition-transform duration-300 ease-out group-hover:translate-x-1">
                     {subtitle}
                   </p>
                 </div>
               </>
             )
 
-            const cardClassName =
-              'group flex flex-col bg-[#060b04] pb-8 transition-colors duration-300'
+            const cardClassName = 'group flex flex-col bg-transparent pb-8'
 
             return (
               <motion.div
                 key={project.slug}
                 initial={prefersReducedMotion ? false : { opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
+                whileHover={prefersReducedMotion ? undefined : { y: -6 }}
                 viewport={{ once: true, amount: 0.08 }}
                 transition={{
-                  duration: 0.65,
-                  delay: (idx % 4) * 0.08,
+                  duration: 0.55,
+                  delay: (idx % 4) * 0.07,
                   ease: FRAMER_EASE,
                 }}
               >

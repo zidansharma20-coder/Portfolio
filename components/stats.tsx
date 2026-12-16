@@ -104,7 +104,7 @@ export function Stats({
   return (
     <section
       ref={sectionRef}
-      className="w-full bg-[#060b04] px-4 py-16 text-white sm:px-6 md:px-8 md:py-20"
+      className="w-full bg-transparent px-4 py-16 text-white sm:px-6 md:px-8 md:py-20"
       aria-label="Overview and Statistics"
     >
       <div className="grid w-full grid-cols-1 gap-8 md:grid-cols-12">
@@ -127,7 +127,7 @@ export function Stats({
             </p>
           </Reveal>
 
-          <div className="mt-10 grid grid-cols-2 gap-x-8 gap-y-8 sm:grid-cols-4">
+          <div className="mt-10 grid grid-cols-2 gap-x-8 gap-y-8 border-t border-white/10 pt-8 sm:grid-cols-4">
             {stats.map((stat, i) => (
               <Reveal key={stat.id || stat.label} delay={i * 80}>
                 <p className="text-3xl font-normal tracking-[-0.02em] text-[#b6f42c] sm:text-[36px]">
