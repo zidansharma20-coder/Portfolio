@@ -119,7 +119,7 @@ export function Stats({
         {/* Right statement + description + lime-green counters */}
         <div className="md:col-span-8">
           <Reveal>
-            <h2 className="max-w-3xl text-balance text-2xl font-normal leading-[1.15] tracking-[-0.02em] text-[#b6f42c] sm:text-3xl md:text-[38px]">
+            <h2 className="max-w-3xl text-balance text-[22px] font-normal leading-[1.16] tracking-[-0.02em] text-[#b6f42c] sm:text-[28px] md:text-[34px]">
               {headline}
             </h2>
             <p className="mt-4 max-w-2xl text-[13px] font-normal leading-[1.55] text-[#8d9984] sm:text-[14px]">

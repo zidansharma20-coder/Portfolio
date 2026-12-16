@@ -47,7 +47,7 @@ export function Process() {
             <span className="size-1.5 rounded-full bg-[#b6f42c]" />
             <span>Process</span>
           </div>
-          <h2 className="text-balance text-2xl font-normal leading-[1.15] tracking-[-0.02em] text-[#b6f42c] sm:text-3xl md:text-[38px]">
+          <h2 className="text-balance text-[22px] font-normal leading-[1.16] tracking-[-0.02em] text-[#b6f42c] sm:text-[28px] md:text-[34px]">
             Creative process
           </h2>
         </Reveal>

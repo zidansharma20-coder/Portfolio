@@ -35,10 +35,10 @@ export function Work({ initialProjects = [] }: { initialProjects?: Project[] }) 
           <span>Portfolio</span>
         </div>
         <div className="flex items-baseline justify-between gap-4">
-          <h2 className="text-balance text-2xl font-normal leading-[1.15] tracking-[-0.02em] text-[#b6f42c] sm:text-3xl md:text-[38px]">
+          <h2 className="text-balance text-[22px] font-normal leading-[1.16] tracking-[-0.02em] text-[#b6f42c] sm:text-[28px] md:text-[34px]">
             Selected works
           </h2>
-          <span className="text-2xl font-normal tabular-nums tracking-[-0.02em] text-[#b6f42c] sm:text-3xl md:text-[38px]">
+          <span className="text-[22px] font-normal tabular-nums tracking-[-0.02em] text-[#b6f42c] sm:text-[28px] md:text-[34px]">
             {String(initialProjects.length).padStart(2, '0')}
           </span>
         </div>

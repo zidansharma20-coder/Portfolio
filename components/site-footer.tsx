@@ -55,7 +55,7 @@ export function SiteFooter({ profile }: { profile: any }) {
               whileHover={prefersReducedMotion ? undefined : { opacity: 0.8 }}
               transition={{ duration: 0.2 }}
               href={`mailto:${email}`}
-              className="inline-block break-all text-2xl font-normal leading-[1.15] tracking-[-0.02em] text-[#b6f42c] transition-opacity sm:text-3xl md:text-[38px]"
+              className="inline-block break-all text-[22px] font-normal leading-[1.16] tracking-[-0.02em] text-[#b6f42c] transition-opacity sm:text-[28px] md:text-[34px]"
             >
               {email}
             </motion.a>

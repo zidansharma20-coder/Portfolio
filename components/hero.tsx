@@ -139,7 +139,7 @@ export function Hero({ profile }: { profile: any }) {
             transition={{ duration: 0.9, delay: 0.15, ease: FRAMER_EASE }}
             className="flex max-w-3xl flex-col items-center"
           >
-            <h1 className="text-[28px] font-normal leading-[1.15] tracking-[-0.02em] text-white sm:text-[36px] md:text-[42px]">
+            <h1 className="text-[32px] font-normal leading-[1.12] tracking-[-0.025em] text-white sm:text-[42px] md:text-[48px]">
               <span className="block">Clear insights. Real strategy.</span>
               <span className="block">Sustainable growth.</span>
             </h1>
