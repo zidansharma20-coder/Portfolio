@@ -13,48 +13,42 @@ export function Brands({ items = [] }: { items?: BrandItem[] }) {
   return (
     <section
       id="brands"
-      className="w-full px-3 py-16 sm:px-5 md:py-20"
+      className="w-full bg-[#060b04] py-8 md:py-12"
+      aria-label="Brands I worked with"
     >
       <Reveal>
-        <h2
-          className="text-balance text-[32px] font-normal uppercase leading-[1.1em] tracking-[0.04em] text-white md:text-[40px]"
-          style={{ fontFamily: 'var(--font-display-medium)' }}
-        >
-          Brands I Worked With
-        </h2>
-      </Reveal>
-
-      <Reveal delay={100}>
         {items.length === 0 ? (
-          <div className="mt-8 border-y border-[#4a4a4a] py-10 text-center text-sm text-[#9e9e9e]">
+          <div className="mx-4 border-y border-white/10 py-8 text-center text-sm text-[#8d9984] sm:mx-6 md:mx-8">
             No brand logos added yet. Upload logos from the admin dashboard.
           </div>
         ) : (
-          <div className="relative mt-8 overflow-hidden py-2">
+          <div className="relative overflow-hidden py-2">
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 bg-gradient-to-r from-black to-transparent md:w-24"
+              className="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 bg-gradient-to-r from-[#060b04] to-transparent md:w-24"
             />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 bg-gradient-to-l from-black to-transparent md:w-24"
+              className="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 bg-gradient-to-l from-[#060b04] to-transparent md:w-24"
             />
 
-            <div className="animate-brands-marquee flex w-max items-center gap-6 hover:[animation-play-state:paused]">
+            <div className="animate-brands-marquee flex w-max items-center gap-4 hover:[animation-play-state:paused]">
               {track.map((brand, idx) => (
                 <div
                   key={`${brand.id}-${idx}`}
-                  className="group relative h-20 w-44 shrink-0 overflow-hidden rounded-xl"
+                  className="group relative flex h-16 w-44 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white px-5 py-3 shadow-sm transition-transform duration-300 hover:scale-[1.03]"
                   title={brand.name}
                 >
-                  <Image
-                    src={brand.logoUrl}
-                    alt={brand.name}
-                    fill
-                    sizes="176px"
-                    className="object-cover grayscale transition-all duration-300 ease-out group-hover:scale-110 group-hover:grayscale-0"
-                    unoptimized
-                  />
+                  <div className="relative h-full w-full">
+                    <Image
+                      src={brand.logoUrl}
+                      alt={brand.name}
+                      fill
+                      sizes="176px"
+                      className="object-contain grayscale transition-all duration-300 ease-out group-hover:grayscale-0"
+                      unoptimized
+                    />
+                  </div>
                 </div>
               ))}
             </div>

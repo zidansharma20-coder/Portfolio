@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   colorScheme: 'dark',
-  themeColor: '#000000',
+  themeColor: '#060b04',
 }
 
 export default function RootLayout({
@@ -21,8 +21,8 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className="dark bg-black text-white">
-      <body className="antialiased bg-black text-white font-sans selection:bg-white selection:text-black">
+    <html lang="en" className="dark bg-[#060b04] text-white">
+      <body className="antialiased bg-[#060b04] text-white font-sans selection:bg-[#b6f42c] selection:text-black">
         <SmoothScroll />
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}

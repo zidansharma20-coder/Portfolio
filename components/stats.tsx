@@ -57,17 +57,20 @@ function AnimatedCounter({
   }, [active, target])
 
   return (
-    <span
-      className="tabular-nums"
-      style={{ fontFamily: '"Neue Power Ultra", "Neue Power Ultra Placeholder", sans-serif' }}
-    >
+    <span className="tabular-nums">
       {count}
       {suffix}
     </span>
   )
 }
 
-export function Stats({ items = [] }: { items?: StatItem[] }) {
+export function Stats({
+  items = [],
+  profile,
+}: {
+  items?: StatItem[]
+  profile?: any
+}) {
   const sectionRef = useRef<HTMLElement>(null)
   const [hasEntered, setHasEntered] = useState(false)
 
@@ -84,34 +87,63 @@ export function Stats({ items = [] }: { items?: StatItem[] }) {
           observer.disconnect()
         }
       },
-      { threshold: 0.25 },
+      { threshold: 0.2 },
     )
 
     observer.observe(el)
     return () => observer.disconnect()
   }, [])
 
+  const headline =
+    profile?.aboutText?.trim() ||
+    'Creating striking visuals, compositions and creative experiences that stand out.'
+  const subtext =
+    profile?.bio?.trim() ||
+    'From concept development to final art direction, every visual system is crafted to help brands, campaigns, and ideas communicate with clarity and impact.'
+
   return (
     <section
       ref={sectionRef}
-      className="border-y border-[#4a4a4a]/60 bg-black py-16 text-white md:py-20"
-      aria-label="Statistics"
+      className="w-full bg-[#060b04] px-4 py-16 text-white sm:px-6 md:px-8 md:py-20"
+      aria-label="Overview and Statistics"
     >
-      <div className="grid w-full grid-cols-2 gap-x-6 gap-y-12 px-3 sm:px-5 md:grid-cols-4">
-        {stats.map((stat, i) => (
-          <Reveal key={stat.id || stat.label} delay={i * 90} className="text-center">
-            <p className="text-5xl font-normal tracking-tight text-white md:text-6xl lg:text-7xl">
-              <AnimatedCounter
-                target={stat.target}
-                suffix={stat.suffix}
-                active={hasEntered}
-              />
-            </p>
-            <p className="mt-3 text-xs uppercase tracking-wider text-[#9e9e9e] md:text-sm">
-              {stat.label}
+      <div className="grid w-full grid-cols-1 gap-8 md:grid-cols-12">
+        {/* Left label */}
+        <Reveal className="md:col-span-4">
+          <div className="inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.16em] text-[#b6f42c]">
+            <span className="size-1.5 rounded-full bg-[#b6f42c]" />
+            <span>Overview</span>
+          </div>
+        </Reveal>
+
+        {/* Right statement + description + lime-green counters */}
+        <div className="md:col-span-8">
+          <Reveal>
+            <h2 className="max-w-3xl text-balance text-2xl font-normal leading-[1.15] tracking-[-0.02em] text-[#b6f42c] sm:text-3xl md:text-[38px]">
+              {headline}
+            </h2>
+            <p className="mt-4 max-w-2xl text-[13px] font-normal leading-[1.55] text-[#8d9984] sm:text-[14px]">
+              {subtext}
             </p>
           </Reveal>
-        ))}
+
+          <div className="mt-10 grid grid-cols-2 gap-x-8 gap-y-8 sm:grid-cols-4">
+            {stats.map((stat, i) => (
+              <Reveal key={stat.id || stat.label} delay={i * 80}>
+                <p className="text-3xl font-normal tracking-[-0.02em] text-[#b6f42c] sm:text-[36px]">
+                  <AnimatedCounter
+                    target={stat.target}
+                    suffix={stat.suffix}
+                    active={hasEntered}
+                  />
+                </p>
+                <p className="mt-1.5 text-xs font-normal leading-snug text-[#8d9984]">
+                  {stat.label}
+                </p>
+              </Reveal>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   )

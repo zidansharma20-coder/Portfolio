@@ -57,10 +57,10 @@ export default async function Page() {
     <>
       <main>
         <Hero profile={profile} />
-        <Experience items={mappedExperiences} />
+        <Stats items={mappedStats} profile={profile} />
         <Brands items={mappedBrands} />
+        <Experience items={mappedExperiences} />
         <Work initialProjects={mappedProjects} />
-        <Stats items={mappedStats} />
       </main>
       <SiteFooter profile={profile} />
     </>

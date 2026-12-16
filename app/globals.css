@@ -5,38 +5,22 @@
 @custom-variant dark (&:is(.dark *));
 
 @font-face {
-  font-family: 'Neue Power Regular';
-  src: url('https://framerusercontent.com/assets/QXAefq0IygXMlmGarRVTH4cY6I.woff2') format('woff2');
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
   font-display: swap;
+  src: url('https://framerusercontent.com/assets/vQyevYAyHtARFwPqUzQGpnDs.woff2') format('woff2');
 }
 @font-face {
-  font-family: 'Neue Power Medium';
-  src: url('https://framerusercontent.com/assets/7yv2zFoEgODIVvLfCLg31ZMocpw.woff2') format('woff2');
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
   font-display: swap;
-}
-@font-face {
-  font-family: 'Neue Power Light';
-  src: url('https://framerusercontent.com/assets/qBJ3JXVI76qKkBHMlCZ7KYuAkY.woff2') format('woff2');
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Neue Power Ultra';
-  src: url('https://framerusercontent.com/assets/JAdDDDyPsjm2hIHn2BJaH3vV5I.woff2') format('woff2');
-  font-display: swap;
+  src: url('https://framerusercontent.com/assets/d3tHnaQIAeqiE5hGcRw4mmgWYU.woff2') format('woff2');
 }
 @font-face {
   font-family: 'Neue Haas Grotesk Display Pro 55 Roman';
   src: url('https://framerusercontent.com/assets/IGWbFgBOn2RPYxQ4MtkdneBWQ.woff2') format('woff2');
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Neue Haas Grotesk Text Pro 55 Roman';
-  src: url('https://framerusercontent.com/assets/SuaOzCrzVKBLwE3J5pvQXNPCDg8.woff2') format('woff2');
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Neue Haas Grotesk Text Pro 65 Medium';
-  src: url('https://framerusercontent.com/assets/QBWg9SGcY33LqITmCBpWOgHaJ7A.woff2') format('woff2');
   font-display: swap;
 }
 @font-face {
@@ -48,14 +32,8 @@
 }
 
 @theme inline {
-  --font-sans: 'Neue Haas Grotesk Display Pro 55 Roman', 'Inter', Arial, sans-serif;
-  --font-text: 'Neue Haas Grotesk Text Pro 55 Roman', 'Inter', Arial, sans-serif;
-  --font-medium-pro: 'Neue Haas Grotesk Text Pro 65 Medium', 'Inter', Arial, sans-serif;
-  --font-display: 'Neue Power Regular', Arial, sans-serif;
-  --font-display-medium: 'Neue Power Medium', Arial, sans-serif;
-  --font-display-light: 'Neue Power Light', Arial, sans-serif;
-  --font-display-ultra: 'Neue Power Ultra', Arial, sans-serif;
-  --font-serif: Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter', 'Neue Haas Grotesk Display Pro 55 Roman', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: 'Inter', 'Neue Haas Grotesk Display Pro 55 Roman', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'Azeret Mono', monospace;
   --color-ring: var(--ring);
   --color-input: var(--input);
@@ -86,29 +64,27 @@
 
 :root {
   color-scheme: dark;
-  --framer-black: rgb(0, 0, 0);
-  --framer-dark-gray: rgb(74, 74, 74);
-  --framer-muted: rgb(158, 158, 158);
-  --framer-white: rgb(255, 255, 255);
-  --framer-light-gray: rgb(201, 201, 201);
-  --background: #000000;
+  --brand-lime: #b6f42c;
+  --brand-surface: #060b04;
+  --brand-muted: #8d9984;
+  --background: #060b04;
   --foreground: #ffffff;
-  --card: #0a0a0a;
+  --card: #0c1309;
   --card-foreground: #ffffff;
-  --popover: #0a0a0a;
+  --popover: #0c1309;
   --popover-foreground: #ffffff;
-  --primary: #ffffff;
+  --primary: #b6f42c;
   --primary-foreground: #000000;
-  --secondary: #121212;
+  --secondary: #10190c;
   --secondary-foreground: #ffffff;
-  --muted: #141414;
-  --muted-foreground: #9e9e9e;
-  --accent: #c9c9c9;
+  --muted: #10190c;
+  --muted-foreground: #8d9984;
+  --accent: #b6f42c;
   --accent-foreground: #000000;
   --destructive: #ef4444;
-  --border: #4a4a4a;
-  --input: #4a4a4a;
-  --ring: #9e9e9e;
+  --border: rgba(255, 255, 255, 0.12);
+  --input: rgba(255, 255, 255, 0.12);
+  --ring: #b6f42c;
   --radius: 0.75rem;
 }
 
@@ -118,39 +94,11 @@
   }
   body {
     @apply bg-background text-foreground;
+    font-family: var(--font-sans);
   }
 }
 
 @layer utilities {
-  .hero-gradient {
-    background:
-      radial-gradient(ellipse 55% 60% at 18% 25%, oklch(0.93 0.035 255 / 0.8), transparent 65%),
-      radial-gradient(ellipse 50% 55% at 82% 20%, oklch(0.94 0.03 75 / 0.75), transparent 65%),
-      radial-gradient(ellipse 60% 50% at 55% 70%, oklch(0.94 0.03 300 / 0.6), transparent 65%);
-  }
-
-  .reveal {
-    opacity: 0;
-    transform: translateY(28px);
-    transition:
-      opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
-      transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .reveal.is-visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  .img-reveal {
-    clip-path: inset(0 0 100% 0);
-    transition: clip-path 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .img-reveal.is-visible {
-    clip-path: inset(0 0 0% 0);
-  }
-
   @keyframes brands-marquee {
     0% {
       transform: translateX(0);
@@ -166,13 +114,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .reveal,
-  .img-reveal,
   .animate-brands-marquee {
-    opacity: 1;
-    transform: none;
-    clip-path: none;
-    transition: none;
     animation: none;
   }
 

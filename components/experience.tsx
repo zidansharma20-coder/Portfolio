@@ -19,25 +19,26 @@ export function Experience({ items = [] }: { items?: ExperienceItem[] }) {
   return (
     <section
       id="experience"
-      className="w-full px-3 py-16 sm:px-5 md:py-20"
+      className="w-full bg-[#060b04] px-4 py-16 text-white sm:px-6 md:px-8 md:py-20"
     >
       <Reveal>
-        <h2
-          className="text-balance text-[32px] font-normal uppercase leading-[1.1em] tracking-[0.04em] text-white md:text-[40px]"
-          style={{ fontFamily: 'var(--font-display-medium)' }}
-        >
-          Work Experience
+        <div className="mb-3 inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.14em] text-[#b6f42c]">
+          <span className="size-1.5 rounded-full bg-[#b6f42c]" />
+          <span>Career</span>
+        </div>
+        <h2 className="text-balance text-2xl font-normal leading-[1.15] tracking-[-0.02em] text-[#b6f42c] sm:text-3xl md:text-[38px]">
+          Work experience
         </h2>
       </Reveal>
 
       {items.length === 0 ? (
         <Reveal delay={100}>
-          <div className="mt-8 border-y border-[#4a4a4a] py-10 text-sm text-[#9e9e9e]">
+          <div className="mt-8 border-y border-white/10 py-10 text-sm text-[#8d9984]">
             No experience entries added yet. Add roles from the admin dashboard.
           </div>
         </Reveal>
       ) : (
-        <div className="mt-8 border-b border-[#4a4a4a]">
+        <div className="mt-8 border-b border-white/10">
           {items.map((item, idx) => (
             <motion.article
               key={item.id}
@@ -49,34 +50,31 @@ export function Experience({ items = [] }: { items?: ExperienceItem[] }) {
                 delay: idx * 0.06,
                 ease: FRAMER_EASE,
               }}
-              className="group border-t border-[#4a4a4a] transition-colors hover:border-white"
+              className="group border-t border-white/10 transition-colors hover:border-white"
             >
               <div className="grid grid-cols-1 md:grid-cols-12">
                 <div className="flex items-center py-2.5 pr-4 md:col-span-3 md:py-3.5">
-                  <span
-                    className="text-[12px] font-normal uppercase leading-[1.3em] tracking-wide tabular-nums text-[#9e9e9e] transition-colors group-hover:text-white md:text-[13px]"
-                    style={{ fontFamily: 'var(--font-mono)' }}
-                  >
+                  <span className="text-xs font-normal tracking-wide tabular-nums text-[#8d9984] transition-colors group-hover:text-white md:text-[13px]">
                     {item.period}
                   </span>
                 </div>
 
-                <div className="flex items-center py-1.5 md:col-span-5 md:border-l md:border-[#4a4a4a] md:px-5 md:py-3.5">
-                  <h3 className="text-[13px] font-medium uppercase leading-[1.3em] tracking-wide text-[#9e9e9e] transition-colors group-hover:text-white">
+                <div className="flex items-center py-1.5 md:col-span-5 md:border-l md:border-white/10 md:px-5 md:py-3.5">
+                  <h3 className="text-[13px] font-medium tracking-tight text-[#8d9984] transition-colors group-hover:text-white md:text-[14px]">
                     {item.role}
                   </h3>
                 </div>
 
-                <div className="flex items-center pb-3 pt-1 md:col-span-4 md:border-l md:border-[#4a4a4a] md:py-3.5 md:pl-5">
-                  <span className="text-[13px] font-normal uppercase leading-[1.3em] tracking-wide text-[#9e9e9e] transition-colors group-hover:text-white">
+                <div className="flex items-center pb-3 pt-1 md:col-span-4 md:border-l md:border-white/10 md:py-3.5 md:pl-5">
+                  <span className="text-[13px] font-normal tracking-tight text-[#8d9984] transition-colors group-hover:text-white">
                     {item.company}
                   </span>
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 border-t border-[#4a4a4a]/60 md:grid-cols-12">
+              <div className="grid grid-cols-1 border-t border-white/10 md:grid-cols-12">
                 <div className="py-4 md:col-span-9 md:col-start-4 md:px-5 md:py-5">
-                  <p className="text-xs leading-relaxed text-[#9e9e9e] transition-colors group-hover:text-white/90 md:text-sm">
+                  <p className="text-[13px] font-normal leading-[1.55] text-[#8d9984] transition-colors group-hover:text-white/90 sm:text-[14px]">
                     {item.description}
                   </p>
                 </div>

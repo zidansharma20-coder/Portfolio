@@ -5,13 +5,6 @@ import { motion, useReducedMotion } from 'framer-motion'
 import { FramerFlipLink } from '@/components/framer-flip-link'
 import { Reveal } from '@/components/reveal'
 
-const navLinks = [
-  { label: 'Home', href: '#home' },
-  { label: 'Experience', href: '#experience' },
-  { label: 'Work', href: '#work' },
-  { label: 'Contact', href: '#contact' },
-]
-
 export function SiteFooter({ profile }: { profile: any }) {
   const [time, setTime] = useState('')
   const prefersReducedMotion = useReducedMotion()
@@ -45,27 +38,24 @@ export function SiteFooter({ profile }: { profile: any }) {
   return (
     <footer
       id="contact"
-      className="border-t border-[#4a4a4a]/60 bg-black pt-16 pb-8 text-white md:pt-20"
+      className="border-t border-white/10 bg-[#060b04] pt-16 pb-8 text-white md:pt-20"
     >
-      <div className="flex w-full flex-col gap-16 px-3 sm:px-5 md:gap-24">
+      <div className="flex w-full flex-col gap-16 px-4 sm:px-6 md:gap-20 md:px-8">
         {/* Top CTA Block */}
         <div className="flex flex-col items-start gap-2">
           <Reveal>
-            <p
-              className="text-[13px] font-normal uppercase leading-[1.3em] tracking-[-0.01em] text-white sm:text-[14px]"
-              style={{ fontFamily: 'var(--font-sans)' }}
-            >
-              Have an Idea Worth Visualizing?
-            </p>
+            <div className="mb-1 inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.14em] text-[#b6f42c]">
+              <span className="size-1.5 rounded-full bg-[#b6f42c]" />
+              <span>Have an Idea Worth Visualizing?</span>
+            </div>
           </Reveal>
 
           <Reveal delay={80}>
             <motion.a
-              whileHover={prefersReducedMotion ? undefined : { opacity: 0.75 }}
+              whileHover={prefersReducedMotion ? undefined : { opacity: 0.8 }}
               transition={{ duration: 0.2 }}
               href={`mailto:${email}`}
-              className="inline-block break-all text-2xl font-normal uppercase leading-[1.1em] tracking-[-0.01em] text-white transition-opacity sm:text-3xl md:text-[38px]"
-              style={{ fontFamily: 'var(--font-display-medium)' }}
+              className="inline-block break-all text-2xl font-normal leading-[1.15] tracking-[-0.02em] text-[#b6f42c] transition-opacity sm:text-3xl md:text-[38px]"
             >
               {email}
             </motion.a>
@@ -73,20 +63,17 @@ export function SiteFooter({ profile }: { profile: any }) {
 
           {/* Giant Display Name Wordmark */}
           <Reveal delay={140} className="mt-4 w-full overflow-hidden">
-            <h2
-              className="w-full text-[clamp(2.5rem,10.2vw,8.5rem)] font-normal uppercase leading-[0.88] tracking-[-0.01em] text-white"
-              style={{ fontFamily: 'var(--font-display-ultra)' }}
-            >
+            <h2 className="w-full text-[clamp(2.5rem,9.5vw,8rem)] font-medium uppercase leading-[0.9] tracking-[-0.03em] text-white">
               {name}
             </h2>
           </Reveal>
         </div>
 
-        {/* Bottom 4-Column Metadata Row (Helium Haze style) */}
+        {/* Bottom 4-Column Metadata Row */}
         <div className="grid grid-cols-1 gap-8 pt-4 sm:grid-cols-2 lg:grid-cols-4">
           {/* Social */}
-          <div className="flex gap-4 text-[13px] uppercase leading-[1.3em] tracking-[-0.01em] sm:text-[14px]">
-            <span className="shrink-0 text-[#9e9e9e]">Social:</span>
+          <div className="flex gap-4 text-[13px] leading-[1.4] tracking-[-0.01em] sm:text-[14px]">
+            <span className="shrink-0 text-[#8d9984]">Social:</span>
             <div className="flex flex-col gap-1">
               {socials.length > 0 ? (
                 socials.map((s) => (
@@ -95,37 +82,31 @@ export function SiteFooter({ profile }: { profile: any }) {
                     label={s.label}
                     href={s.href}
                     external
-                    className="text-white"
+                    className="text-[13px] text-white md:text-[14px]"
                   />
                 ))
               ) : (
-                <span className="text-[#9e9e9e]">—</span>
+                <span className="text-[#8d9984]">—</span>
               )}
             </div>
           </div>
 
           {/* Location */}
-          <div className="flex gap-4 text-[13px] uppercase leading-[1.3em] tracking-[-0.01em] sm:text-[14px]">
-            <span className="shrink-0 text-[#9e9e9e]">Location:</span>
+          <div className="flex gap-4 text-[13px] leading-[1.4] tracking-[-0.01em] sm:text-[14px]">
+            <span className="shrink-0 text-[#8d9984]">Location:</span>
             <div className="flex flex-col gap-1 text-white">
               <span>Dhaka, Bangladesh</span>
-              <span
-                className="tabular-nums text-white"
-                style={{ fontFamily: 'var(--font-mono)' }}
-              >
-                {time || '—'}
-              </span>
+              <span className="tabular-nums text-white">{time || '—'}</span>
             </div>
           </div>
 
           {/* Contact */}
-          <div className="flex gap-4 text-[13px] uppercase leading-[1.3em] tracking-[-0.01em] sm:text-[14px]">
-            <span className="shrink-0 text-[#9e9e9e]">Contact:</span>
+          <div className="flex gap-4 text-[13px] leading-[1.4] tracking-[-0.01em] sm:text-[14px]">
+            <span className="shrink-0 text-[#8d9984]">Contact:</span>
             <div className="flex flex-col gap-1 text-white">
               <a
                 href="tel:+8801305586553"
-                className="tabular-nums transition-opacity hover:opacity-75"
-                style={{ fontFamily: 'var(--font-mono)' }}
+                className="tabular-nums transition-colors hover:text-[#b6f42c]"
               >
                 +8801305586553
               </a>
@@ -133,8 +114,8 @@ export function SiteFooter({ profile }: { profile: any }) {
           </div>
 
           {/* Expertise */}
-          <div className="flex gap-4 text-[13px] uppercase leading-[1.3em] tracking-[-0.01em] sm:text-[14px]">
-            <span className="shrink-0 text-[#9e9e9e]">Expertise:</span>
+          <div className="flex gap-4 text-[13px] leading-[1.4] tracking-[-0.01em] sm:text-[14px]">
+            <span className="shrink-0 text-[#8d9984]">Expertise:</span>
             <div className="flex flex-col gap-1 text-white">
               <span>Creative Visualization</span>
               <span>&amp; Art Direction</span>
@@ -142,21 +123,11 @@ export function SiteFooter({ profile }: { profile: any }) {
           </div>
         </div>
 
-        {/* Bottom Copyright & Quick Nav */}
-        <div className="flex flex-col justify-between gap-4 border-t border-[#4a4a4a]/40 pt-6 sm:flex-row sm:items-center">
-          <p className="text-xs uppercase tracking-[-0.01em] text-[#9e9e9e]">
+        {/* Bottom Copyright */}
+        <div className="border-t border-white/10 pt-6">
+          <p className="text-xs tracking-[-0.01em] text-[#8d9984]">
             © 2026 {name}. All rights reserved.
           </p>
-
-          <nav aria-label="Footer">
-            <ul className="flex flex-wrap gap-x-6 gap-y-2">
-              {navLinks.map((link) => (
-                <li key={link.href}>
-                  <FramerFlipLink label={link.label} href={link.href} />
-                </li>
-              ))}
-            </ul>
-          </nav>
         </div>
       </div>
     </footer>

@@ -26,20 +26,18 @@ export function Work({ initialProjects = [] }: { initialProjects?: Project[] }) 
   return (
     <section
       id="work"
-      className="w-full px-3 py-16 sm:px-5 md:py-20"
+      className="w-full bg-[#060b04] px-4 py-16 text-white sm:px-6 md:px-8 md:py-20"
     >
       <Reveal>
+        <div className="mb-3 inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.14em] text-[#b6f42c]">
+          <span className="size-1.5 rounded-full bg-[#b6f42c]" />
+          <span>Portfolio</span>
+        </div>
         <div className="flex items-baseline justify-between gap-4">
-          <h2
-            className="text-balance text-[32px] font-normal uppercase leading-[1.1em] tracking-[0.04em] text-white md:text-[40px]"
-            style={{ fontFamily: 'var(--font-display-medium)' }}
-          >
-            Selected Works
+          <h2 className="text-balance text-2xl font-normal leading-[1.15] tracking-[-0.02em] text-[#b6f42c] sm:text-3xl md:text-[38px]">
+            Selected works
           </h2>
-          <span
-            className="text-[32px] font-normal tabular-nums leading-[1.1em] tracking-[0.04em] text-white md:text-[40px]"
-            style={{ fontFamily: 'var(--font-mono)' }}
-          >
+          <span className="text-2xl font-normal tabular-nums tracking-[-0.02em] text-[#b6f42c] sm:text-3xl md:text-[38px]">
             {String(initialProjects.length).padStart(2, '0')}
           </span>
         </div>
@@ -47,7 +45,7 @@ export function Work({ initialProjects = [] }: { initialProjects?: Project[] }) 
 
       {initialProjects.length === 0 ? (
         <Reveal delay={100}>
-          <div className="mt-8 border-y border-[#4a4a4a] py-16 text-center text-[#9e9e9e]">
+          <div className="mt-8 border-y border-white/10 py-16 text-center text-sm text-[#8d9984]">
             No projects added yet.
           </div>
         </Reveal>
@@ -69,43 +67,37 @@ export function Work({ initialProjects = [] }: { initialProjects?: Project[] }) 
 
             const cardContent = (
               <>
-                {/* Top metadata bar matching Framer .framer-1v9gkqf */}
-                <div className="flex h-10 items-end justify-between gap-3 border-t border-r border-[#9e9e9e]/60 px-4 pb-1.5 transition-colors group-hover:border-white">
+                <div className="flex h-10 items-end justify-between gap-3 border-t border-r border-white/15 px-4 pb-1.5 transition-colors group-hover:border-white">
                   {tagsLabel ? (
-                    <span className="truncate text-xs font-normal uppercase tracking-wide text-white">
+                    <span className="truncate text-[11px] font-medium uppercase tracking-[0.08em] text-white">
                       {tagsLabel}
                     </span>
                   ) : (
                     <span />
                   )}
-                  <span
-                    className="shrink-0 text-xs font-normal tabular-nums text-[#9e9e9e] transition-colors group-hover:text-white"
-                    style={{ fontFamily: 'var(--font-mono)' }}
-                  >
+                  <span className="shrink-0 text-[11px] font-normal tabular-nums text-[#8d9984] transition-colors group-hover:text-white">
                     {project.year}
                   </span>
                 </div>
 
-                {/* Square artwork frame */}
                 <div className="pt-2">
-                  <div className="relative aspect-square w-full overflow-hidden bg-[#0a0a0a]">
+                  <div className="relative aspect-square w-full overflow-hidden bg-[#0c1309]">
                     <Image
                       src={project.image || '/placeholder.svg'}
                       alt={project.title}
                       fill
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                      className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                      className="object-cover transition-[transform,filter] duration-500 ease-out group-hover:scale-[1.04] group-hover:invert group-hover:contrast-110 group-hover:brightness-95"
                       unoptimized
                     />
                   </div>
                 </div>
 
-                {/* Bottom title & subtitle */}
                 <div className="pt-3 pl-4 pr-2">
-                  <h3 className="line-clamp-1 text-sm font-medium uppercase tracking-tight text-white transition-colors group-hover:text-[#c9c9c9] md:text-[15px]">
+                  <h3 className="line-clamp-1 text-[15px] font-medium tracking-[-0.01em] text-white transition-colors group-hover:text-[#c9c9c9]">
                     {project.title}
                   </h3>
-                  <p className="mt-1 line-clamp-1 text-xs text-[#9e9e9e] md:text-[13px]">
+                  <p className="mt-1 line-clamp-1 text-[13px] font-normal text-[#8d9984]">
                     {subtitle}
                   </p>
                 </div>
@@ -113,7 +105,7 @@ export function Work({ initialProjects = [] }: { initialProjects?: Project[] }) 
             )
 
             const cardClassName =
-              'group flex flex-col bg-black pb-8 transition-[filter] duration-300 ease-out hover:invert'
+              'group flex flex-col bg-[#060b04] pb-8 transition-colors duration-300'
 
             return (
               <motion.div

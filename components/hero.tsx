@@ -1,15 +1,40 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useRef } from 'react'
 import Image from 'next/image'
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
-import { ArrowUpRight } from 'lucide-react'
 import { SiteNav } from '@/components/site-nav'
 
 const FRAMER_EASE = [0.22, 1, 0.36, 1] as const
 
+const floatingBadges = [
+  {
+    label: 'Visual Storytelling',
+    dotClass: 'bg-sky-400',
+    positionClass: 'left-[10%] top-[44%] lg:left-[18%]',
+    delay: 0.25,
+  },
+  {
+    label: 'Art Direction',
+    dotClass: 'bg-[#b6f42c]',
+    positionClass: 'right-[10%] top-[46%] lg:right-[18%]',
+    delay: 0.35,
+  },
+  {
+    label: 'Brand Strategy',
+    dotClass: 'bg-[#d9f99d]',
+    positionClass: 'left-[7%] bottom-[26%] lg:left-[12%]',
+    delay: 0.45,
+  },
+  {
+    label: 'Campaign Design',
+    dotClass: 'bg-fuchsia-400',
+    positionClass: 'right-[7%] bottom-[24%] lg:right-[12%]',
+    delay: 0.55,
+  },
+]
+
 export function Hero({ profile }: { profile: any }) {
-  const [time, setTime] = useState('')
   const stageRef = useRef<HTMLDivElement>(null)
   const prefersReducedMotion = useReducedMotion()
 
@@ -18,23 +43,6 @@ export function Hero({ profile }: { profile: any }) {
     offset: ['start start', 'end start'],
   })
   const imageY = useTransform(scrollYProgress, [0, 1], ['0%', '14%'])
-
-  useEffect(() => {
-    const updateClock = () => {
-      setTime(
-        new Intl.DateTimeFormat('en-US', {
-          timeZone: 'Asia/Dhaka',
-          hour: '2-digit',
-          minute: '2-digit',
-          second: '2-digit',
-          hour12: true,
-        }).format(new Date()),
-      )
-    }
-    updateClock()
-    const timer = setInterval(updateClock, 1000)
-    return () => clearInterval(timer)
-  }, [])
 
   const portraitSrc =
     profile?.heroImage && profile.heroImage.trim() !== '' && profile.heroImage !== 'null'
@@ -45,19 +53,22 @@ export function Hero({ profile }: { profile: any }) {
 
   const name = profile?.name?.trim() ? profile.name : 'Zidan Sharma'
   const role = profile?.role?.trim() ? profile.role.split('/')[0].trim() : 'Visualizer'
+  const bio =
+    profile?.bio?.trim() ||
+    'Creating striking visuals, compositions and creative experiences that help brands, campaigns and ideas stand out.'
 
   return (
-    <section id="home" className="relative overflow-hidden bg-black text-white">
+    <section id="home" className="relative overflow-hidden bg-[#060b04] text-white">
       <SiteNav brandName={name} />
 
-      {/* ── Upper Visual Stage (Framer 82vh hero with entrance & scroll parallax) ── */}
+      {/* ── Upper Visual Stage (Centered editorial hero matching reference header) ── */}
       <div
         ref={stageRef}
-        className="relative h-[82vh] min-h-[540px] w-full overflow-hidden bg-black"
+        className="relative h-[88vh] min-h-[600px] w-full overflow-hidden bg-[#060b04]"
       >
         <motion.div
-          initial={prefersReducedMotion ? false : { opacity: 0.001, y: -140, scale: 1.35 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
+          initial={prefersReducedMotion ? false : { opacity: 0.001, scale: 1.15 }}
+          animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1.15, ease: FRAMER_EASE }}
           style={prefersReducedMotion ? undefined : { y: imageY }}
           className="absolute inset-0 will-change-transform"
@@ -68,114 +79,79 @@ export function Hero({ profile }: { profile: any }) {
             fill
             priority
             sizes="100vw"
-            className="object-cover brightness-90"
-            style={{ objectPosition: profile?.heroImagePosition || 'center center' }}
+            className="object-cover brightness-95"
+            style={{ objectPosition: profile?.heroImagePosition || 'center 25%' }}
             unoptimized
           />
         </motion.div>
 
+        {/* Signature lime-olive atmospheric glow + bottom fade matching reference SS */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-black/45"
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              'radial-gradient(ellipse 65% 50% at 24% 62%, rgba(182, 244, 44, 0.32), transparent 68%), radial-gradient(ellipse 55% 45% at 75% 48%, rgba(163, 230, 53, 0.14), transparent 70%)',
+          }}
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/50 via-transparent to-black/50"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#060b04]/55 via-transparent to-[#060b04]"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-60 bg-gradient-to-t from-[#060b04] via-[#060b04]/85 to-transparent"
         />
 
-        <div className="relative z-10 flex h-full w-full flex-col justify-end px-3 pb-6 pt-24 sm:px-5 md:pb-8">
+        {/* Floating glass badges */}
+        {floatingBadges.map((badge) => (
           <motion.div
-            initial={prefersReducedMotion ? false : { opacity: 0.001, y: 80 }}
+            key={badge.label}
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 0.18, ease: FRAMER_EASE }}
-            className="flex flex-col justify-between gap-6 md:flex-row md:items-end"
+            transition={{ duration: 0.7, delay: badge.delay, ease: FRAMER_EASE }}
+            className={`pointer-events-none absolute z-10 hidden items-center gap-2 rounded-full border border-white/15 bg-[#12180e]/65 px-3.5 py-1.5 text-[11px] font-medium tracking-wide text-white/90 backdrop-blur-md md:inline-flex ${badge.positionClass}`}
           >
-            {/* Left: Name & Role */}
-            <div className="max-w-xl">
-              <h1
-                className="text-[28px] font-normal uppercase leading-[100%] tracking-[0.05em] text-white sm:text-[36px] md:text-[48px]"
-                style={{ fontFamily: 'var(--font-display)' }}
-              >
-                {name}
-              </h1>
-              <p
-                className="mt-2.5 text-[16px] font-normal uppercase leading-[100%] tracking-[0.05em] text-white/85 md:text-[20px]"
-                style={{ fontFamily: 'var(--font-text)' }}
-              >
-                {role}
-              </p>
-            </div>
+            <span className={`size-2 rounded-full ${badge.dotClass}`} />
+            <span>{badge.label}</span>
+          </motion.div>
+        ))}
 
-            {/* Right: CTAs */}
-            <div className="flex flex-wrap items-center gap-3 md:justify-end">
+        {/* Centered Headline, Subtitle & Dual Pill Buttons */}
+        <div className="relative z-10 flex h-full w-full flex-col items-center justify-end px-4 pb-16 pt-28 text-center sm:px-6 md:pb-24">
+          <motion.div
+            initial={prefersReducedMotion ? false : { opacity: 0.001, y: 40 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.9, delay: 0.15, ease: FRAMER_EASE }}
+            className="flex max-w-2xl flex-col items-center"
+          >
+            <h1 className="text-balance text-4xl font-normal leading-[1.08] tracking-[-0.025em] text-white sm:text-5xl md:text-[52px]">
+              {name}
+            </h1>
+            <p className="mt-4 max-w-md text-pretty text-[13px] font-normal leading-[1.55] text-white/80 sm:text-[14px]">
+              {bio}
+            </p>
+
+            <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
               <motion.a
                 whileHover={prefersReducedMotion ? undefined : { scale: 1.03 }}
                 whileTap={prefersReducedMotion ? undefined : { scale: 0.98 }}
                 href="#work"
-                className="group inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-xs font-medium uppercase tracking-wider text-black transition-colors hover:bg-[#c9c9c9]"
+                className="inline-flex items-center rounded-full border border-white/20 bg-white/15 px-6 py-2.5 text-[11px] font-semibold uppercase tracking-[0.1em] text-white backdrop-blur-md transition-colors hover:bg-white/25"
               >
                 View My Work
-                <ArrowUpRight className="size-3.5 transition-transform group-hover:rotate-45" />
               </motion.a>
               <motion.a
                 whileHover={prefersReducedMotion ? undefined : { scale: 1.03 }}
                 whileTap={prefersReducedMotion ? undefined : { scale: 0.98 }}
                 href="#contact"
-                className="inline-flex items-center gap-2 rounded-full border border-white/50 bg-black/50 px-5 py-2.5 text-xs font-medium uppercase tracking-wider text-white backdrop-blur transition-colors hover:bg-white hover:text-black"
+                className="inline-flex items-center rounded-full bg-[#b6f42c] px-6 py-2.5 text-[11px] font-semibold uppercase tracking-[0.1em] text-black transition-colors hover:bg-[#c8fa52]"
               >
                 Let&apos;s Collaborate
               </motion.a>
             </div>
           </motion.div>
         </div>
-      </div>
-
-      {/* ── Bottom Metadata Strip (Framer 1280px bar, #000000 bg, #ffffff & #9e9e9e text) ── */}
-      <div className="border-t border-[#4a4a4a]/60 bg-black text-white">
-        <motion.div
-          initial={prefersReducedMotion ? false : { opacity: 0, y: -24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.3, ease: FRAMER_EASE }}
-          className="grid w-full grid-cols-1 gap-6 px-3 py-6 sm:grid-cols-3 sm:px-5"
-        >
-          {/* Location & Live Time */}
-          <div className="flex gap-4 text-xs uppercase tracking-wider sm:text-sm">
-            <span className="shrink-0 text-[#9e9e9e]">Location:</span>
-            <div className="flex flex-col gap-1 font-normal text-white">
-              <span>Dhaka, Bangladesh</span>
-              <span
-                className="tabular-nums text-white"
-                style={{ fontFamily: 'var(--font-mono)' }}
-              >
-                {time || '—'}
-              </span>
-            </div>
-          </div>
-
-          {/* Availability */}
-          <div className="flex gap-4 text-xs uppercase tracking-wider sm:text-sm">
-            <span className="shrink-0 text-[#9e9e9e]">Available:</span>
-            <div className="flex flex-col gap-1 font-normal text-white">
-              <span className="inline-flex items-center gap-2">
-                <span className="relative flex size-2">
-                  <span className="absolute inline-flex size-full animate-ping rounded-full bg-white opacity-60" />
-                  <span className="relative inline-flex size-2 rounded-full bg-white" />
-                </span>
-                Standing By
-              </span>
-              <span className="text-[#9e9e9e]">[For Creative Projects]</span>
-            </div>
-          </div>
-
-          {/* Expertise */}
-          <div className="flex gap-4 text-xs uppercase tracking-wider sm:text-sm">
-            <span className="shrink-0 text-[#9e9e9e]">Expertise:</span>
-            <div className="flex flex-col gap-1 font-normal text-white">
-              <span>Creative Visualization</span>
-              <span className="text-[#9e9e9e]">&amp; Art Direction</span>
-            </div>
-          </div>
-        </motion.div>
       </div>
     </section>
   )
