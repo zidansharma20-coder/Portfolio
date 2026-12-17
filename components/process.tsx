@@ -38,7 +38,7 @@ export function Process() {
   return (
     <section
       id="process"
-      className="relative w-full overflow-hidden bg-transparent px-4 py-16 text-white sm:px-6 md:px-8 md:py-24"
+      className="relative w-full overflow-hidden bg-transparent px-4 py-14 text-white sm:px-6 md:px-8 md:py-16"
     >
       <div className="relative z-10 w-full">
         {/* Eyebrow + Section Headline */}

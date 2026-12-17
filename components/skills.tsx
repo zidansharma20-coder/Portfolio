@@ -29,11 +29,11 @@ export function Skills() {
   return (
     <section
       id="skills"
-      className="relative w-full overflow-hidden bg-transparent px-4 py-16 text-white sm:px-6 md:px-8 md:py-20"
+      className="relative w-full overflow-hidden bg-transparent px-4 py-14 text-white sm:px-6 md:px-8 md:py-16"
       aria-label="Skills"
     >
       {/* Eyebrow + Section Headline */}
-      <Reveal className="mb-10">
+      <Reveal className="mb-6">
         <div className="mb-3 inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.14em] text-[#b6f42c]">
           <span className="size-1.5 rounded-full bg-[#b6f42c]" />
           <span>Capabilities</span>
@@ -44,7 +44,7 @@ export function Skills() {
       </Reveal>
 
       {/* Orbital Solar System */}
-      <div className="relative mx-auto flex h-[440px] w-full max-w-4xl items-center justify-center sm:h-[580px] md:h-[640px]">
+      <div className="relative mx-auto flex h-[410px] w-full max-w-4xl items-center justify-center sm:h-[520px] md:h-[580px]">
         {/* Concentric Orbital Rings */}
         <div
           aria-hidden="true"

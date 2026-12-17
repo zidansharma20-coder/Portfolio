@@ -66,24 +66,32 @@ export function Hero({ profile }: { profile: any }) {
     <section id="home" className="relative overflow-hidden bg-transparent text-white">
       <SiteNav brandName={name} />
 
-      {/* ── Upper Visual Stage (Clean natural hero banner with no overlay layers) ── */}
+      {/* ── Upper Visual Stage (Clear upper banner, seamless bottom blend around CTA buttons) ── */}
       <div
         ref={stageRef}
         className="relative min-h-[540px] w-full overflow-hidden bg-transparent"
       >
-        <motion.div
-          initial={prefersReducedMotion ? false : { opacity: 0.001 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 1.0, ease: FRAMER_EASE }}
-          style={prefersReducedMotion ? undefined : { y: imageY }}
-          className="w-full will-change-transform"
+        <div
+          className="relative w-full"
+          style={{
+            WebkitMaskImage: 'linear-gradient(to bottom, black 0%, black 74%, transparent 100%)',
+            maskImage: 'linear-gradient(to bottom, black 0%, black 74%, transparent 100%)',
+          }}
         >
-          <img
-            src={portraitSrc}
-            alt={`Portrait of ${name}`}
-            className="block h-auto w-full"
-          />
-        </motion.div>
+          <motion.div
+            initial={prefersReducedMotion ? false : { opacity: 0.001 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 1.0, ease: FRAMER_EASE }}
+            style={prefersReducedMotion ? undefined : { y: imageY }}
+            className="w-full will-change-transform"
+          >
+            <img
+              src={portraitSrc}
+              alt={`Portrait of ${name}`}
+              className="block h-auto w-full"
+            />
+          </motion.div>
+        </div>
 
         {/* Floating frosted-glass pills with colored sparkle badges */}
         {floatingBadges.map((badge) => (

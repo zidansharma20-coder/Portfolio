@@ -27,7 +27,7 @@ export function Work({ initialProjects = [] }: { initialProjects?: Project[] }) 
   return (
     <section
       id="work"
-      className="w-full bg-transparent px-4 py-16 text-white sm:px-6 md:px-8 md:py-20"
+      className="w-full bg-transparent px-4 py-14 text-white sm:px-6 md:px-8 md:py-16"
     >
       <Reveal>
         <div className="mb-3 inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.14em] text-[#b6f42c]">

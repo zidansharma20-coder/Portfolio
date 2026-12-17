@@ -13,7 +13,7 @@ export function Brands({ items = [] }: { items?: BrandItem[] }) {
   return (
     <section
       id="brands"
-      className="w-full bg-transparent py-8 md:py-12"
+      className="w-full bg-transparent py-8 md:py-10"
       aria-label="Brands I worked with"
     >
       <Reveal>

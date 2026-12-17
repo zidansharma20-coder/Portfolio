@@ -104,7 +104,7 @@ export function Stats({
   return (
     <section
       ref={sectionRef}
-      className="w-full bg-transparent px-4 py-16 text-white sm:px-6 md:px-8 md:py-20"
+      className="w-full bg-transparent px-4 py-14 text-white sm:px-6 md:px-8 md:py-16"
       aria-label="Overview and Statistics"
     >
       <div className="grid w-full grid-cols-1 gap-8 md:grid-cols-12">
