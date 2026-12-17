@@ -32,7 +32,7 @@ export function Brands({ items = [] }: { items?: BrandItem[] }) {
             }}
           >
 
-            <div className="animate-brands-marquee flex w-max items-center gap-4 hover:[animation-play-state:paused]">
+            <div className="animate-brands-marquee flex w-max items-center gap-4 will-change-transform hover:[animation-play-state:paused]">
               {track.map((brand, idx) => (
                 <div
                   key={`${brand.id}-${idx}`}

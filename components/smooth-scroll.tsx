@@ -1,49 +1,80 @@
 'use client'
 
-import { useEffect } from 'react'
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useState,
+  type ReactNode,
+} from 'react'
 import Lenis from 'lenis'
 
-export function SmoothScroll() {
-  useEffect(() => {
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (prefersReducedMotion) return
+type SmoothScrollContextValue = {
+  lenis: Lenis | null
+  scrollTo: (target: string | number | HTMLElement, offset?: number) => void
+}
 
-    const lenis = new Lenis({
-      duration: 1.15,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+const HEADER_OFFSET = -72
+
+const SmoothScrollContext = createContext<SmoothScrollContextValue>({
+  lenis: null,
+  scrollTo: () => {},
+})
+
+export function useSmoothScroll() {
+  return useContext(SmoothScrollContext)
+}
+
+export function SmoothScroll({ children }: { children: ReactNode }) {
+  const [lenis, setLenis] = useState<Lenis | null>(null)
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
+    if (mediaQuery.matches) return
+
+    const instance = new Lenis({
+      lerp: 0.09,
       smoothWheel: true,
+      syncTouch: false,
+      wheelMultiplier: 1,
+      anchors: { offset: HEADER_OFFSET },
     })
+
+    setLenis(instance)
 
     let rafId = 0
     const raf = (time: number) => {
-      lenis.raf(time)
+      instance.raf(time)
       rafId = requestAnimationFrame(raf)
     }
     rafId = requestAnimationFrame(raf)
 
-    const onAnchorClick = (e: MouseEvent) => {
-      const target = e.target as HTMLElement | null
-      const anchor = target?.closest('a[href^="#"]') as HTMLAnchorElement | null
-      if (!anchor) return
-
-      const hash = anchor.getAttribute('href')
-      if (!hash || hash === '#') return
-
-      const el = document.querySelector(hash)
-      if (!el) return
-
-      e.preventDefault()
-      lenis.scrollTo(el as HTMLElement, { offset: -72 })
-    }
-
-    document.addEventListener('click', onAnchorClick)
-
     return () => {
-      document.removeEventListener('click', onAnchorClick)
       cancelAnimationFrame(rafId)
-      lenis.destroy()
+      instance.destroy()
+      setLenis(null)
     }
   }, [])
 
-  return null
+  const scrollTo = (target: string | number | HTMLElement, offset = HEADER_OFFSET) => {
+    if (lenis) {
+      lenis.scrollTo(target, { offset })
+      return
+    }
+
+    if (typeof target === 'number') {
+      window.scrollTo({ top: target, behavior: 'auto' })
+    } else if (typeof target === 'string') {
+      const el = document.querySelector(target)
+      el?.scrollIntoView({ behavior: 'auto' })
+    } else {
+      target.scrollIntoView({ behavior: 'auto' })
+    }
+  }
+
+  return (
+    <SmoothScrollContext.Provider value={{ lenis, scrollTo }}>
+      {children}
+    </SmoothScrollContext.Provider>
+  )
 }

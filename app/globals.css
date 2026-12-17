@@ -92,14 +92,14 @@
   * {
     @apply border-border outline-ring/50;
   }
+  html {
+    overflow-x: clip;
+  }
   body {
     @apply bg-background text-foreground;
     font-family: var(--font-sans);
     background-color: #060b04;
-    background-image:
-      radial-gradient(ellipse 80% 45% at 15% 18%, rgba(182, 244, 44, 0.16), transparent 70%),
-      radial-gradient(ellipse 75% 40% at 85% 52%, rgba(182, 244, 44, 0.12), transparent 70%),
-      radial-gradient(ellipse 80% 45% at 15% 88%, rgba(182, 244, 44, 0.22), rgba(154, 218, 34, 0.08) 46%, transparent 72%);
+    overflow-x: clip;
   }
 }
 
