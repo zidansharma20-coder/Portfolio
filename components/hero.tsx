@@ -1,7 +1,6 @@
 'use client'
 
 import { useRef } from 'react'
-import Image from 'next/image'
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
 import { Sparkles } from 'lucide-react'
 import { SiteNav } from '@/components/site-nav'
@@ -67,51 +66,24 @@ export function Hero({ profile }: { profile: any }) {
     <section id="home" className="relative overflow-hidden bg-transparent text-white">
       <SiteNav brandName={name} />
 
-      {/* ── Upper Visual Stage (Exact proportion & atmosphere of reference header) ── */}
+      {/* ── Upper Visual Stage (Clean natural hero banner with no overlay layers) ── */}
       <div
         ref={stageRef}
-        className="relative h-[92vh] min-h-[640px] w-full overflow-hidden bg-transparent"
+        className="relative min-h-[540px] w-full overflow-hidden bg-transparent"
       >
-        <div
-          className="absolute inset-0"
-          style={{
-            WebkitMaskImage: 'linear-gradient(to bottom, black 64%, transparent 100%)',
-            maskImage: 'linear-gradient(to bottom, black 64%, transparent 100%)',
-          }}
+        <motion.div
+          initial={prefersReducedMotion ? false : { opacity: 0.001 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 1.0, ease: FRAMER_EASE }}
+          style={prefersReducedMotion ? undefined : { y: imageY }}
+          className="w-full will-change-transform"
         >
-          <motion.div
-            initial={prefersReducedMotion ? false : { opacity: 0.001, scale: 1.12 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1.15, ease: FRAMER_EASE }}
-            style={prefersReducedMotion ? undefined : { y: imageY }}
-            className="absolute inset-0 will-change-transform"
-          >
-            <Image
-              src={portraitSrc}
-              alt={`Portrait of ${name}`}
-              fill
-              priority
-              sizes="100vw"
-              className="object-cover brightness-95"
-              style={{ objectPosition: profile?.heroImagePosition || 'center 22%' }}
-              unoptimized
-            />
-          </motion.div>
-
-          {/* Diagonal lime-olive atmospheric sweep */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0"
-            style={{
-              background:
-                'radial-gradient(ellipse 68% 52% at 22% 58%, rgba(176, 224, 72, 0.36), transparent 65%), radial-gradient(ellipse 50% 42% at 78% 48%, rgba(163, 230, 53, 0.14), transparent 70%)',
-            }}
+          <img
+            src={portraitSrc}
+            alt={`Portrait of ${name}`}
+            className="block h-auto w-full"
           />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/45 via-transparent to-transparent"
-          />
-        </div>
+        </motion.div>
 
         {/* Floating frosted-glass pills with colored sparkle badges */}
         {floatingBadges.map((badge) => (
@@ -132,7 +104,7 @@ export function Hero({ profile }: { profile: any }) {
         ))}
 
         {/* Centered Headline, Subtitle & Dual Pill Buttons */}
-        <div className="relative z-10 flex h-full w-full flex-col items-center justify-end px-4 pb-16 pt-28 text-center sm:px-6 md:pb-24">
+        <div className="absolute inset-0 z-10 flex w-full flex-col items-center justify-end px-4 pb-16 pt-28 text-center sm:px-6 md:pb-24">
           <motion.div
             initial={prefersReducedMotion ? false : { opacity: 0.001, y: 36 }}
             animate={{ opacity: 1, y: 0 }}

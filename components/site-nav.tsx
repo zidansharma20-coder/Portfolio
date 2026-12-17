@@ -53,7 +53,7 @@ export function SiteNav({ brandName }: { brandName?: string }) {
         'fixed inset-x-0 top-0 z-40 transition-colors duration-300',
         scrolled
           ? 'border-b border-white/10 bg-black/80 backdrop-blur-md'
-          : 'bg-gradient-to-b from-black/60 via-black/25 to-transparent',
+          : 'bg-transparent',
       )}
     >
       <div className="relative flex w-full items-center justify-between px-5 py-4 sm:px-8">
@@ -74,30 +74,19 @@ export function SiteNav({ brandName }: { brandName?: string }) {
           </span>
         </a>
 
-        {/* Center: Uppercase Nav Links */}
-        <nav
-          className="hidden items-center gap-7 lg:absolute lg:left-1/2 lg:flex lg:-translate-x-1/2"
-          aria-label="Main"
-        >
-          {links.map((link) => (
-            <FramerFlipLink
-              key={link.href}
-              label={link.label}
-              href={link.href}
-              isActive={active === link.href.slice(1)}
-              className="text-[10.5px] font-medium tracking-[0.14em] md:text-[10.5px]"
-            />
-          ))}
-        </nav>
-
-        {/* Right: White Pill CTA + Mobile Menu Toggle */}
+        {/* Right: Uppercase Nav Links + Mobile Menu Toggle */}
         <div className="flex items-center gap-3">
-          <a
-            href="#contact"
-            className="hidden rounded-full bg-white px-5 py-2.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-black transition-transform hover:scale-[1.03] hover:bg-[#e5e5e5] sm:inline-flex"
-          >
-            Let&apos;s Talk
-          </a>
+          <nav className="hidden items-center gap-7 lg:flex" aria-label="Main">
+            {links.map((link) => (
+              <FramerFlipLink
+                key={link.href}
+                label={link.label}
+                href={link.href}
+                isActive={active === link.href.slice(1)}
+                className="text-[10.5px] font-medium tracking-[0.14em] md:text-[10.5px]"
+              />
+            ))}
+          </nav>
 
           <button
             type="button"
