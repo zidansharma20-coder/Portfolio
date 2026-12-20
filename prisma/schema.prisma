@@ -14,22 +14,20 @@ model User {
 }
 
 model Profile {
-  id                String   @id @default(auto()) @map("_id") @db.ObjectId
-  name              String?
-  role              String?
-  bio               String?
+  id           String @id @default(auto()) @map("_id") @db.ObjectId
+  name         String?
+  role         String?
+  bio          String?
   profileImage      String?
   heroImage         String?
   heroImagePosition String?
-  heroHeadline      String?
-  heroSubheadline   String?
   aboutText         String?
-  email             String?
-  linkedin          String?
-  instagram         String?
-  dribbble          String?
-  behance           String?
-  updatedAt         DateTime @updatedAt
+  email        String?
+  linkedin     String?
+  instagram    String?
+  dribbble     String?
+  behance      String?
+  updatedAt    DateTime @updatedAt
 }
 
 model Project {
