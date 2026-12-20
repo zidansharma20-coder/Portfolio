@@ -1,11 +1,13 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 
 const W = { color: '#fff' }
 
 export function SiteFooter({ profile }: { profile: any }) {
   const [time, setTime] = useState('')
+  const wrapRef = useRef<HTMLDivElement>(null)
+  const nameRef = useRef<HTMLHeadingElement>(null)
 
   useEffect(() => {
     const updateClock = () => {
@@ -28,6 +30,38 @@ export function SiteFooter({ profile }: { profile: any }) {
   const email = profile?.email?.trim() ? profile.email : 'zidansharma20@gmail.com'
   const phone = profile?.phone?.trim() ? profile.phone : '+8801305586553'
 
+  useLayoutEffect(() => {
+    const wrap = wrapRef.current
+    const text = nameRef.current
+    if (!wrap || !text) return
+
+    const fit = () => {
+      const available = wrap.clientWidth
+      if (!available) return
+
+      const family = getComputedStyle(text).fontFamily
+      const ctx = document.createElement('canvas').getContext('2d')
+      if (!ctx) return
+      const base = 200
+      ctx.font = `400 ${base}px ${family}`
+      // @ts-ignore letterSpacing is supported in modern browsers
+      if ('letterSpacing' in ctx) ctx.letterSpacing = `${-0.05 * base}px`
+      const m = ctx.measureText(name)
+      const ink = m.actualBoundingBoxLeft + m.actualBoundingBoxRight
+      if (!ink) return
+
+      const scale = available / ink
+      text.style.fontSize = `${base * scale}px`
+      text.style.marginLeft = `${m.actualBoundingBoxLeft * scale}px`
+    }
+
+    fit()
+    const ro = new ResizeObserver(fit)
+    ro.observe(wrap)
+    document.fonts?.ready.then(fit)
+    return () => ro.disconnect()
+  }, [name])
+
   const socials: { label: string; href: string }[] = []
   if (profile?.instagram) socials.push({ label: 'Instagram', href: profile.instagram })
   if (profile?.behance) socials.push({ label: 'Behance', href: profile.behance })
@@ -47,7 +81,7 @@ export function SiteFooter({ profile }: { profile: any }) {
     <footer
       id="contact"
       style={{ ['--guide-color' as string]: '#ffffff1a', background: '#131313', color: '#fff' }}
-      className="relative flex w-full flex-col justify-between overflow-x-clip rounded-none border-t border-[#eee] px-5 pt-[calc(clamp(48px,6vw,110px)+85px)] pb-[calc(7vw+85px)] md:px-10"
+      className="relative flex w-full flex-col justify-between overflow-x-clip rounded-none border-t border-[#eee] pt-[calc(clamp(48px,6vw,110px)+85px)] pb-[calc(7vw+85px)]"
     >
       <div className="flex flex-col gap-10 md:flex-row md:justify-between">
         <div>
@@ -90,7 +124,7 @@ export function SiteFooter({ profile }: { profile: any }) {
             ))}
           </div>
 
-          <div>
+          <div className="md:text-right">
             <p style={W}>Dhaka, Bangladesh</p>
             <p style={W}>{time}</p>
             <a href={`tel:${phone.replace(/\s/g, '')}`} style={W} className={linkClass}>
@@ -100,12 +134,15 @@ export function SiteFooter({ profile }: { profile: any }) {
         </div>
       </div>
 
-      <h1
-        style={W}
-        className="mt-[clamp(60px,8vw,120px)] select-none whitespace-nowrap text-center text-[15.4vw] font-normal leading-[0.8] tracking-[-0.05em]"
-      >
-        {name}
-      </h1>
+      <div ref={wrapRef} className="mt-[clamp(60px,8vw,120px)] w-full">
+        <h1
+          ref={nameRef}
+          style={{ ...W, fontWeight: 400, letterSpacing: '-0.05em' }}
+          className="m-0 block select-none whitespace-nowrap text-[15vw] leading-[0.8]"
+        >
+          {name}
+        </h1>
+      </div>
     </footer>
   )
 }

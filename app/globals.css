@@ -60,6 +60,9 @@
   --input: var(--line-light);
   --ring: var(--text);
   --radius: 0px;
+
+  /* Shared left/right edge = project edge (86px at 1892px wide) */
+  --page-x: clamp(20px, 4.55vw, 120px);
 }
 
 html {
@@ -88,6 +91,23 @@ button {
 body {
   background: var(--bg);
   overflow-x: clip;
+}
+
+/* ---------- Shared page edge ----------
+   Backgrounds (hero image, black footer box) stay full width.
+   Only the content inside follows the project edges. */
+/* Brands marquee: full screen width, logos disappear at the screen edges */
+main > section:has(.animate-brands-marquee) {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  overflow-x: clip;
+}
+main > section,
+footer,
+#hero > header,
+.page-edge {
+  padding-left: var(--page-x) !important;
+  padding-right: var(--page-x) !important;
 }
 
 .sec-label {

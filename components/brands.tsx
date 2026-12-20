@@ -22,16 +22,7 @@ export function Brands({ items = [] }: { items?: BrandItem[] }) {
             No brand logos added yet. Upload logos from the admin dashboard.
           </div>
         ) : (
-          <div
-            className="relative overflow-hidden py-2"
-            style={{
-              WebkitMaskImage:
-                'linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%)',
-              maskImage:
-                'linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%)',
-            }}
-          >
-
+          <div className="relative overflow-hidden py-2">
             <div className="animate-brands-marquee flex w-max items-center gap-4 will-change-transform hover:[animation-play-state:paused]">
               {track.map((brand, idx) => (
                 <div
