@@ -1,77 +1,178 @@
-generator client {
-  provider = "prisma-client-js"
+const W = { color: '#fff' }
+const FEATURES = '"blwf" 1, "cv09" 1, "cv03" 1, "cv04" 1, "cv11" 1'
+
+function NavLink({ href, children, arrow, external }: { href: string; children: React.ReactNode; arrow?: boolean; external?: boolean }) {
+  return (
+    <a
+      href={href}
+      {...(external ? { target: '_blank', rel: 'noreferrer' } : {})}
+      className="group flex items-center gap-[10px]"
+      style={W}
+    >
+      <span className="relative block overflow-hidden">
+        <span className="block transition-transform duration-300 group-hover:-translate-y-full" style={W}>
+          {children}
+        </span>
+        <span
+          aria-hidden="true"
+          className="absolute left-0 top-full block transition-transform duration-300 group-hover:-translate-y-full"
+          style={{ color: '#787878' }}
+        >
+          {children}
+        </span>
+      </span>
+      {arrow && (
+        <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" className="shrink-0">
+          <path
+            d="M 6.357 10.139 L 5.621 9.402 L 6.96 8.069 C 7.125 7.909 7.305 7.741 7.5 7.568 C 7.699 7.39 7.904 7.215 8.116 7.041 C 8.327 6.863 8.53 6.696 8.725 6.54 C 8.924 6.383 9.106 6.243 9.271 6.121 L 9.093 6.324 C 8.92 6.358 8.744 6.391 8.566 6.425 C 8.393 6.455 8.217 6.48 8.04 6.501 C 7.866 6.518 7.69 6.527 7.513 6.527 L 1 6.527 L 1 5.473 L 7.513 5.473 C 7.69 5.473 7.866 5.484 8.04 5.505 C 8.217 5.522 8.393 5.545 8.566 5.575 C 8.744 5.604 8.92 5.638 9.093 5.676 L 9.271 5.879 C 9.055 5.714 8.808 5.522 8.528 5.302 C 8.253 5.077 7.978 4.847 7.703 4.61 C 7.428 4.373 7.181 4.146 6.96 3.931 L 5.621 2.598 L 6.357 1.861 L 10.496 6 Z"
+            fill="#fff"
+          />
+        </svg>
+      )}
+    </a>
+  )
 }
 
-datasource db {
-  provider = "mongodb"
-  url      = env("DATABASE_URL")
-}
+export function Hero({ profile }: { profile?: any }) {
+  const name = profile?.name?.trim() ? profile.name : 'Zidan Sharma'
+  const heroSrc = profile?.heroImage?.trim() ? profile.heroImage : '/hero.jpg'
+  const heroPos = profile?.heroImagePosition?.trim() ? profile.heroImagePosition : 'center'
 
-model User {
-  id       String @id @default(auto()) @map("_id") @db.ObjectId
-  email    String @unique
-  password String
-}
+  const headline = profile?.heroHeadline?.trim() ? profile.heroHeadline : 'Bold design real impact.'
+  const parts = headline.trim().split(/\s+/)
+  const lastWord = parts.length > 1 ? parts[parts.length - 1] : ''
+  const accentWord = parts.length > 2 ? parts[parts.length - 2] : ''
+  const leftText = parts.length > 2 ? parts.slice(0, -2).join(' ') : parts.length > 1 ? parts[0] : headline
 
-model Profile {
-  id                String   @id @default(auto()) @map("_id") @db.ObjectId
-  name              String?
-  role              String?
-  bio               String?
-  profileImage      String?
-  heroImage         String?
-  heroImagePosition String?
-  heroHeadline      String?
-  heroSubheadline   String?
-  aboutText         String?
-  email             String?
-  linkedin          String?
-  instagram         String?
-  dribbble          String?
-  behance           String?
-  updatedAt         DateTime @updatedAt
-}
+  const subheadline = profile?.heroSubheadline?.trim()
+    ? profile.heroSubheadline
+    : 'Content Creator\nGraphic & Web Designer\nPowered by curiosity (and a lot of coffee)'
+  const subLines = subheadline.split('\n').filter((l: string) => l.trim())
 
-model Project {
-  id          String @id @default(auto()) @map("_id") @db.ObjectId
-  title       String
-  description String
-  imageUrl    String?
-  link        String?
-  repoUrl     String?
-  tags        String[]
-  year        String?
-  order       Int      @default(0)
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
-}
+  const socials: { label: string; href: string }[] = []
+  if (profile?.instagram) socials.push({ label: 'Instagram', href: profile.instagram })
+  if (profile?.behance) socials.push({ label: 'Behance', href: profile.behance })
+  if (profile?.linkedin) socials.push({ label: 'LinkedIn', href: profile.linkedin })
+  if (profile?.dribbble) socials.push({ label: 'Dribbble', href: profile.dribbble })
 
-model Experience {
-  id          String @id @default(auto()) @map("_id") @db.ObjectId
-  period      String
-  role        String
-  company     String
-  description String
-  order       Int      @default(0)
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
-}
+  const nav = [
+    { label: 'Home', href: '#hero' },
+    { label: 'Experience', href: '#experience' },
+    { label: 'Works', href: '#works' },
+    { label: 'Contact', href: '#contact' },
+  ]
+  const services = ['Brand Identity', 'Web Design', 'Web Development', 'Packaging']
 
-model Brand {
-  id        String   @id @default(auto()) @map("_id") @db.ObjectId
-  name      String
-  logoUrl   String
-  order     Int      @default(0)
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-}
+  const small = 'text-[14px] font-medium leading-[20px] tracking-[-0.06px]'
+  const navText = 'text-[14px] font-medium leading-[1.2em] tracking-[-0.06em]'
+  const bigText =
+    'text-[46px] md:max-[1199px]:text-[58px] min-[1200px]:text-[72px] leading-[1.1em]'
 
-model Stat {
-  id        String   @id @default(auto()) @map("_id") @db.ObjectId
-  target    Int
-  suffix    String   @default("+")
-  label     String
-  order     Int      @default(0)
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  return (
+    <section
+      id="hero"
+      style={{
+        ['--guide-color' as string]: '#a3a3a31f',
+        color: '#fff',
+        height: '100vh',
+      }}
+      className="relative mx-auto flex h-[100svh] w-full max-w-[1920px] flex-col justify-end overflow-hidden px-5 py-10 md:px-10 min-[1200px]:px-[72px]"
+    >
+      {/* Fixed-frame image: always fills the hero box, cropped with cover */}
+      <div className="absolute inset-0 -z-10 overflow-hidden">
+        <img
+          src={heroSrc}
+          alt=""
+          style={{ objectPosition: heroPos, objectFit: 'cover', width: '100%', height: '100%', display: 'block' }}
+        />
+      </div>
+
+      <header className="absolute inset-x-0 top-0 z-10 grid grid-cols-1 px-5 pt-10 md:grid-cols-2 md:px-10 min-[1200px]:px-[72px]">
+        <p
+          style={{ ...W, fontFeatureSettings: FEATURES }}
+          className="text-[22px] font-medium leading-[1.2em] tracking-[-0.04em]"
+        >
+          {name}©
+        </p>
+
+        <div className={`hidden gap-3 md:flex ${navText}`}>
+          <nav className="flex flex-1 flex-col gap-1">
+            {nav.map((l) => (
+              <NavLink key={l.label} href={l.href}>
+                {l.label}
+              </NavLink>
+            ))}
+          </nav>
+          <nav className="flex flex-1 flex-col gap-1">
+            {services.map((s) => (
+              <NavLink key={s} href="#works">
+                {s}
+              </NavLink>
+            ))}
+          </nav>
+          <nav className="flex max-w-[128px] flex-1 flex-col gap-1">
+            {socials.map((s) => (
+              <NavLink key={s.label} href={s.href} arrow external>
+                {s.label}
+              </NavLink>
+            ))}
+          </nav>
+        </div>
+      </header>
+
+      <div className="relative z-[1] flex flex-1 flex-col items-center justify-between">
+        <div className="min-h-[40px] w-full" />
+
+        <div className="flex w-full flex-col items-center gap-[2px] md:flex-row md:justify-between md:gap-0">
+          <h1
+            style={{ ...W, fontWeight: 500, letterSpacing: '-0.06em', fontFeatureSettings: FEATURES }}
+            className={`${bigText} text-left md:flex-1`}
+          >
+            {leftText}
+          </h1>
+          <div className="flex items-center gap-[18px] md:flex-1 md:justify-end">
+            {accentWord && (
+              <span
+                style={{
+                  ...W,
+                  fontFamily: "'Instrument Serif', Georgia, 'Times New Roman', serif",
+                  fontStyle: 'italic',
+                  fontWeight: 400,
+                  letterSpacing: 0,
+                }}
+                className={bigText}
+              >
+                {accentWord}
+              </span>
+            )}
+            {lastWord && (
+              <span
+                style={{ ...W, fontWeight: 500, letterSpacing: '-0.06em', fontFeatureSettings: FEATURES }}
+                className={bigText}
+              >
+                {lastWord}
+              </span>
+            )}
+          </div>
+        </div>
+
+        <div
+          className={`flex w-full flex-col items-start justify-between gap-4 md:flex-row md:items-end ${small}`}
+          style={{ fontFeatureSettings: FEATURES }}
+        >
+          <div className="w-[272px] max-w-full">
+            {subLines.map((line: string, i: number) => (
+              <p key={i} style={W}>
+                {line}
+              </p>
+            ))}
+          </div>
+          <div className="flex flex-col items-start md:items-end">
+            <p style={W}>Made by</p>
+            <p style={{ ...W, fontWeight: 700 }}>{name}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
 }
