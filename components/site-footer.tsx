@@ -1,13 +1,11 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { motion, useReducedMotion } from 'framer-motion'
-import { FramerFlipLink } from '@/components/framer-flip-link'
-import { Reveal } from '@/components/reveal'
+
+const W = { color: '#fff' }
 
 export function SiteFooter({ profile }: { profile: any }) {
   const [time, setTime] = useState('')
-  const prefersReducedMotion = useReducedMotion()
 
   useEffect(() => {
     const updateClock = () => {
@@ -27,7 +25,8 @@ export function SiteFooter({ profile }: { profile: any }) {
   }, [])
 
   const name = profile?.name?.trim() ? profile.name : 'Zidan Sharma'
-  const email = profile?.email?.trim() ? profile.email : 'hello@zidansharma.com'
+  const email = profile?.email?.trim() ? profile.email : 'zidansharma20@gmail.com'
+  const phone = profile?.phone?.trim() ? profile.phone : '+8801305586553'
 
   const socials: { label: string; href: string }[] = []
   if (profile?.instagram) socials.push({ label: 'Instagram', href: profile.instagram })
@@ -35,101 +34,78 @@ export function SiteFooter({ profile }: { profile: any }) {
   if (profile?.linkedin) socials.push({ label: 'LinkedIn', href: profile.linkedin })
   if (profile?.dribbble) socials.push({ label: 'Dribbble', href: profile.dribbble })
 
+  const navLinks = [
+    { label: 'Home', href: '#' },
+    { label: 'Works', href: '#works' },
+    { label: 'Process', href: '#process' },
+    { label: 'Skills', href: '#skills' },
+  ]
+
+  const linkClass = 'block transition-opacity duration-200 hover:opacity-60'
+
   return (
     <footer
       id="contact"
-      className="bg-transparent pt-14 pb-8 text-white md:pt-16"
+      style={{ ['--guide-color' as string]: '#ffffff1a', background: '#131313', color: '#fff' }}
+      className="relative flex w-full flex-col justify-between overflow-x-clip rounded-none border-t border-[#eee] px-5 pt-[calc(clamp(48px,6vw,110px)+85px)] pb-[calc(7vw+85px)] md:px-10"
     >
-      <div className="flex w-full flex-col gap-16 px-4 sm:px-6 md:gap-20 md:px-8">
-        {/* Top CTA Block */}
-        <div className="flex flex-col items-start gap-2">
-          <Reveal>
-            <div className="mb-1 inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.14em] text-[#b6f42c]">
-              <span className="size-1.5 rounded-full bg-[#b6f42c]" />
-              <span>Have an Idea Worth Visualizing?</span>
-            </div>
-          </Reveal>
-
-          <Reveal delay={80}>
-            <motion.a
-              whileHover={prefersReducedMotion ? undefined : { opacity: 0.8 }}
-              transition={{ duration: 0.2 }}
-              href={`mailto:${email}`}
-              className="inline-block break-all text-[22px] font-normal leading-[1.16] tracking-[-0.02em] text-[#b6f42c] transition-opacity sm:text-[28px] md:text-[34px]"
-            >
-              {email}
-            </motion.a>
-          </Reveal>
-
-          {/* Giant Display Name Wordmark */}
-          <Reveal delay={140} className="mt-4 w-full overflow-hidden">
-            <h2 className="w-full text-[clamp(2.5rem,9.5vw,8rem)] font-medium uppercase leading-[0.9] tracking-[-0.03em] text-white">
-              {name}
-            </h2>
-          </Reveal>
+      <div className="flex flex-col gap-10 md:flex-row md:justify-between">
+        <div>
+          <h2
+            style={W}
+            className="text-[clamp(30px,2.4vw,46px)] font-medium leading-[1.05] tracking-[-0.04em]"
+          >
+            Let’s collaborate.
+          </h2>
+          <a
+            href={`mailto:${email}`}
+            style={W}
+            className="mt-3 block text-[clamp(14px,0.9vw,17px)] font-medium tracking-[-0.03em] transition-opacity duration-200 hover:opacity-60"
+          >
+            {email}
+          </a>
         </div>
 
-        {/* Bottom 4-Column Metadata Row */}
-        <div className="grid grid-cols-1 gap-8 pt-4 sm:grid-cols-2 lg:grid-cols-4">
-          {/* Social */}
-          <div className="flex gap-4 text-[13px] leading-[1.4] tracking-[-0.01em] sm:text-[14px]">
-            <span className="shrink-0 text-[#8d9984]">Social:</span>
-            <div className="flex flex-col gap-1">
-              {socials.length > 0 ? (
-                socials.map((s) => (
-                  <FramerFlipLink
-                    key={s.label}
-                    label={s.label}
-                    href={s.href}
-                    external
-                    className="text-[13px] text-white md:text-[14px]"
-                  />
-                ))
-              ) : (
-                <span className="text-[#8d9984]">—</span>
-              )}
-            </div>
-          </div>
-
-          {/* Location */}
-          <div className="flex gap-4 text-[13px] leading-[1.4] tracking-[-0.01em] sm:text-[14px]">
-            <span className="shrink-0 text-[#8d9984]">Location:</span>
-            <div className="flex flex-col gap-1 text-white">
-              <span>Dhaka, Bangladesh</span>
-              <span className="tabular-nums text-white">{time || '—'}</span>
-            </div>
-          </div>
-
-          {/* Contact */}
-          <div className="flex gap-4 text-[13px] leading-[1.4] tracking-[-0.01em] sm:text-[14px]">
-            <span className="shrink-0 text-[#8d9984]">Contact:</span>
-            <div className="flex flex-col gap-1 text-white">
-              <a
-                href="tel:+8801305586553"
-                className="tabular-nums transition-colors hover:text-[#b6f42c]"
-              >
-                +8801305586553
+        <div className="grid grid-cols-2 gap-x-10 gap-y-8 text-left text-[clamp(14px,0.9vw,17px)] font-medium leading-[1.55] tracking-[-0.03em] md:grid-cols-3 md:gap-x-[4vw]">
+          <nav>
+            {navLinks.map((l) => (
+              <a key={l.label} href={l.href} style={W} className={linkClass}>
+                {l.label}
               </a>
-            </div>
+            ))}
+          </nav>
+
+          <div>
+            {socials.map((s) => (
+              <a
+                key={s.label}
+                href={s.href}
+                target="_blank"
+                rel="noreferrer"
+                style={W}
+                className={linkClass}
+              >
+                {s.label}
+              </a>
+            ))}
           </div>
 
-          {/* Expertise */}
-          <div className="flex gap-4 text-[13px] leading-[1.4] tracking-[-0.01em] sm:text-[14px]">
-            <span className="shrink-0 text-[#8d9984]">Expertise:</span>
-            <div className="flex flex-col gap-1 text-white">
-              <span>Creative Visualization</span>
-              <span>&amp; Art Direction</span>
-            </div>
+          <div>
+            <p style={W}>Dhaka, Bangladesh</p>
+            <p style={W}>{time}</p>
+            <a href={`tel:${phone.replace(/\s/g, '')}`} style={W} className={linkClass}>
+              {phone}
+            </a>
           </div>
-        </div>
-
-        {/* Bottom Copyright */}
-        <div className="border-t border-white/10 pt-6">
-          <p className="text-xs tracking-[-0.01em] text-[#8d9984]">
-            © 2026 {name}. All rights reserved.
-          </p>
         </div>
       </div>
+
+      <h1
+        style={W}
+        className="mt-[clamp(60px,8vw,120px)] select-none whitespace-nowrap text-center text-[15.4vw] font-normal leading-[0.8] tracking-[-0.05em]"
+      >
+        {name}
+      </h1>
     </footer>
   )
 }

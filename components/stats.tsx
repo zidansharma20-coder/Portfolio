@@ -103,46 +103,52 @@ export function Stats({
 
   return (
     <section
+      id="about"
       ref={sectionRef}
-      className="w-full bg-transparent px-4 py-14 text-white sm:px-6 md:px-8 md:py-16"
-      aria-label="Overview and Statistics"
+      className="flex w-full flex-col items-start justify-between gap-[32px] bg-transparent px-[20px] pt-[48px] pb-[24px] text-[#131313] min-[900px]:flex-row min-[900px]:gap-0 min-[900px]:px-[48px] min-[900px]:pt-[90px] min-[900px]:pb-[24px]"
+      aria-label="About and Statistics"
     >
-      <div className="grid w-full grid-cols-1 gap-8 md:grid-cols-12">
-        {/* Left label */}
-        <Reveal className="md:col-span-4">
-          <div className="inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.16em] text-[#b6f42c]">
-            <span className="size-1.5 rounded-full bg-[#b6f42c]" />
-            <span>Overview</span>
+      <Reveal className="shrink-0">
+        <p className="m-0 text-[32px] font-medium leading-none tracking-[-0.04em] text-[#131313]">
+          /About.
+        </p>
+      </Reveal>
+
+      <div className="flex w-full max-w-[750px] flex-col">
+        <Reveal>
+          <div className="flex flex-col gap-[20px]">
+            <p className="m-0 whitespace-pre-line text-left text-[24px] font-medium leading-[1.1] tracking-[-0.06em] text-[#131313] min-[900px]:text-justify min-[900px]:text-[40px]">
+              {headline}
+            </p>
+            <p className="m-0 whitespace-pre-line text-left text-[24px] font-medium leading-[1.1] tracking-[-0.06em] text-[#131313] min-[900px]:text-justify min-[900px]:text-[40px]">
+              {subtext}
+            </p>
           </div>
         </Reveal>
 
-        {/* Right statement + description + lime-green counters */}
-        <div className="md:col-span-8">
-          <Reveal>
-            <h2 className="max-w-3xl text-balance text-[22px] font-normal leading-[1.16] tracking-[-0.02em] text-[#b6f42c] sm:text-[28px] md:text-[34px]">
-              {headline}
-            </h2>
-            <p className="mt-4 max-w-2xl text-[13px] font-normal leading-[1.55] text-[#8d9984] sm:text-[14px]">
-              {subtext}
-            </p>
-          </Reveal>
+        <a
+          href="#experience"
+          className="mt-[24px] flex h-[59px] items-center gap-[12px] self-end rounded-none bg-[#131313] px-[26px] text-[20px] font-medium tracking-[-0.06em] !text-[#FFFFFF]"
+        >
+          <span>More about me</span>
+          <span aria-hidden="true">→</span>
+        </a>
 
-          <div className="mt-10 grid grid-cols-2 gap-x-8 gap-y-8 border-t border-white/10 pt-8 sm:grid-cols-4">
-            {stats.map((stat, i) => (
-              <Reveal key={stat.id || stat.label} delay={i * 80}>
-                <p className="text-3xl font-normal tracking-[-0.02em] text-[#b6f42c] sm:text-[36px]">
-                  <AnimatedCounter
-                    target={stat.target}
-                    suffix={stat.suffix}
-                    active={hasEntered}
-                  />
-                </p>
-                <p className="mt-1.5 text-xs font-normal leading-snug text-[#8d9984]">
-                  {stat.label}
-                </p>
-              </Reveal>
-            ))}
-          </div>
+        <div className="mt-12 grid grid-cols-2 gap-x-8 gap-y-8 border-t border-[var(--line-light)] pt-8 sm:grid-cols-4">
+          {stats.map((stat, i) => (
+            <Reveal key={stat.id || stat.label} delay={i * 80}>
+              <p className="text-3xl font-medium tracking-[-0.04em] text-[#131313] sm:text-[36px]">
+                <AnimatedCounter
+                  target={stat.target}
+                  suffix={stat.suffix}
+                  active={hasEntered}
+                />
+              </p>
+              <p className="item-body mt-1.5">
+                {stat.label}
+              </p>
+            </Reveal>
+          ))}
         </div>
       </div>
     </section>

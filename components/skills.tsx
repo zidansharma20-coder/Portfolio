@@ -13,12 +13,12 @@ import {
 import { Reveal } from '@/components/reveal'
 
 const skills = [
-  { label: 'Visual Design', icon: Palette, accent: '#b6f42c', angle: 0 },
-  { label: 'Art Direction', icon: Compass, accent: '#d9f99d', angle: 60 },
-  { label: 'Creative Concepting', icon: Lightbulb, accent: '#ecfccb', angle: 120 },
-  { label: 'Typography', icon: Type, accent: '#b6f42c', angle: 180 },
-  { label: 'Composition', icon: Frame, accent: '#a3e635', angle: 240 },
-  { label: 'Branding', icon: Layers, accent: '#bef264', angle: 300 },
+  { label: 'Visual Design', icon: Palette, angle: 0 },
+  { label: 'Art Direction', icon: Compass, angle: 60 },
+  { label: 'Creative Concepting', icon: Lightbulb, angle: 120 },
+  { label: 'Typography', icon: Type, angle: 180 },
+  { label: 'Composition', icon: Frame, angle: 240 },
+  { label: 'Branding', icon: Layers, angle: 300 },
 ]
 
 const ORBIT_DURATION = 34
@@ -29,45 +29,36 @@ export function Skills() {
   return (
     <section
       id="skills"
-      className="relative w-full overflow-hidden bg-transparent px-4 py-14 text-white sm:px-6 md:px-8 md:py-16"
+      className="relative w-full overflow-hidden bg-transparent px-[32px] py-[40px] max-[700px]:px-[20px]"
       aria-label="Skills"
     >
-      {/* Eyebrow + Section Headline */}
-      <Reveal className="mb-6">
-        <div className="mb-3 inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.14em] text-[#b6f42c]">
-          <span className="size-1.5 rounded-full bg-[#b6f42c]" />
-          <span>Capabilities</span>
-        </div>
-        <h2 className="text-balance text-[22px] font-normal leading-[1.16] tracking-[-0.02em] text-[#b6f42c] sm:text-[28px] md:text-[34px]">
-          Skills &amp; direction
-        </h2>
-      </Reveal>
+      <div className="relative">
+        <Reveal className="relative z-[1]">
+          <p className="sec-label">/Skills.</p>
+          <h2 className="sec-headline mt-[22px] mb-[40px] max-[700px]:!text-[28px]">
+            Skills &amp; direction
+          </h2>
+        </Reveal>
+      </div>
 
       {/* Orbital Solar System */}
-      <div className="relative mx-auto flex h-[410px] w-full max-w-4xl items-center justify-center sm:h-[520px] md:h-[580px]">
-        {/* Concentric Orbital Rings */}
+      <div className="relative z-[1] mx-auto flex h-[410px] w-full max-w-4xl items-center justify-center sm:h-[520px] md:h-[580px]">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 flex items-center justify-center"
         >
-          <div className="size-[220px] rounded-full border border-white/[0.08] sm:size-[310px] md:size-[360px]" />
-          <div className="absolute size-[310px] rounded-full border border-[#b6f42c]/20 sm:size-[450px] md:size-[520px]" />
-          <div className="absolute size-[400px] rounded-full border border-white/[0.05] sm:size-[570px] md:size-[640px]" />
+          <div className="size-[220px] border border-[var(--line-light)] sm:size-[310px] md:size-[360px]" />
+          <div className="absolute size-[310px] border border-[var(--text)]/20 sm:size-[450px] md:size-[520px]" />
+          <div className="absolute size-[400px] border border-[var(--line-light)] sm:size-[570px] md:size-[640px]" />
         </div>
 
-        {/* Center Circle: Skill Icon */}
         <div
-          className="relative z-20 flex size-24 items-center justify-center rounded-full border border-[#b6f42c]/45 shadow-[0_0_60px_rgba(182,244,44,0.18),inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur-xl sm:size-32"
-          style={{
-            background:
-              'radial-gradient(circle at 35% 30%, rgba(36, 62, 18, 0.92), rgba(8, 15, 5, 0.98) 75%)',
-          }}
+          className="relative z-20 flex size-24 items-center justify-center rounded-none border border-[var(--text)] bg-[var(--bg)] sm:size-32"
           aria-label="Core creative skills"
         >
-          <Sparkles className="size-8 text-[#b6f42c] sm:size-10" strokeWidth={1.5} />
+          <Sparkles className="size-8 text-[var(--text)] sm:size-10" strokeWidth={1.5} />
         </div>
 
-        {/* Rotating Orbital Ring + Counter-Rotating Badges (maintaining upright axis) */}
         <motion.div
           animate={prefersReducedMotion ? undefined : { rotate: 360 }}
           transition={
@@ -96,17 +87,12 @@ export function Skills() {
                       ? undefined
                       : { duration: ORBIT_DURATION, repeat: Infinity, ease: 'linear' }
                   }
-                  className="pointer-events-auto flex items-center gap-2 whitespace-nowrap rounded-full border border-white/15 bg-[#0c1408] p-1 pr-3 shadow-[0_10px_28px_rgba(0,0,0,0.65)] will-change-transform transition-colors hover:border-[#b6f42c]/60 sm:p-1.5 sm:pr-3.5"
+                  className="pointer-events-auto flex items-center gap-2 whitespace-nowrap rounded-none border border-[var(--text)]/20 bg-[var(--bg)] p-1 pr-3 will-change-transform sm:p-1.5 sm:pr-3.5"
                 >
-                  <span
-                    className="flex size-6 shrink-0 items-center justify-center rounded-full text-[#060b04] sm:size-7"
-                    style={{ backgroundColor: skill.accent }}
-                  >
+                  <span className="flex size-6 shrink-0 items-center justify-center rounded-none bg-[var(--dark)] text-[var(--on-dark)] sm:size-7">
                     <Icon className="size-3 sm:size-3.5" />
                   </span>
-                  <span className="text-[10.5px] font-medium tracking-tight text-white sm:text-[11.5px]">
-                    {skill.label}
-                  </span>
+                  <span className="item-title">{skill.label}</span>
                 </motion.div>
               </div>
             )

@@ -2,39 +2,10 @@
 @import 'tw-animate-css';
 @import 'shadcn/tailwind.css';
 
-@custom-variant dark (&:is(.dark *));
-
-@font-face {
-  font-family: 'Inter';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url('https://framerusercontent.com/assets/vQyevYAyHtARFwPqUzQGpnDs.woff2') format('woff2');
-}
-@font-face {
-  font-family: 'Inter';
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url('https://framerusercontent.com/assets/d3tHnaQIAeqiE5hGcRw4mmgWYU.woff2') format('woff2');
-}
-@font-face {
-  font-family: 'Neue Haas Grotesk Display Pro 55 Roman';
-  src: url('https://framerusercontent.com/assets/IGWbFgBOn2RPYxQ4MtkdneBWQ.woff2') format('woff2');
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Azeret Mono';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url('https://framerusercontent.com/third-party-assets/fontshare/wf/ANLMHTNB6D2O5I43CFASACQGGIK5JLDZ/IGISU5CKQGLCD252CUY5AVZQ4UQRDFWC/BUAFC2XP3YCVWDC5LF3GWTKRIOZXURVB.woff2') format('woff2');
-}
-
 @theme inline {
-  --font-sans: 'Inter', 'Neue Haas Grotesk Display Pro 55 Roman', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-display: 'Inter', 'Neue Haas Grotesk Display Pro 55 Roman', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: 'Azeret Mono', monospace;
+  --font-sans: var(--font-main), system-ui, sans-serif;
+  --font-display: var(--font-main), system-ui, sans-serif;
+  --font-mono: var(--font-main), system-ui, sans-serif;
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
@@ -53,53 +24,141 @@
   --color-card: var(--card);
   --color-foreground: var(--foreground);
   --color-background: var(--background);
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
-  --radius-4xl: calc(var(--radius) * 2.6);
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+  --radius-2xl: 0px;
+  --radius-3xl: 0px;
+  --radius-4xl: 0px;
 }
 
 :root {
-  color-scheme: dark;
-  --brand-lime: #b6f42c;
-  --brand-surface: #060b04;
-  --brand-muted: #8d9984;
-  --background: #060b04;
-  --foreground: #ffffff;
-  --card: #0c1309;
-  --card-foreground: #ffffff;
-  --popover: #0c1309;
-  --popover-foreground: #ffffff;
-  --primary: #b6f42c;
-  --primary-foreground: #000000;
-  --secondary: #10190c;
-  --secondary-foreground: #ffffff;
-  --muted: #10190c;
-  --muted-foreground: #8d9984;
-  --accent: #b6f42c;
-  --accent-foreground: #000000;
-  --destructive: #ef4444;
-  --border: rgba(255, 255, 255, 0.12);
-  --input: rgba(255, 255, 255, 0.12);
-  --ring: #b6f42c;
-  --radius: 0.75rem;
+  --bg: #EEEEEE;
+  --text: #131313;
+  --muted: #787878;
+  --dark: #131313;
+  --on-dark: #FFF;
+  --line-light: #a3a3a310;
+  --line-dark: #ffffff0d;
+  --guide-color: #a3a3a310;
+  --background: var(--bg);
+  --foreground: var(--text);
+  --card: var(--bg);
+  --card-foreground: var(--text);
+  --popover: var(--bg);
+  --popover-foreground: var(--text);
+  --primary: var(--dark);
+  --primary-foreground: var(--on-dark);
+  --secondary: var(--bg);
+  --secondary-foreground: var(--text);
+  --muted-foreground: var(--muted);
+  --accent: var(--dark);
+  --accent-foreground: var(--on-dark);
+  --destructive: var(--dark);
+  --border: var(--line-light);
+  --input: var(--line-light);
+  --ring: var(--text);
+  --radius: 0px;
 }
 
-@layer base {
-  * {
-    @apply border-border outline-ring/50;
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-synthesis: none;
+  overflow-x: clip;
+}
+
+body,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+a,
+button {
+  font-family: var(--font-main), system-ui, sans-serif;
+  color: var(--text);
+  font-weight: 500;
+}
+
+body {
+  background: var(--bg);
+  overflow-x: clip;
+}
+
+.sec-label {
+  font-size: clamp(24px, 2.1vw, 32px) !important;
+  font-weight: 500 !important;
+  line-height: 1 !important;
+  letter-spacing: -0.04em !important;
+  color: var(--text) !important;
+}
+
+.sec-headline {
+  font-size: clamp(30px, 2.84vw, 43.2px) !important;
+  font-weight: 500 !important;
+  line-height: 1.02 !important;
+  letter-spacing: -0.045em !important;
+  max-width: none !important;
+  color: var(--text) !important;
+}
+
+.item-title {
+  font-size: clamp(14px, 1.35vw, 20.8px) !important;
+  font-weight: 500 !important;
+  line-height: 1.27 !important;
+  letter-spacing: -0.04em !important;
+  color: var(--text) !important;
+}
+
+.item-body {
+  font-size: clamp(14px, 1.35vw, 20.8px) !important;
+  font-weight: 500 !important;
+  line-height: 1.27 !important;
+  letter-spacing: -0.04em !important;
+  color: var(--muted) !important;
+}
+
+.desk-br {
+  display: inline;
+}
+
+@media (max-width: 700px) {
+  .desk-br {
+    display: none;
   }
-  html {
-    overflow-x: clip;
-  }
-  body {
-    @apply bg-background text-foreground;
-    font-family: var(--font-sans);
-    background-color: #060b04;
-    overflow-x: clip;
+}
+
+main > section,
+footer {
+  position: relative;
+  isolation: isolate;
+}
+
+main > section::before,
+footer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  width: min(1296px, 100%);
+  left: 50%;
+  transform: translateX(-50%);
+  padding-inline: 97px;
+  background: repeating-linear-gradient(to right, var(--guide-color) 0 1px, transparent 1px 98px) content-box;
+  -webkit-mask-image: repeating-linear-gradient(to bottom, #000 0 3px, transparent 3px 6px);
+  mask-image: repeating-linear-gradient(to bottom, #000 0 3px, transparent 3px 6px);
+}
+
+@media (max-width: 700px) {
+  main > section::before,
+  footer::before {
+    display: none;
   }
 }
 

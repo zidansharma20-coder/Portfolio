@@ -1,151 +1,148 @@
-'use client'
+const W = { color: '#fff' }
+const FEATURES = '"blwf" 1, "cv09" 1, "cv03" 1, "cv04" 1, "cv11" 1'
 
-import { useRef } from 'react'
-import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
-import { Sparkles } from 'lucide-react'
-import { SiteNav } from '@/components/site-nav'
+function NavLink({ href, children, arrow, external }: { href: string; children: React.ReactNode; arrow?: boolean; external?: boolean }) {
+  return (
+    <a
+      href={href}
+      {...(external ? { target: '_blank', rel: 'noreferrer' } : {})}
+      className="group flex items-center gap-[10px]"
+      style={W}
+    >
+      <span className="relative block overflow-hidden">
+        <span className="block transition-transform duration-300 group-hover:-translate-y-full" style={W}>
+          {children}
+        </span>
+        <span
+          aria-hidden="true"
+          className="absolute left-0 top-full block transition-transform duration-300 group-hover:-translate-y-full"
+          style={{ color: '#787878' }}
+        >
+          {children}
+        </span>
+      </span>
+      {arrow && (
+        <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" className="shrink-0">
+          <path
+            d="M 6.357 10.139 L 5.621 9.402 L 6.96 8.069 C 7.125 7.909 7.305 7.741 7.5 7.568 C 7.699 7.39 7.904 7.215 8.116 7.041 C 8.327 6.863 8.53 6.696 8.725 6.54 C 8.924 6.383 9.106 6.243 9.271 6.121 L 9.093 6.324 C 8.92 6.358 8.744 6.391 8.566 6.425 C 8.393 6.455 8.217 6.48 8.04 6.501 C 7.866 6.518 7.69 6.527 7.513 6.527 L 1 6.527 L 1 5.473 L 7.513 5.473 C 7.69 5.473 7.866 5.484 8.04 5.505 C 8.217 5.522 8.393 5.545 8.566 5.575 C 8.744 5.604 8.92 5.638 9.093 5.676 L 9.271 5.879 C 9.055 5.714 8.808 5.522 8.528 5.302 C 8.253 5.077 7.978 4.847 7.703 4.61 C 7.428 4.373 7.181 4.146 6.96 3.931 L 5.621 2.598 L 6.357 1.861 L 10.496 6 Z"
+            fill="#fff"
+          />
+        </svg>
+      )}
+    </a>
+  )
+}
 
-const FRAMER_EASE = [0.22, 1, 0.36, 1] as const
-
-const floatingBadges = [
-  {
-    label: 'Visual Storytelling',
-    dotClass: 'bg-[#7dd3fc]',
-    positionClass: 'left-[16%] top-[44%] lg:left-[21%]',
-    delay: 0.22,
-  },
-  {
-    label: 'Art Direction',
-    dotClass: 'bg-[#b6f42c]',
-    positionClass: 'right-[16%] top-[45%] lg:right-[21%]',
-    delay: 0.3,
-  },
-  {
-    label: 'Brand Strategy',
-    dotClass: 'bg-[#ecfccb]',
-    positionClass: 'left-[8%] bottom-[27%] lg:left-[13%]',
-    delay: 0.38,
-  },
-  {
-    label: 'Campaign Design',
-    dotClass: 'bg-[#f472b6]',
-    positionClass: 'right-[8%] bottom-[31%] lg:right-[13%]',
-    delay: 0.46,
-  },
-  {
-    label: 'Creative Direction',
-    dotClass: 'bg-[#d8b4fe]',
-    positionClass: 'right-[14%] bottom-[15%] lg:right-[19%]',
-    delay: 0.54,
-  },
-]
-
-export function Hero({ profile }: { profile: any }) {
-  const stageRef = useRef<HTMLDivElement>(null)
-  const prefersReducedMotion = useReducedMotion()
-
-  const { scrollYProgress } = useScroll({
-    target: stageRef,
-    offset: ['start start', 'end start'],
-  })
-  const imageY = useTransform(scrollYProgress, [0, 1], ['0%', '14%'])
-
-  const portraitSrc =
-    profile?.heroImage && profile.heroImage.trim() !== '' && profile.heroImage !== 'null'
-      ? profile.heroImage
-      : profile?.profileImage && profile.profileImage.trim() !== '' && profile.profileImage !== 'null'
-        ? profile.profileImage
-        : '/images/zidan-portrait.jpg'
-
+export function Hero({ profile }: { profile?: any }) {
   const name = profile?.name?.trim() ? profile.name : 'Zidan Sharma'
-  const bio =
-    profile?.bio?.trim() ||
-    'Creating striking visuals, compositions and creative experiences that help brands, campaigns and ideas stand out.'
+
+  const socials: { label: string; href: string }[] = []
+  if (profile?.instagram) socials.push({ label: 'Instagram', href: profile.instagram })
+  if (profile?.behance) socials.push({ label: 'Behance', href: profile.behance })
+  if (profile?.linkedin) socials.push({ label: 'LinkedIn', href: profile.linkedin })
+
+  const nav = [
+    { label: 'Home', href: '#hero' },
+    { label: 'Experience', href: '#experience' },
+    { label: 'Works', href: '#works' },
+    { label: 'Contact', href: '#contact' },
+  ]
+  const services = ['Brand Identity', 'Web Design', 'Web Development', 'Packaging']
+
+  const small = 'text-[14px] font-medium leading-[20px] tracking-[-0.06px]'
+  const navText = 'text-[14px] font-medium leading-[1.2em] tracking-[-0.06em]'
+  const bigText =
+    'text-[46px] md:max-[1199px]:text-[58px] min-[1200px]:text-[72px] leading-[1.1em]'
 
   return (
-    <section id="home" className="relative overflow-hidden bg-transparent text-white">
-      <SiteNav brandName={name} />
+    <section
+      id="hero"
+      style={{ ['--guide-color' as string]: '#a3a3a31f', color: '#fff' }}
+      className="relative flex min-h-[100svh] w-full flex-col justify-end overflow-hidden px-5 py-10 md:px-10 min-[1200px]:px-[72px]"
+    >
+      <img src="/hero.jpg" alt="" className="absolute inset-0 -z-10 h-full w-full object-cover" />
 
-      {/* ── Upper Visual Stage (Clear upper banner, seamless bottom blend around CTA buttons) ── */}
-      <div
-        ref={stageRef}
-        className="relative min-h-[540px] w-full overflow-hidden bg-transparent"
-      >
-        <div
-          className="relative w-full"
-          style={{
-            WebkitMaskImage: 'linear-gradient(to bottom, black 0%, black 74%, transparent 100%)',
-            maskImage: 'linear-gradient(to bottom, black 0%, black 74%, transparent 100%)',
-          }}
+      {/* Header (logo + menus) */}
+      <header className="absolute inset-x-0 top-0 z-10 grid grid-cols-1 px-5 pt-10 md:grid-cols-2 md:px-10 min-[1200px]:px-[72px]">
+        <p
+          style={{ ...W, fontFeatureSettings: FEATURES }}
+          className="text-[22px] font-medium leading-[1.2em] tracking-[-0.04em]"
         >
-          <motion.div
-            initial={prefersReducedMotion ? false : { opacity: 0.001 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 1.0, ease: FRAMER_EASE }}
-            style={prefersReducedMotion ? undefined : { y: imageY }}
-            className="w-full will-change-transform"
+          {name}©
+        </p>
+
+        <div className={`hidden gap-3 md:flex ${navText}`}>
+          <nav className="flex flex-1 flex-col gap-1">
+            {nav.map((l) => (
+              <NavLink key={l.label} href={l.href}>
+                {l.label}
+              </NavLink>
+            ))}
+          </nav>
+          <nav className="flex flex-1 flex-col gap-1">
+            {services.map((s) => (
+              <NavLink key={s} href="#works">
+                {s}
+              </NavLink>
+            ))}
+          </nav>
+          <nav className="flex max-w-[128px] flex-1 flex-col gap-1">
+            {socials.map((s) => (
+              <NavLink key={s.label} href={s.href} arrow external>
+                {s.label}
+              </NavLink>
+            ))}
+          </nav>
+        </div>
+      </header>
+
+      {/* Container: fills the space inside the padding (1352 x 562.4 on your screen) */}
+      <div className="relative z-[1] flex flex-1 flex-col items-center justify-between">
+        <div className="min-h-[40px] w-full" />
+
+        {/* Mid: headline */}
+        <div className="flex w-full flex-col items-center gap-[2px] md:flex-row md:justify-between md:gap-0">
+          <h1
+            style={{ ...W, fontWeight: 500, letterSpacing: '-0.06em', fontFeatureSettings: FEATURES }}
+            className={`${bigText} md:flex-1 text-left`}
           >
-            <img
-              src={portraitSrc}
-              alt={`Portrait of ${name}`}
-              className="block h-auto w-full"
-            />
-          </motion.div>
+            Bold design
+          </h1>
+          <div className="flex items-center gap-[18px] md:flex-1 md:justify-end">
+            <span
+              style={{
+                ...W,
+                fontFamily: "'Instrument Serif', Georgia, 'Times New Roman', serif",
+                fontStyle: 'italic',
+                fontWeight: 400,
+                letterSpacing: 0,
+              }}
+              className={bigText}
+            >
+              real
+            </span>
+            <span
+              style={{ ...W, fontWeight: 500, letterSpacing: '-0.06em', fontFeatureSettings: FEATURES }}
+              className={bigText}
+            >
+              impact.
+            </span>
+          </div>
         </div>
 
-        {/* Floating frosted-glass pills with colored sparkle badges */}
-        {floatingBadges.map((badge) => (
-          <motion.div
-            key={badge.label}
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: badge.delay, ease: FRAMER_EASE }}
-            className={`pointer-events-none absolute z-10 hidden items-center gap-2 rounded-full border border-white/15 bg-white/10 py-1 pl-1 pr-3 text-[10.5px] font-normal tracking-wide text-white/90 backdrop-blur-md md:inline-flex ${badge.positionClass}`}
-          >
-            <span
-              className={`flex size-5 items-center justify-center rounded-full text-black ${badge.dotClass}`}
-            >
-              <Sparkles className="size-2.5 fill-current" />
-            </span>
-            <span>{badge.label}</span>
-          </motion.div>
-        ))}
-
-        {/* Centered Headline, Subtitle & Dual Pill Buttons */}
-        <div className="absolute inset-0 z-10 flex w-full flex-col items-center justify-end px-4 pb-16 pt-28 text-center sm:px-6 md:pb-24">
-          <motion.div
-            initial={prefersReducedMotion ? false : { opacity: 0.001, y: 36 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 0.15, ease: FRAMER_EASE }}
-            className="flex max-w-3xl flex-col items-center"
-          >
-            <h1 className="text-[32px] font-normal leading-[1.12] tracking-[-0.025em] text-white sm:text-[42px] md:text-[48px]">
-              <span className="block">Clear insights. Real strategy.</span>
-              <span className="block">Sustainable growth.</span>
-            </h1>
-            <p className="mt-3.5 max-w-md text-pretty text-[11px] font-normal leading-[1.55] text-white/75 sm:text-[12px]">
-              {bio}
+        {/* Bottom */}
+        <div className={`flex w-full flex-col items-start justify-between gap-4 md:flex-row md:items-end ${small}`} style={{ fontFeatureSettings: FEATURES }}>
+          <div className="w-[272px] max-w-full">
+            <p style={W}>Content <strong style={{ ...W, fontWeight: 700 }}>Creator</strong></p>
+            <p style={W}>Graphic &amp; Web <strong style={{ ...W, fontWeight: 700 }}>Designer</strong></p>
+            <p style={W}>
+              Powered by <strong style={{ ...W, fontWeight: 700 }}>curiosity (and a lot of coffee)</strong>
             </p>
-
-            <div className="mt-7 flex flex-wrap items-center justify-center gap-2.5">
-              <motion.a
-                whileHover={prefersReducedMotion ? undefined : { scale: 1.03 }}
-                whileTap={prefersReducedMotion ? undefined : { scale: 0.98 }}
-                href="#work"
-                className="inline-flex items-center rounded-full border border-white/15 bg-white/15 px-5 py-2.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-white backdrop-blur-md transition-colors hover:bg-white/25"
-              >
-                View My Work
-              </motion.a>
-              <motion.a
-                whileHover={prefersReducedMotion ? undefined : { scale: 1.03 }}
-                whileTap={prefersReducedMotion ? undefined : { scale: 0.98 }}
-                href="#contact"
-                className="inline-flex items-center rounded-full bg-[#b6f42c] px-5 py-2.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-black transition-colors hover:bg-[#c8fa52]"
-              >
-                Let&apos;s Collaborate
-              </motion.a>
-            </div>
-          </motion.div>
+          </div>
+          <div className="flex flex-col items-start md:items-end">
+            <p style={W}>Made by</p>
+            <p style={{ ...W, fontWeight: 700 }}>{name}</p>
+          </div>
         </div>
       </div>
     </section>

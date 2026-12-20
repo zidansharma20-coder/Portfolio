@@ -1,9 +1,6 @@
 'use client'
 
 import Image from 'next/image'
-import { motion, useReducedMotion } from 'framer-motion'
-import { ArrowUpRight } from 'lucide-react'
-import { Reveal } from '@/components/reveal'
 
 export type Project = {
   slug: string
@@ -19,132 +16,155 @@ export type Project = {
   image: string
 }
 
-const FRAMER_EASE = [0.22, 1, 0.36, 1] as const
+const fallbackProjects: Project[] = [
+  {
+    slug: 'la-llave-agency',
+    title: 'La Llave Agency',
+    tagline: '',
+    category: 'Web Design & Development',
+    description: '',
+    role: '',
+    year: '',
+    approach: '',
+    image: '',
+  },
+  {
+    slug: 'tercia-pay',
+    title: 'Tercia Pay',
+    tagline: '',
+    category: 'Web Design & Development',
+    description: '',
+    role: '',
+    year: '',
+    approach: '',
+    image: '',
+  },
+  {
+    slug: 'web-studio',
+    title: 'Web Studio',
+    tagline: '',
+    category: 'Web Design & Development',
+    description: '',
+    role: '',
+    year: '',
+    approach: '',
+    image: '',
+  },
+  {
+    slug: 'wave-coffee',
+    title: 'Wave Coffee',
+    tagline: '',
+    category: 'Brand Identity & Packaging',
+    description: '',
+    role: '',
+    year: '',
+    approach: '',
+    image: '',
+  },
+  {
+    slug: 'matias-portfolio',
+    title: 'Matias Portfolio',
+    tagline: '',
+    category: 'Web Design & Development',
+    description: '',
+    role: '',
+    year: '',
+    approach: '',
+    image: '',
+  },
+  {
+    slug: 'hub',
+    title: 'Hub',
+    tagline: '',
+    category: 'Brand Identity & Packaging',
+    description: '',
+    role: '',
+    year: '',
+    approach: '',
+    image: '',
+  },
+]
 
 export function Work({ initialProjects = [] }: { initialProjects?: Project[] }) {
-  const prefersReducedMotion = useReducedMotion()
+  const projects = initialProjects.length > 0 ? initialProjects : fallbackProjects
 
   return (
     <section
       id="work"
-      className="w-full bg-transparent px-4 py-14 text-white sm:px-6 md:px-8 md:py-16"
+      className="relative w-full overflow-hidden bg-transparent px-[32px] py-[40px] max-[700px]:px-[20px]"
     >
-      <Reveal>
-        <div className="mb-3 inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.14em] text-[#b6f42c]">
-          <span className="size-1.5 rounded-full bg-[#b6f42c]" />
-          <span>Portfolio</span>
-        </div>
-        <div className="flex items-baseline justify-between gap-4">
-          <h2 className="text-balance text-[22px] font-normal leading-[1.16] tracking-[-0.02em] text-[#b6f42c] sm:text-[28px] md:text-[34px]">
-            Selected works
+      <div className="relative">
+        <div className="relative z-[1]">
+          <p className="sec-label">/Works.</p>
+          <h2 className="sec-headline mt-[22px] mb-[40px] max-[700px]:!text-[28px]">
+            From concept to execution, here’s a look at<br className="desk-br" /> some of the work I’ve crafted.
           </h2>
-          <span className="text-[22px] font-normal tabular-nums tracking-[-0.02em] text-[#b6f42c] sm:text-[28px] md:text-[34px]">
-            {String(initialProjects.length).padStart(2, '0')}
-          </span>
         </div>
-      </Reveal>
+      </div>
 
-      {initialProjects.length === 0 ? (
-        <Reveal delay={100}>
-          <div className="mt-8 border-y border-white/10 py-16 text-center text-sm text-[#8d9984]">
-            No projects added yet.
-          </div>
-        </Reveal>
-      ) : (
-        <div className="mt-8 grid grid-cols-1 gap-[2px] sm:grid-cols-2 lg:grid-cols-4">
-          {initialProjects.map((project, idx) => {
-            const tagsLabel =
-              project.tags && project.tags.length > 0 ? project.tags.join(', ') : ''
-            const subtitle = project.description?.trim()
-              ? project.description
-              : project.category
+      <div className="relative z-[1] mx-auto grid w-full max-w-[1377px] grid-cols-2 gap-[16px] max-[700px]:grid-cols-1">
+        {projects.map((project) => {
+          const categoryLabel =
+            project.category?.trim() ||
+            project.tags?.[0]?.trim() ||
+            project.description?.trim() ||
+            ''
+          const hasImage =
+            Boolean(project.image) &&
+            project.image !== '/placeholder.svg'
 
-            const rawLink = project.link?.trim()
-            const href = rawLink
-              ? rawLink.startsWith('http://') || rawLink.startsWith('https://')
-                ? rawLink
-                : `https://${rawLink}`
-              : null
+          const rawLink = project.link?.trim()
+          const href = rawLink
+            ? rawLink.startsWith('http://') || rawLink.startsWith('https://')
+              ? rawLink
+              : `https://${rawLink}`
+            : null
 
-            const cardContent = (
-              <>
-                <div className="flex h-10 items-end justify-between gap-3 border-t border-r border-white/15 px-4 pb-1.5">
-                  {tagsLabel ? (
-                    <span className="truncate text-[11px] font-medium uppercase tracking-[0.08em] text-white">
-                      {tagsLabel}
-                    </span>
-                  ) : (
-                    <span />
-                  )}
-                  <span className="shrink-0 text-[11px] font-normal tabular-nums text-[#8d9984]">
-                    {project.year}
-                  </span>
-                </div>
-
-                <div className="pt-2">
-                  <div className="relative aspect-square w-full overflow-hidden bg-[#0c1309]">
-                    <Image
-                      src={project.image || '/placeholder.svg'}
-                      alt={project.title}
-                      fill
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                      className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.06]"
-                      unoptimized
-                    />
-                    {href && (
-                      <span
-                        aria-hidden="true"
-                        className="pointer-events-none absolute right-3 top-3 flex size-8 translate-y-1.5 items-center justify-center rounded-full border border-white/25 bg-black/55 text-white opacity-0 backdrop-blur-md transition-all duration-300 ease-out group-hover:translate-y-0 group-hover:opacity-100"
-                      >
-                        <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:rotate-12" />
-                      </span>
-                    )}
-                  </div>
-                </div>
-
-                <div className="pt-3 pl-4 pr-2">
-                  <h3 className="line-clamp-1 text-[15px] font-medium tracking-[-0.01em] text-white transition-transform duration-300 ease-out group-hover:translate-x-1">
-                    {project.title}
-                  </h3>
-                  <p className="mt-1 line-clamp-1 text-[13px] font-normal text-[#8d9984] transition-transform duration-300 ease-out group-hover:translate-x-1">
-                    {subtitle}
-                  </p>
-                </div>
-              </>
-            )
-
-            const cardClassName = 'group flex flex-col bg-transparent pb-8'
-
-            return (
-              <motion.div
-                key={project.slug}
-                initial={prefersReducedMotion ? false : { opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                whileHover={prefersReducedMotion ? undefined : { y: -6 }}
-                viewport={{ once: true, amount: 0.08 }}
-                transition={{
-                  duration: 0.55,
-                  delay: (idx % 4) * 0.07,
-                  ease: FRAMER_EASE,
-                }}
-              >
-                {href ? (
-                  <a
-                    href={href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={cardClassName}
-                  >
-                    {cardContent}
-                  </a>
-                ) : (
-                  <div className={cardClassName}>{cardContent}</div>
+          const cardContent = (
+            <>
+              <div className="relative block aspect-[680.4/520] w-full overflow-hidden rounded-none bg-[#D4D4D4]">
+                {hasImage && (
+                  <Image
+                    src={project.image}
+                    alt={project.title}
+                    fill
+                    sizes="(max-width: 700px) 100vw, 50vw"
+                    className="block object-cover"
+                    unoptimized
+                  />
                 )}
-              </motion.div>
-            )
-          })}
-        </div>
-      )}
+              </div>
+
+              <div className="mt-[5px] text-left">
+                <h3 className="item-title max-[700px]:!text-[15px] max-[700px]:!leading-[20px]">
+                  {project.title}
+                </h3>
+                {categoryLabel && (
+                  <p className="item-body max-[700px]:!text-[15px] max-[700px]:!leading-[20px]">
+                    {categoryLabel}
+                  </p>
+                )}
+              </div>
+            </>
+          )
+
+          return href ? (
+            <a
+              key={project.slug}
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex flex-col rounded-none border-0 shadow-none"
+            >
+              {cardContent}
+            </a>
+          ) : (
+            <div key={project.slug} className="flex flex-col rounded-none border-0 shadow-none">
+              {cardContent}
+            </div>
+          )
+        })}
+      </div>
     </section>
   )
 }

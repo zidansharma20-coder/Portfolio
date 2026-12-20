@@ -1,7 +1,6 @@
 'use client'
 
-import { motion, useReducedMotion } from 'framer-motion'
-import { Reveal } from '@/components/reveal'
+import { useEffect, useRef, useState } from 'react'
 
 export type ExperienceItem = {
   id: string
@@ -11,76 +10,142 @@ export type ExperienceItem = {
   description: string
 }
 
-const FRAMER_EASE = [0.22, 1, 0.36, 1] as const
+function splitPeriod(period: string): [string, string | null] {
+  const parts = period.split(/\s*[-–/]\s*/)
+  if (parts.length >= 2) {
+    return [parts[0].trim(), parts.slice(1).join(' / ').trim()]
+  }
+  return [period.trim(), null]
+}
 
 export function Experience({ items = [] }: { items?: ExperienceItem[] }) {
-  const prefersReducedMotion = useReducedMotion()
+  const [activeIndex, setActiveIndex] = useState(0)
+  const [canHover, setCanHover] = useState(true)
+  const rowRefs = useRef<(HTMLElement | null)[]>([])
+
+  useEffect(() => {
+    const hoverQuery = window.matchMedia('(hover: hover)')
+    setCanHover(hoverQuery.matches)
+
+    if (hoverQuery.matches || items.length === 0) return
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            const idx = Number((entry.target as HTMLElement).dataset.index)
+            if (!Number.isNaN(idx)) setActiveIndex(idx)
+          }
+        }
+      },
+      { rootMargin: '-45% 0px -45% 0px', threshold: 0 },
+    )
+
+    rowRefs.current.forEach((el) => {
+      if (el) observer.observe(el)
+    })
+
+    return () => observer.disconnect()
+  }, [items.length])
 
   return (
     <section
       id="experience"
-      className="w-full bg-transparent px-4 py-14 text-white sm:px-6 md:px-8 md:py-16"
+      className="w-full rounded-none bg-transparent px-[16px] py-[40px] shadow-none"
     >
-      <Reveal>
-        <div className="mb-3 inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.14em] text-[#b6f42c]">
-          <span className="size-1.5 rounded-full bg-[#b6f42c]" />
-          <span>Career</span>
-        </div>
-        <h2 className="text-balance text-[22px] font-normal leading-[1.16] tracking-[-0.02em] text-[#b6f42c] sm:text-[28px] md:text-[34px]">
-          Work experience
-        </h2>
-      </Reveal>
+      <h2 className="mb-[32px] text-[clamp(24px,2.1vw,32px)] font-normal leading-none tracking-[-0.04em] !text-[#131313]">
+        /Experience.
+      </h2>
 
       {items.length === 0 ? (
-        <Reveal delay={100}>
-          <div className="mt-8 border-y border-white/10 py-10 text-sm text-[#8d9984]">
-            No experience entries added yet. Add roles from the admin dashboard.
-          </div>
-        </Reveal>
+        <div className="border-y border-[rgba(19,19,19,0.35)] py-10 text-[clamp(12px,0.85vw,16px)] !text-[#787878]">
+          No experience entries added yet. Add roles from the admin dashboard.
+        </div>
       ) : (
-        <div className="mt-8 border-b border-white/10">
-          {items.map((item, idx) => (
-            <motion.article
-              key={item.id}
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.1 }}
-              transition={{
-                duration: 0.65,
-                delay: idx * 0.06,
-                ease: FRAMER_EASE,
-              }}
-              className="group border-t border-white/10 transition-colors hover:border-white"
-            >
-              <div className="grid grid-cols-1 md:grid-cols-12">
-                <div className="flex items-center py-2.5 pr-4 md:col-span-3 md:py-3.5">
-                  <span className="text-xs font-normal tracking-wide tabular-nums text-[#8d9984] transition-colors group-hover:text-white md:text-[13px]">
-                    {item.period}
-                  </span>
+        <div className="w-full">
+          {items.map((item, idx) => {
+            const isActive = idx === activeIndex
+            const [startDate, endDate] = splitPeriod(item.period)
+            const textColor = isActive ? '#131313' : '#787878'
+            const lineColor = isActive ? '#131313' : 'rgba(19,19,19,0.35)'
+
+            return (
+              <article
+                key={item.id}
+                ref={(el) => {
+                  rowRefs.current[idx] = el
+                }}
+                data-index={idx}
+                onMouseEnter={() => {
+                  if (canHover) setActiveIndex(idx)
+                }}
+                className="w-full rounded-none pb-[39px] shadow-none"
+              >
+                {/* Header Row */}
+                <div
+                  className="grid grid-cols-1 items-center gap-y-1.5 border-b pb-[18px] text-[clamp(14px,1.06vw,20px)] uppercase leading-[20px] tracking-[-0.04em] transition-[color,border-color] duration-200 min-[700px]:grid-cols-[309fr_925fr_616fr] min-[700px]:gap-y-0"
+                  style={{ borderBottomColor: lineColor, color: textColor }}
+                >
+                  {/* Date cell */}
+                  <div className="flex flex-wrap items-center gap-[28px] tabular-nums">
+                    <span className="transition-colors duration-200" style={{ color: textColor }}>
+                      {startDate}
+                    </span>
+                    {endDate && (
+                      <span className="transition-colors duration-200" style={{ color: textColor }}>
+                        {endDate}
+                      </span>
+                    )}
+                  </div>
+
+                  {/* Title cell */}
+                  <div className="relative flex items-center min-[700px]:pl-[26px]">
+                    <span
+                      aria-hidden="true"
+                      className="hidden h-[25px] w-px shrink-0 bg-[rgba(19,19,19,0.5)] min-[700px]:absolute min-[700px]:left-0 min-[700px]:top-1/2 min-[700px]:block min-[700px]:-translate-y-1/2"
+                    />
+                    <h3
+                      className="m-0 text-[inherit] font-normal uppercase leading-[20px] tracking-[-0.04em] transition-colors duration-200"
+                      style={{ color: textColor }}
+                    >
+                      {item.role}
+                    </h3>
+                  </div>
+
+                  {/* Company cell */}
+                  <div className="relative flex items-center min-[700px]:pl-[26px]">
+                    <span
+                      aria-hidden="true"
+                      className="hidden h-[25px] w-px shrink-0 bg-[rgba(19,19,19,0.5)] min-[700px]:absolute min-[700px]:left-0 min-[700px]:top-1/2 min-[700px]:block min-[700px]:-translate-y-1/2"
+                    />
+                    <span
+                      className="transition-colors duration-200"
+                      style={{ color: textColor }}
+                    >
+                      {item.company}
+                    </span>
+                  </div>
                 </div>
 
-                <div className="flex items-center py-1.5 md:col-span-5 md:border-l md:border-white/10 md:px-5 md:py-3.5">
-                  <h3 className="text-[13px] font-medium tracking-tight text-[#8d9984] transition-colors group-hover:text-white md:text-[14px]">
-                    {item.role}
-                  </h3>
+                {/* Description Row */}
+                <div className="grid grid-cols-1 pt-[13px] min-[700px]:grid-cols-[309fr_925fr_616fr]">
+                  <div className="hidden min-[700px]:block" aria-hidden="true" />
+                  <div className="relative pl-0 min-[700px]:pl-[26px]">
+                    <span
+                      aria-hidden="true"
+                      className="hidden h-[23px] w-px bg-[rgba(19,19,19,0.5)] min-[700px]:absolute min-[700px]:left-0 min-[700px]:top-0 min-[700px]:block"
+                    />
+                    <p
+                      className="m-0 text-[clamp(12px,0.85vw,16px)] font-normal leading-[22.5px] tracking-[-0.04em] transition-colors duration-200"
+                      style={{ color: textColor }}
+                    >
+                      {item.description}
+                    </p>
+                  </div>
                 </div>
-
-                <div className="flex items-center pb-3 pt-1 md:col-span-4 md:border-l md:border-white/10 md:py-3.5 md:pl-5">
-                  <span className="text-[13px] font-normal tracking-tight text-[#8d9984] transition-colors group-hover:text-white">
-                    {item.company}
-                  </span>
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 border-t border-white/10 md:grid-cols-12">
-                <div className="py-4 md:col-span-9 md:col-start-4 md:px-5 md:py-5">
-                  <p className="text-[13px] font-normal leading-[1.55] text-[#8d9984] transition-colors group-hover:text-white/90 sm:text-[14px]">
-                    {item.description}
-                  </p>
-                </div>
-              </div>
-            </motion.article>
-          ))}
+              </article>
+            )
+          })}
         </div>
       )}
     </section>

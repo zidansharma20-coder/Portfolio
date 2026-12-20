@@ -38,95 +38,80 @@ export function Process() {
   return (
     <section
       id="process"
-      className="relative w-full overflow-hidden bg-transparent px-4 py-14 text-white sm:px-6 md:px-8 md:py-16"
+      className="relative w-full overflow-hidden bg-transparent px-[32px] py-[40px] max-[700px]:px-[20px]"
     >
-      <div className="relative z-10 w-full">
-        {/* Eyebrow + Section Headline */}
-        <Reveal className="mb-8">
-          <div className="mb-3 inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.14em] text-[#b6f42c]">
-            <span className="size-1.5 rounded-full bg-[#b6f42c]" />
-            <span>Process</span>
-          </div>
-          <h2 className="text-balance text-[22px] font-normal leading-[1.16] tracking-[-0.02em] text-[#b6f42c] sm:text-[28px] md:text-[34px]">
+      <div className="relative">
+        <Reveal className="relative z-[1]">
+          <p className="sec-label">/Process.</p>
+          <h2 className="sec-headline mt-[22px] mb-[40px] max-[700px]:!text-[28px]">
             Creative process
           </h2>
         </Reveal>
+      </div>
 
-        {/* Architectural Hairline Poster Grid */}
-        <div className="border-x border-b border-white/15">
-          {steps.map((step, idx) => (
-            <motion.div
-              key={step.number}
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.15 }}
-              transition={{
-                duration: 0.65,
-                delay: idx * 0.08,
-                ease: FRAMER_EASE,
-              }}
-              className="group relative border-t border-white/15 px-2 py-2 sm:px-4 sm:py-3"
-            >
-              <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
-                {/* Left giant word */}
-                {step.left ? (
-                  <div className="flex items-baseline gap-2">
-                    <span className="text-[clamp(2.75rem,9.8vw,8.25rem)] font-normal leading-[0.86] tracking-[-0.045em] text-[#d9f99d] transition-colors duration-300 group-hover:text-[#b6f42c]">
-                      {step.left}
-                    </span>
-                    <span className="text-[11px] font-mono text-[#b6f42c]/80">
-                      ({step.number})
-                    </span>
-                  </div>
-                ) : (
-                  <div className="hidden sm:block" />
-                )}
-
-                {/* Center micro-note on row 3 matching reference */}
-                {idx === 2 && (
-                  <div className="hidden max-w-[170px] flex-col text-[11px] leading-[1.35] text-white/75 lg:flex">
-                    <span>Read it again</span>
-                    <span>every step of the craft</span>
-                    <span className="mt-1.5 font-mono text-[10px] text-[#b6f42c]">
-                      01 — 04
-                    </span>
-                  </div>
-                )}
-
-                {/* Right giant word + inline step description */}
-                <div className="ml-auto flex items-baseline gap-2.5 text-right">
-                  <span className="hidden max-w-[160px] text-left text-[11px] leading-[1.35] text-[#8d9984] transition-colors group-hover:text-white/90 md:inline-block">
-                    {step.description}
+      {/* Architectural Hairline Poster Grid */}
+      <div className="relative z-[1] border-x border-b border-[var(--line-light)]">
+        {steps.map((step, idx) => (
+          <motion.div
+            key={step.number}
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{
+              duration: 0.65,
+              delay: idx * 0.08,
+              ease: FRAMER_EASE,
+            }}
+            className="relative border-t border-[var(--line-light)] px-2 py-2 sm:px-4 sm:py-3"
+          >
+            <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
+              {step.left ? (
+                <div className="flex items-baseline gap-2">
+                  <span className="text-[clamp(2.75rem,9.8vw,8.25rem)] font-medium leading-[0.86] tracking-[-0.045em] text-[var(--text)]">
+                    {step.left}
                   </span>
-                  {!step.left && (
-                    <span className="text-[11px] font-mono text-[#b6f42c]/80">
-                      ({step.number})
-                    </span>
-                  )}
-                  <span className="text-[clamp(2.75rem,9.8vw,8.25rem)] font-normal leading-[0.86] tracking-[-0.045em] text-[#d9f99d] transition-colors duration-300 group-hover:text-[#b6f42c]">
-                    {step.right}
-                  </span>
+                  <span className="item-body">({step.number})</span>
                 </div>
+              ) : (
+                <div className="hidden sm:block" />
+              )}
+
+              {idx === 2 && (
+                <div className="hidden max-w-[170px] flex-col lg:flex">
+                  <span className="item-body">Read it again</span>
+                  <span className="item-body">every step of the craft</span>
+                  <span className="item-title mt-1.5">01 — 04</span>
+                </div>
+              )}
+
+              <div className="ml-auto flex items-baseline gap-2.5 text-right">
+                <span className="item-body hidden max-w-[200px] text-left md:inline-block">
+                  {step.description}
+                </span>
+                {!step.left && (
+                  <span className="item-body">({step.number})</span>
+                )}
+                <span className="text-[clamp(2.75rem,9.8vw,8.25rem)] font-medium leading-[0.86] tracking-[-0.045em] text-[var(--text)]">
+                  {step.right}
+                </span>
               </div>
-
-              {/* Mobile step description */}
-              <p className="mt-2 text-[11px] leading-[1.4] text-[#8d9984] md:hidden">
-                ({step.number}) {step.description}
-              </p>
-            </motion.div>
-          ))}
-
-          {/* Bottom-right editorial caption inside the grid */}
-          <Reveal delay={160} className="border-t border-white/15 px-3 py-8 sm:px-6 md:py-12">
-            <div className="ml-auto max-w-sm">
-              <p className="text-[12px] font-normal leading-[1.55] text-[#d9f99d]/85 sm:text-[13px]">
-                Every project moves through deliberate stages—from understanding the core
-                objective and shaping visual direction to refining every detail for lasting
-                impact.
-              </p>
             </div>
-          </Reveal>
-        </div>
+
+            <p className="item-body mt-2 md:hidden">
+              ({step.number}) {step.description}
+            </p>
+          </motion.div>
+        ))}
+
+        <Reveal delay={160} className="border-t border-[var(--line-light)] px-3 py-8 sm:px-6 md:py-12">
+          <div className="ml-auto max-w-sm">
+            <p className="item-body">
+              Every project moves through deliberate stages—from understanding the core
+              objective and shaping visual direction to refining every detail for lasting
+              impact.
+            </p>
+          </div>
+        </Reveal>
       </div>
     </section>
   )

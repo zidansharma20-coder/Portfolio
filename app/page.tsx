@@ -65,6 +65,7 @@ export default async function Page() {
         <Work initialProjects={mappedProjects} />
         <Process />
         <Skills />
+        <section aria-hidden="true" className="h-[clamp(100px,9.5vw,200px)]" />
       </main>
       <SiteFooter profile={profile} />
     </>

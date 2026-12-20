@@ -14,6 +14,8 @@ export default function ProfilePage() {
     bio: "",
     profileImage: "",
     heroImage: "",
+    heroHeadline: "",
+    heroSubheadline: "",
     aboutText: "",
     email: "",
     linkedin: "",
@@ -33,6 +35,8 @@ export default function ProfilePage() {
             bio: data.profile.bio || "",
             profileImage: data.profile.profileImage || "",
             heroImage: data.profile.heroImage || "",
+            heroHeadline: data.profile.heroHeadline || "",
+            heroSubheadline: data.profile.heroSubheadline || "",
             aboutText: data.profile.aboutText || "",
             email: data.profile.email || "",
             linkedin: data.profile.linkedin || "",
@@ -101,21 +105,55 @@ export default function ProfilePage() {
             />
           </div>
           <div>
-            <label className="block text-sm font-medium text-neutral-400 mb-1">Short Bio</label>
+            <label className="block text-sm font-medium text-neutral-400 mb-1">
+              Overview Headline <span className="text-xs text-neutral-500">(Press Enter for a new line)</span>
+            </label>
             <textarea 
               rows={3}
+              placeholder="Creating striking visuals, compositions and creative experiences that stand out."
+              className="w-full bg-neutral-950 border border-neutral-800 rounded-md p-3 text-white focus:outline-none focus:border-neutral-500"
+              value={formData.aboutText}
+              onChange={e => setFormData({ ...formData, aboutText: e.target.value })}
+            />
+          </div>
+          <div>
+            <label className="block text-sm font-medium text-neutral-400 mb-1">
+              Overview Sub-headline <span className="text-xs text-neutral-500">(Press Enter for a new line)</span>
+            </label>
+            <textarea 
+              rows={4}
+              placeholder="From concept development to final art direction..."
               className="w-full bg-neutral-950 border border-neutral-800 rounded-md p-3 text-white focus:outline-none focus:border-neutral-500"
               value={formData.bio}
               onChange={e => setFormData({ ...formData, bio: e.target.value })}
             />
           </div>
+        </div>
+
+        <div className="bg-neutral-900 border border-neutral-800 p-6 rounded-xl space-y-4">
+          <h2 className="text-xl font-semibold mb-4 border-b border-neutral-800 pb-2">Hero Section Text</h2>
           <div>
-            <label className="block text-sm font-medium text-neutral-400 mb-1">Extended About Text</label>
-            <textarea 
-              rows={5}
+            <label className="block text-sm font-medium text-neutral-400 mb-1">
+              Hero Headline <span className="text-xs text-neutral-500">(Press Enter to start a new line)</span>
+            </label>
+            <textarea
+              rows={3}
+              placeholder={"Clear insights. Real strategy.\nSustainable growth."}
               className="w-full bg-neutral-950 border border-neutral-800 rounded-md p-3 text-white focus:outline-none focus:border-neutral-500"
-              value={formData.aboutText}
-              onChange={e => setFormData({ ...formData, aboutText: e.target.value })}
+              value={formData.heroHeadline}
+              onChange={e => setFormData({ ...formData, heroHeadline: e.target.value })}
+            />
+          </div>
+          <div>
+            <label className="block text-sm font-medium text-neutral-400 mb-1">
+              Hero Sub-headline <span className="text-xs text-neutral-500">(Press Enter to start a new line)</span>
+            </label>
+            <textarea
+              rows={3}
+              placeholder="Creating striking visuals, compositions and creative experiences that help brands, campaigns and ideas stand out."
+              className="w-full bg-neutral-950 border border-neutral-800 rounded-md p-3 text-white focus:outline-none focus:border-neutral-500"
+              value={formData.heroSubheadline}
+              onChange={e => setFormData({ ...formData, heroSubheadline: e.target.value })}
             />
           </div>
         </div>
