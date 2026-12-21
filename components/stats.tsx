@@ -1,5 +1,6 @@
 'use client'
 
+import { Fragment } from 'react'
 import { Reveal } from '@/components/reveal'
 
 export type StatItem = {
@@ -7,6 +8,48 @@ export type StatItem = {
   target: number
   suffix: string
   label: string
+}
+
+/* Tuning */
+const CHANCE = 45 // % of word gaps that get extra space (0-100)
+const MIN_EXTRA = 0.2 // smallest extra gap, in em
+const MAX_EXTRA = 0.9 // largest extra gap, in em
+
+/* Same input always gives the same output, so server and browser match */
+function extraGap(block: number, line: number, word: number) {
+  const h =
+    (Math.imul(block + 1, 73856093) ^
+      Math.imul(line + 1, 83492791) ^
+      Math.imul(word + 1, 19349663)) >>>
+    0
+  if (h % 100 >= CHANCE) return 0
+  const t = ((h >>> 8) % 100) / 100
+  return Number((MIN_EXTRA + t * (MAX_EXTRA - MIN_EXTRA)).toFixed(2))
+}
+
+function SpacedText({ text, block }: { text: string; block: number }) {
+  const lines = text.split(/\r?\n/)
+  return (
+    <>
+      {lines.map((line, l) => {
+        const words = line.trim().split(/\s+/).filter(Boolean)
+        return (
+          <Fragment key={l}>
+            {words.map((w, i) => {
+              const extra = i < words.length - 1 ? extraGap(block, l, i) : 0
+              return (
+                <Fragment key={i}>
+                  <span style={extra ? { marginRight: `${extra}em` } : undefined}>{w}</span>
+                  {i < words.length - 1 ? ' ' : null}
+                </Fragment>
+              )
+            })}
+            {l < lines.length - 1 ? <br /> : null}
+          </Fragment>
+        )
+      })}
+    </>
+  )
 }
 
 export function Stats({
@@ -39,10 +82,10 @@ export function Stats({
         <Reveal>
           <div className="flex flex-col gap-[20px]">
             <p className="m-0 whitespace-pre-line text-left text-[24px] font-medium leading-[1.1] tracking-[-0.06em] text-[#131313] min-[900px]:text-justify min-[900px]:text-[40px]">
-              {headline}
+              <SpacedText text={headline} block={0} />
             </p>
             <p className="m-0 whitespace-pre-line text-left text-[24px] font-medium leading-[1.1] tracking-[-0.06em] text-[#131313] min-[900px]:text-justify min-[900px]:text-[40px]">
-              {subtext}
+              <SpacedText text={subtext} block={1} />
             </p>
           </div>
         </Reveal>
