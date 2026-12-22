@@ -7,10 +7,9 @@ const BLACK = '#131313'
 
 const skills = [
   'Branding',
-  'Composition',
+  'Visual Design',
   'Typography',
   'Creative Concepting',
-  'Visual Design',
 ]
 
 const move =
