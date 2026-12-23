@@ -1,6 +1,7 @@
 'use client'
 
 import Image from 'next/image'
+import Link from 'next/link'
 
 export type Project = {
   slug: string
@@ -85,12 +86,17 @@ const fallbackProjects: Project[] = [
   },
 ]
 
+/* Slow, soft zoom: change duration-[1100ms] for speed, scale-[1.06] for how far */
+const ZOOM =
+  'block object-cover transition-transform duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform group-hover:scale-[1.06] group-focus-visible:scale-[1.06] motion-reduce:transition-none motion-reduce:group-hover:scale-100 motion-reduce:group-focus-visible:scale-100'
+
 export function Work({ initialProjects = [] }: { initialProjects?: Project[] }) {
-  const projects = initialProjects.length > 0 ? initialProjects : fallbackProjects
+  const isReal = initialProjects.length > 0
+  const projects = isReal ? initialProjects : fallbackProjects
 
   return (
     <section
-      id="work"
+      id="works"
       className="relative w-full overflow-hidden bg-transparent px-[32px] py-[40px] max-[700px]:px-[20px]"
     >
       <div className="relative">
@@ -113,31 +119,45 @@ export function Work({ initialProjects = [] }: { initialProjects?: Project[] }) 
             Boolean(project.image) &&
             project.image !== '/placeholder.svg'
 
-          const rawLink = project.link?.trim()
-          const href = rawLink
-            ? rawLink.startsWith('http://') || rawLink.startsWith('https://')
-              ? rawLink
-              : `https://${rawLink}`
-            : null
+          const picture = hasImage ? (
+            <Image
+              src={project.image}
+              alt={project.title}
+              fill
+              sizes="(max-width: 700px) 100vw, 50vw"
+              className={ZOOM}
+              unoptimized
+            />
+          ) : null
 
-          const cardContent = (
-            <>
-              <div className="relative block aspect-[680.4/520] w-full overflow-hidden rounded-none bg-[#D4D4D4]">
-                {hasImage && (
-                  <Image
-                    src={project.image}
-                    alt={project.title}
-                    fill
-                    sizes="(max-width: 700px) 100vw, 50vw"
-                    className="block object-cover"
-                    unoptimized
-                  />
-                )}
-              </div>
+          return (
+            <div key={project.slug} className="flex flex-col rounded-none border-0 shadow-none">
+              {isReal ? (
+                <Link
+                  href={`/work/${project.slug}`}
+                  aria-label={project.title}
+                  className="group relative block aspect-[680.4/520] w-full cursor-pointer overflow-hidden rounded-none bg-[#D4D4D4] outline-none"
+                >
+                  {picture}
+                </Link>
+              ) : (
+                <div className="relative block aspect-[680.4/520] w-full overflow-hidden rounded-none bg-[#D4D4D4]">
+                  {picture}
+                </div>
+              )}
 
               <div className="mt-[5px] text-left">
                 <h3 className="item-title max-[700px]:!text-[15px] max-[700px]:!leading-[20px]">
-                  {project.title}
+                  {isReal ? (
+                    <Link
+                      href={`/work/${project.slug}`}
+                      className="transition-opacity duration-300 hover:opacity-60"
+                    >
+                      {project.title}
+                    </Link>
+                  ) : (
+                    project.title
+                  )}
                 </h3>
                 {categoryLabel && (
                   <p className="item-body max-[700px]:!text-[15px] max-[700px]:!leading-[20px]">
@@ -145,22 +165,6 @@ export function Work({ initialProjects = [] }: { initialProjects?: Project[] }) 
                   </p>
                 )}
               </div>
-            </>
-          )
-
-          return href ? (
-            <a
-              key={project.slug}
-              href={href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex flex-col rounded-none border-0 shadow-none"
-            >
-              {cardContent}
-            </a>
-          ) : (
-            <div key={project.slug} className="flex flex-col rounded-none border-0 shadow-none">
-              {cardContent}
             </div>
           )
         })}

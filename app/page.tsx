@@ -5,6 +5,7 @@ import { Work } from '@/components/work'
 import { Process } from '@/components/process'
 import { Skills } from '@/components/skills'
 import { Stats } from '@/components/stats'
+import { Showcase } from '@/components/showcase'
 import { SiteFooter } from '@/components/site-footer'
 import prisma from '@/lib/prisma'
 
@@ -60,6 +61,11 @@ export default async function Page() {
       <main>
         <Hero profile={profile} />
         <Stats items={mappedStats} profile={profile} />
+        <Showcase
+  projects={mappedProjects
+    .filter((p) => p.image !== '/placeholder.svg')
+    .map((p) => ({ slug: p.slug, title: p.title, image: p.image }))}
+/>
         <Brands items={mappedBrands} />
         <Experience items={mappedExperiences} />
         <Skills />
