@@ -1,218 +1,131 @@
 'use client'
 
-import { useLayoutEffect, useRef } from 'react'
+import { motion, useReducedMotion } from 'framer-motion'
+import { Reveal } from '@/components/reveal'
 
-const W = { color: '#131313' }
-const G = { color: '#787878' }
-const BIG = 'clamp(52px,8.6vw,160px)' // same size as the big words, used for em-based offsets
+const FRAMER_EASE = [0.22, 1, 0.36, 1] as const
 
-type Step = {
-  n: string
-  left?: string
-  right: string
-  leftText?: string // description placed right after the left number
-  leftExtra?: string // small black line under leftText (e.g. 01—04)
-  rightText?: string // description placed just before the right word
-  numberSide?: 'left' | 'right'
-}
-
-const steps: Step[] = [
+const steps = [
   {
-    n: '01',
+    number: '01',
     left: 'Discover',
     right: 'Brief',
-    rightText: 'Understand the idea, audience and objective.',
+    description: 'Understand the idea, audience and objective.',
   },
   {
-    n: '02',
+    number: '02',
     left: 'Concept',
     right: 'Direction',
-    rightText: 'Turn the brief into a strong visual direction.',
+    description: 'Turn the brief into a strong visual direction.',
   },
   {
-    n: '03',
+    number: '03',
     left: 'Visualize',
     right: 'Craft',
-    leftText: 'Read it again every step of the craft',
-    leftExtra: '01—04',
-    rightText: 'Build and refine the visual experience.',
+    description: 'Build and refine the visual experience.',
   },
   {
-    n: '04',
+    number: '04',
+    left: '',
     right: 'Deliver',
-    rightText: 'Create polished, purposeful final work.',
-    numberSide: 'right',
+    description: 'Create polished, purposeful final work.',
   },
 ]
 
-const closing =
-  'Every project moves through deliberate stages—from understanding the core objective and shaping visual direction to refining every detail for lasting impact.'
-
-/* Big word whose first (side="left") or last (side="right") letter
-   touches the edge of the content area, not just its text box. */
-function EdgeWord({ side, children }: { side: 'left' | 'right'; children: string }) {
-  const ref = useRef<HTMLSpanElement>(null)
-
-  useLayoutEffect(() => {
-    const el = ref.current
-    if (!el) return
-
-    const fit = () => {
-      const cs = getComputedStyle(el)
-      const size = parseFloat(cs.fontSize)
-      const spacing = parseFloat(cs.letterSpacing) || 0
-      const ctx = document.createElement('canvas').getContext('2d')
-      if (!ctx || !size) return
-
-      ctx.font = `${cs.fontWeight} ${size}px ${cs.fontFamily}`
-
-      let shift = 0
-      if (side === 'left') {
-        // measure only the first letter with no letter-spacing,
-        // so its ink edge is exact and not skewed by the negative tracking
-        // @ts-ignore letterSpacing is supported in modern browsers
-        if ('letterSpacing' in ctx) ctx.letterSpacing = '0px'
-        const first = ctx.measureText(children.charAt(0))
-        shift = first.actualBoundingBoxLeft // pulls the first letter onto the left edge
-      } else {
-        // @ts-ignore letterSpacing is supported in modern browsers
-        if ('letterSpacing' in ctx) ctx.letterSpacing = `${spacing}px`
-        const m = ctx.measureText(children)
-        shift = m.width - m.actualBoundingBoxRight // pulls the last letter onto the right edge
-      }
-
-      el.style.transform = `translateX(${shift}px)`
-    }
-
-    fit()
-    const ro = new ResizeObserver(fit)
-    ro.observe(el)
-    window.addEventListener('resize', fit)
-    document.fonts?.ready.then(fit)
-    return () => {
-      ro.disconnect()
-      window.removeEventListener('resize', fit)
-    }
-  }, [children, side])
-
-  return (
-    <span
-      ref={ref}
-      style={W}
-      className="inline-block whitespace-nowrap text-[clamp(52px,8.6vw,160px)] font-medium leading-[0.9] tracking-[-0.06em]"
-    >
-      {children}
-    </span>
-  )
-}
-
-function Num({ children }: { children: string }) {
-  return (
-    <span
-      className="text-[clamp(13px,1.1vw,20px)] font-medium leading-[1.27] tracking-[-0.04em]"
-      style={G}
-    >
-      ({children})
-    </span>
-  )
-}
-
-function Desc({ children }: { children: string }) {
-  return (
-    <p
-      className="m-0 max-w-[260px] text-[clamp(14px,1.35vw,20.8px)] font-medium leading-[1.27] tracking-[-0.04em]"
-      style={G}
-    >
-      {children}
-    </p>
-  )
-}
-
 export function Process() {
-  const lastWord = steps[steps.length - 1].right
+  const prefersReducedMotion = useReducedMotion()
 
   return (
-    <section id="process" className="relative w-full py-[clamp(48px,6vw,100px)]">
-      <div className="flex flex-col gap-4">
-        <h2 className="sec-label m-0" style={W}>
-          /Process.
-        </h2>
-        <p className="sec-headline m-0" style={W}>
-          Creative process
-        </p>
+    <section
+      id="process"
+      className="relative w-full overflow-hidden bg-transparent px-[32px] py-[40px] max-[700px]:px-[20px]"
+    >
+      <div className="relative">
+        <Reveal className="relative z-[1]">
+          <p className="sec-label">/Process.</p>
+          <h2 className="sec-headline mt-[22px] mb-[40px] max-[700px]:!text-[28px]">
+            Creative process
+          </h2>
+        </Reveal>
       </div>
 
-      <div className="mt-[clamp(32px,4vw,64px)] w-full border-t border-[#a3a3a31f]">
-        {steps.map((s) => (
-          <div
-            key={s.n}
-            className="flex flex-col gap-3 border-b border-[#a3a3a31f] py-[clamp(12px,1.6vw,28px)] md:grid md:grid-cols-[auto_1fr_auto] md:items-start md:gap-6"
+      {/* Architectural Hairline Poster Grid */}
+      <div className="relative z-[1] border-x border-b border-[rgba(19,19,19,0.17)]">
+        {steps.map((step, idx) => (
+          <motion.div
+            key={step.number}
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{
+              duration: 0.7,
+              delay: idx * 0.08,
+              ease: FRAMER_EASE,
+            }}
+            className="relative px-2 py-2 sm:px-4 sm:py-3"
           >
-            {/* LEFT: word + number (+ optional description and range) */}
-            {s.left ? (
-              <div className="flex items-start gap-2 justify-self-start">
-                <EdgeWord side="left">{s.left}</EdgeWord>
-                <div
-                  className="flex items-start gap-[1.2vw] md:pt-[0.68em]"
-                  style={{ fontSize: BIG }}
-                >
-                  {s.numberSide !== 'right' && <Num>{s.n}</Num>}
-                  {s.leftText && (
-                    <div className="flex flex-col gap-[0.4vw]">
-                      <Desc>{s.leftText}</Desc>
-                      {s.leftExtra && (
-                        <span
-                          className="text-[clamp(14px,1.35vw,20.8px)] font-medium leading-[1.27] tracking-[-0.04em]"
-                          style={W}
-                        >
-                          {s.leftExtra}
-                        </span>
-                      )}
-                    </div>
-                  )}
+            {/* Scroll-drawn top hairline */}
+            <motion.div
+              aria-hidden="true"
+              initial={prefersReducedMotion ? false : { scaleX: 0 }}
+              whileInView={{ scaleX: 1 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{
+                duration: 0.85,
+                delay: idx * 0.08,
+                ease: FRAMER_EASE,
+              }}
+              className="absolute inset-x-0 top-0 h-px origin-left bg-[rgba(19,19,19,0.17)]"
+            />
+
+            <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
+              {step.left ? (
+                <div className="flex items-baseline gap-2">
+                  <span className="text-[clamp(2.75rem,9.8vw,8.25rem)] font-medium leading-[0.86] tracking-[-0.045em] text-[var(--text)]">
+                    {step.left}
+                  </span>
+                  <span className="item-body">({step.number})</span>
                 </div>
-              </div>
-            ) : (
-              <div className="hidden md:block" />
-            )}
+              ) : (
+                <div className="hidden sm:block" />
+              )}
 
-            {/* middle spacer */}
-            <div className="hidden md:block" />
-
-            {/* RIGHT: description (+ number) just before the word */}
-            <div className="flex items-start gap-[1.5vw] justify-self-start md:justify-self-end">
-              {(s.rightText || s.numberSide === 'right') && (
-                <div
-                  className="flex items-start gap-[1.2vw] md:pt-[0.68em]"
-                  style={{ fontSize: BIG }}
-                >
-                  {s.rightText && <Desc>{s.rightText}</Desc>}
-                  {s.numberSide === 'right' && <Num>{s.n}</Num>}
+              {idx === 2 && (
+                <div className="hidden max-w-[170px] flex-col lg:flex">
+                  <span className="item-body">Read it again</span>
+                  <span className="item-body">every step of the craft</span>
+                  <span className="item-title mt-1.5">01 — 04</span>
                 </div>
               )}
-              <EdgeWord side="right">{s.right}</EdgeWord>
-            </div>
-          </div>
-        ))}
-      </div>
 
-      {/* Closing paragraph: left edge lines up with the last right word, sits below the last row */}
-      <div className="flex justify-end pt-[clamp(20px,3vw,48px)]">
-        <div className="w-fit max-w-full">
-          {/* invisible copy of the word only to give the paragraph the same width */}
-          <span
-            aria-hidden
-            className="invisible block h-0 overflow-hidden whitespace-nowrap text-[clamp(52px,8.6vw,160px)] font-medium leading-[0.9] tracking-[-0.06em]"
-          >
-            {lastWord}
-          </span>
-          <p
-            className="m-0 w-0 min-w-full text-left text-[clamp(14px,1.35vw,20.8px)] font-medium leading-[1.27] tracking-[-0.04em]"
-            style={G}
-          >
-            {closing}
-          </p>
-        </div>
+              <div className="ml-auto flex items-baseline gap-2.5 text-right">
+                <span className="item-body hidden max-w-[200px] text-left md:inline-block">
+                  {step.description}
+                </span>
+                {!step.left && (
+                  <span className="item-body">({step.number})</span>
+                )}
+                <span className="text-[clamp(2.75rem,9.8vw,8.25rem)] font-medium leading-[0.86] tracking-[-0.045em] text-[var(--text)]">
+                  {step.right}
+                </span>
+              </div>
+            </div>
+
+            <p className="item-body mt-2 md:hidden">
+              ({step.number}) {step.description}
+            </p>
+          </motion.div>
+        ))}
+
+        <Reveal delay={160} className="border-t border-[rgba(19,19,19,0.17)] px-3 py-8 sm:px-6 md:py-12">
+          <div className="ml-auto max-w-sm">
+            <p className="item-body">
+              Every project moves through deliberate stages—from understanding the core
+              objective and shaping visual direction to refining every detail for lasting
+              impact.
+            </p>
+          </div>
+        </Reveal>
       </div>
     </section>
   )

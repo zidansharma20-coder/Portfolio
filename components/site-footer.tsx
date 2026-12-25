@@ -1,13 +1,16 @@
 'use client'
 
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { motion, useReducedMotion } from 'framer-motion'
 
+const FRAMER_EASE = [0.22, 1, 0.36, 1] as const
 const W = { color: '#fff' }
 
 export function SiteFooter({ profile }: { profile: any }) {
   const [time, setTime] = useState('')
   const wrapRef = useRef<HTMLDivElement>(null)
   const nameRef = useRef<HTMLHeadingElement>(null)
+  const prefersReducedMotion = useReducedMotion()
 
   useEffect(() => {
     const updateClock = () => {
@@ -80,10 +83,16 @@ export function SiteFooter({ profile }: { profile: any }) {
   return (
     <footer
       id="contact"
-      style={{ ['--guide-color' as string]: '#ffffff1a', background: '#131313', color: '#fff' }}
+      style={{ ['--guide-color' as string]: 'rgba(255, 255, 255, 0.1)', background: '#131313', color: '#fff' }}
       className="relative flex w-full flex-col justify-between overflow-x-clip rounded-none border-t border-[#eee] pt-[calc(clamp(48px,6vw,110px)+85px)] pb-[calc(7vw+85px)]"
     >
-      <div className="flex flex-col gap-10 md:flex-row md:justify-between">
+      <motion.div
+        initial={prefersReducedMotion ? false : { opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{ duration: 0.75, ease: FRAMER_EASE }}
+        className="flex flex-col gap-10 md:flex-row md:justify-between"
+      >
         <div>
           <h2
             style={W}
@@ -132,9 +141,16 @@ export function SiteFooter({ profile }: { profile: any }) {
             </a>
           </div>
         </div>
-      </div>
+      </motion.div>
 
-      <div ref={wrapRef} className="mt-[clamp(60px,8vw,120px)] w-full">
+      <motion.div
+        ref={wrapRef}
+        initial={prefersReducedMotion ? false : { opacity: 0, y: 64 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.1 }}
+        transition={{ duration: 0.9, delay: 0.1, ease: FRAMER_EASE }}
+        className="mt-[clamp(60px,8vw,120px)] w-full will-change-transform"
+      >
         <h1
           ref={nameRef}
           style={{ ...W, fontWeight: 400, letterSpacing: '-0.05em' }}
@@ -142,7 +158,7 @@ export function SiteFooter({ profile }: { profile: any }) {
         >
           {name}
         </h1>
-      </div>
+      </motion.div>
     </footer>
   )
 }

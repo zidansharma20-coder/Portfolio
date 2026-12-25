@@ -33,17 +33,22 @@ model Profile {
 }
 
 model Project {
-  id          String @id @default(auto()) @map("_id") @db.ObjectId
-  title       String
-  description String
-  imageUrl    String?
-  link        String?
-  repoUrl     String?
-  tags        String[]
-  year        String?
-  order       Int      @default(0)
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  id            String   @id @default(auto()) @map("_id") @db.ObjectId
+  title         String
+  description   String
+  overview      String?
+  client        String?
+  services      String?
+  ctaLabel      String?
+  imageUrl      String?
+  galleryImages String[]
+  link          String?
+  repoUrl       String?
+  tags          String[]
+  year          String?
+  order         Int      @default(0)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
 }
 
 model Experience {

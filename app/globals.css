@@ -39,9 +39,9 @@
   --muted: #787878;
   --dark: #131313;
   --on-dark: #FFF;
-  --line-light: #a3a3a310;
-  --line-dark: #ffffff0d;
-  --guide-color: #a3a3a310;
+  --line-light: rgba(19, 19, 19, 0.1);
+  --line-dark: rgba(255, 255, 255, 0.1);
+  --guide-color: rgba(19, 19, 19, 0.1);
   --background: var(--bg);
   --foreground: var(--text);
   --card: var(--bg);
@@ -170,9 +170,11 @@ footer::before {
   left: 50%;
   transform: translateX(-50%);
   padding-inline: 97px;
-  background: repeating-linear-gradient(to right, var(--guide-color) 0 1px, transparent 1px 98px) content-box;
-  -webkit-mask-image: repeating-linear-gradient(to bottom, #000 0 3px, transparent 3px 6px);
-  mask-image: repeating-linear-gradient(to bottom, #000 0 3px, transparent 3px 6px);
+  background-image: radial-gradient(circle at 0.75px 2px, var(--guide-color) 0.7px, transparent 0.85px);
+  background-size: 98px 4px;
+  background-repeat: repeat;
+  background-origin: content-box;
+  background-clip: content-box;
 }
 
 @media (max-width: 700px) {
