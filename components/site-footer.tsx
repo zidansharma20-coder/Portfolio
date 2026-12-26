@@ -83,7 +83,7 @@ export function SiteFooter({ profile }: { profile: any }) {
   return (
     <footer
       id="contact"
-      style={{ ['--guide-color' as string]: 'rgba(255, 255, 255, 0.1)', background: '#131313', color: '#fff' }}
+      style={{ ['--guide-color' as string]: 'rgba(255, 255, 255, 0.05)', background: '#131313', color: '#fff' }}
       className="relative flex w-full flex-col justify-between overflow-x-clip rounded-none border-t border-[#eee] pt-[calc(clamp(48px,6vw,110px)+85px)] pb-[calc(7vw+85px)]"
     >
       <motion.div

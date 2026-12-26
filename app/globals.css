@@ -39,9 +39,9 @@
   --muted: #787878;
   --dark: #131313;
   --on-dark: #FFF;
-  --line-light: rgba(19, 19, 19, 0.1);
-  --line-dark: rgba(255, 255, 255, 0.1);
-  --guide-color: rgba(19, 19, 19, 0.1);
+  --line-light: rgba(19, 19, 19, 0.05);
+  --line-dark: rgba(255, 255, 255, 0.05);
+  --guide-color: rgba(19, 19, 19, 0.05);
   --background: var(--bg);
   --foreground: var(--text);
   --card: var(--bg);

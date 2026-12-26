@@ -1,131 +1,103 @@
 'use client'
 
-import { motion, useReducedMotion } from 'framer-motion'
+import { useRef } from 'react'
+import Image from 'next/image'
+import { motion, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion'
 import { Reveal } from '@/components/reveal'
 
-const FRAMER_EASE = [0.22, 1, 0.36, 1] as const
-
-const steps = [
-  {
-    number: '01',
-    left: 'Discover',
-    right: 'Brief',
-    description: 'Understand the idea, audience and objective.',
-  },
-  {
-    number: '02',
-    left: 'Concept',
-    right: 'Direction',
-    description: 'Turn the brief into a strong visual direction.',
-  },
-  {
-    number: '03',
-    left: 'Visualize',
-    right: 'Craft',
-    description: 'Build and refine the visual experience.',
-  },
-  {
-    number: '04',
-    left: '',
-    right: 'Deliver',
-    description: 'Create polished, purposeful final work.',
-  },
+// size = % of image width, duration = seconds per turn
+const ORBITS = [
+  { size: 36, opacity: 0.32, duration: 28, start: 20, dir: 1 },
+  { size: 44, opacity: 0.25, duration: 40, start: 150, dir: -1 },
+  { size: 52, opacity: 0.19, duration: 54, start: 260, dir: 1 },
+  { size: 60, opacity: 0.14, duration: 70, start: 75, dir: -1 },
+  { size: 67, opacity: 0.1, duration: 85, start: 200, dir: 1 },
+  { size: 74, opacity: 0.06, duration: 100, start: 320, dir: -1 },
 ]
+// softens the rings near the heading and the next section
+const FADE = 'linear-gradient(to bottom, transparent 0%, black 15%, black 72%, transparent 90%)'
 
 export function Process() {
+  const sectionRef = useRef<HTMLElement>(null)
   const prefersReducedMotion = useReducedMotion()
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start end', 'end end'],
+  })
+
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 90,
+    damping: 22,
+    mass: 0.5,
+  })
+
+  const y = useTransform(smoothProgress, [0, 1], [110, 0])
+  const scale = useTransform(smoothProgress, [0, 1], [0.92, 1])
+  const rotate = useTransform(smoothProgress, [0, 1], [-2.5, 0])
+  const opacity = useTransform(smoothProgress, [0, 0.35], [0.7, 1])
 
   return (
     <section
+      ref={sectionRef}
       id="process"
-      className="relative w-full overflow-hidden bg-transparent px-[32px] py-[40px] max-[700px]:px-[20px]"
+      className="relative w-full overflow-hidden bg-transparent px-[32px] pt-[40px] pb-0 max-[700px]:px-[20px]"
     >
-      <div className="relative">
-        <Reveal className="relative z-[1]">
-          <p className="sec-label">/Process.</p>
-          <h2 className="sec-headline mt-[22px] mb-[40px] max-[700px]:!text-[28px]">
-            Creative process
-          </h2>
-        </Reveal>
-      </div>
+      <Reveal className="relative z-[2]">
+        <p className="sec-label">/Process.</p>
+        <h2 className="sec-headline mt-[22px] mb-0 max-[700px]:!text-[28px]">
+          Creative process
+        </h2>
+      </Reveal>
 
-      {/* Architectural Hairline Poster Grid */}
-      <div className="relative z-[1] border-x border-b border-[rgba(19,19,19,0.17)]">
-        {steps.map((step, idx) => (
+      <div className="relative z-[1] mx-auto flex w-full max-w-[1320px] justify-center">
+        <div className="w-full mt-[24px] -mb-[14%] md:-mt-[2%] md:translate-x-[10%]">
           <motion.div
-            key={step.number}
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={{
-              duration: 0.7,
-              delay: idx * 0.08,
-              ease: FRAMER_EASE,
-            }}
-            className="relative px-2 py-2 sm:px-4 sm:py-3"
+            style={
+              prefersReducedMotion
+                ? undefined
+                : { y, scale, rotate, opacity, transformOrigin: 'bottom center' }
+            }
+            className="relative w-full will-change-transform"
           >
-            {/* Scroll-drawn top hairline */}
-            <motion.div
+            {/* Orbits: behind the laptop, moving with it */}
+            <div
               aria-hidden="true"
-              initial={prefersReducedMotion ? false : { scaleX: 0 }}
-              whileInView={{ scaleX: 1 }}
-              viewport={{ once: true, amount: 0.15 }}
-              transition={{
-                duration: 0.85,
-                delay: idx * 0.08,
-                ease: FRAMER_EASE,
-              }}
-              className="absolute inset-x-0 top-0 h-px origin-left bg-[rgba(19,19,19,0.17)]"
-            />
-
-            <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
-              {step.left ? (
-                <div className="flex items-baseline gap-2">
-                  <span className="text-[clamp(2.75rem,9.8vw,8.25rem)] font-medium leading-[0.86] tracking-[-0.045em] text-[var(--text)]">
-                    {step.left}
-                  </span>
-                  <span className="item-body">({step.number})</span>
+              className="pointer-events-none absolute inset-0"
+              style={{ maskImage: FADE, WebkitMaskImage: FADE }}
+            >
+              {ORBITS.map((o) => (
+                <div
+                  key={o.size}
+                  className="absolute left-[37%] top-[37%] aspect-square -translate-x-1/2 -translate-y-1/2"
+                  style={{ width: `${o.size}%` }}
+                >
+                  <motion.div
+                    className="relative h-full w-full rounded-full border"
+                    style={{ borderColor: `rgba(20, 20, 20, ${o.opacity})` }}
+                    initial={{ rotate: o.start }}
+                    animate={prefersReducedMotion ? undefined : { rotate: o.start + 360 * o.dir }}
+                    transition={{ duration: o.duration, ease: 'linear', repeat: Infinity }}
+                  >
+                    <span
+                      className="absolute left-1/2 top-0 h-[7px] w-[7px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#f08038]"
+                      style={{ opacity: Math.min(1, o.opacity * 3.5) }}
+                    />
+                  </motion.div>
                 </div>
-              ) : (
-                <div className="hidden sm:block" />
-              )}
-
-              {idx === 2 && (
-                <div className="hidden max-w-[170px] flex-col lg:flex">
-                  <span className="item-body">Read it again</span>
-                  <span className="item-body">every step of the craft</span>
-                  <span className="item-title mt-1.5">01 — 04</span>
-                </div>
-              )}
-
-              <div className="ml-auto flex items-baseline gap-2.5 text-right">
-                <span className="item-body hidden max-w-[200px] text-left md:inline-block">
-                  {step.description}
-                </span>
-                {!step.left && (
-                  <span className="item-body">({step.number})</span>
-                )}
-                <span className="text-[clamp(2.75rem,9.8vw,8.25rem)] font-medium leading-[0.86] tracking-[-0.045em] text-[var(--text)]">
-                  {step.right}
-                </span>
-              </div>
+              ))}
             </div>
 
-            <p className="item-body mt-2 md:hidden">
-              ({step.number}) {step.description}
-            </p>
+            <Image
+              src="/images/process-laptop.png"
+              alt="Laptop held by two hands showing four steps: research and insights, concept development, visual design, prototyping and testing"
+              width={1304}
+              height={1024}
+              sizes="(max-width: 1320px) 100vw, 1320px"
+              className="relative block h-auto w-full select-none translate-x-[4%]"
+            />
           </motion.div>
-        ))}
-
-        <Reveal delay={160} className="border-t border-[rgba(19,19,19,0.17)] px-3 py-8 sm:px-6 md:py-12">
-          <div className="ml-auto max-w-sm">
-            <p className="item-body">
-              Every project moves through deliberate stages—from understanding the core
-              objective and shaping visual direction to refining every detail for lasting
-              impact.
-            </p>
-          </div>
-        </Reveal>
+        </div>
       </div>
     </section>
   )
