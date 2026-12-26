@@ -179,16 +179,16 @@ export function Experience({ items = [] }: { items?: ExperienceItem[] }) {
                   {/* Scroll-drawn bottom hairline */}
                   <motion.div
                     aria-hidden="true"
-                    initial={prefersReducedMotion ? false : { scaleX: 0 }}
-                    whileInView={{ scaleX: 1 }}
-                    viewport={{ once: true, amount: 0.15 }}
+                    initial={prefersReducedMotion ? false : { width: '1px' }}
+                    whileInView={{ width: '100%' }}
+                    viewport={{ once: true }}
                     transition={{
                       duration: 0.85,
                       delay: Math.min(idx * 0.08, 0.32),
                       ease: FRAMER_EASE,
                     }}
-                    className="absolute inset-x-0 bottom-0 h-px origin-left transition-[background-color,transform] duration-[180ms] ease-out"
-                    style={{ backgroundColor: lineColor }}
+                    className="absolute bottom-0 left-0 h-0 border-t-2 border-solid transition-colors duration-[180ms] ease-out"
+                    style={{ borderColor: lineColor }}
                   />
                 </div>
 
