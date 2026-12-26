@@ -15,6 +15,9 @@ const END_AT = 0.12 // boxes are fully in place when the grid's top edge reaches
 const TRAVEL = 0.6 // how far below its final spot a column starts, in screen heights
 const DELAY = [0.24, 0.12, 0, 0.12, 0.24] // how late each column starts (center first)
 const MAX_DELAY = 0.24
+const AUTO_FINISH_AT = 0.8 // once scroll reaches 80%, the final 20% runs as a time-based tween independent of scroll
+const AUTO_RESET_AT = 0.72 // scrolling back above 72% re-engages scroll tracking
+const AUTO_DURATION = 450 // ms for the automatic final 20% completion
 const SMOOTHING = 0.16 // 0.08 = floaty and slow, 0.25 = snappy
 
 const GAP = 'clamp(6px,1vw,16px)'
@@ -73,6 +76,9 @@ export function Showcase({ projects = [] }: { projects?: ShowcaseProject[] }) {
     let endScroll = 1 // scroll position where they are fully in place
     let listening = false
     let idleTimer: ReturnType<typeof setTimeout> | undefined
+    let autoDone = reduce // latches true at 80% so the final 20% finishes on its own timer
+    let autoStart = 0
+    let autoFrom = 0
     let target = reduce ? 1 : 0
     let current = target
 
@@ -99,10 +105,38 @@ export function Showcase({ projects = [] }: { projects?: ShowcaseProject[] }) {
     // reads only window.scrollY, which is cheap, so scrolling never forces a layout
     const readTarget = () => {
       if (reduce) return
-      target = clamp01((window.scrollY - startScroll) / (endScroll - startScroll))
+      const scrollP = clamp01((window.scrollY - startScroll) / (endScroll - startScroll))
+      if (!autoDone && scrollP >= AUTO_FINISH_AT) {
+        autoDone = true
+        autoStart = performance.now()
+        autoFrom = current
+        target = 1
+      } else if (autoDone && scrollP < AUTO_RESET_AT) {
+        autoDone = false
+        autoStart = 0
+        target = scrollP
+      } else if (!autoDone) {
+        target = scrollP
+      }
     }
 
     const tick = (now: number) => {
+      // Final 20%: pure time-based tween from autoFrom -> 1, completely independent of scroll
+      if (autoDone && autoStart) {
+        const t = clamp01((now - autoStart) / AUTO_DURATION)
+        current = autoFrom + (1 - autoFrom) * easeOut(t)
+        apply(current)
+        if (t >= 1) {
+          current = 1
+          autoStart = 0
+          raf = 0
+          last = 0
+          return
+        }
+        raf = requestAnimationFrame(tick)
+        return
+      }
+
       const dt = last ? Math.min(now - last, 50) : 16.7
       last = now
       const k = 1 - Math.pow(1 - SMOOTHING, dt / 16.7) // same feel at 60Hz and 120Hz
@@ -189,7 +223,7 @@ export function Showcase({ projects = [] }: { projects?: ShowcaseProject[] }) {
     <section
       id="showcase"
       aria-label="Selected visuals"
-      className="relative w-full pt-[clamp(28px,3.5vw,64px)] pb-[clamp(48px,6vw,100px)]"
+      className="relative w-full pt-[clamp(56px,7vw,128px)] pb-[clamp(48px,6vw,100px)]"
     >
       {/* clips the bottom edge so columns rise out of it instead of sliding over the next section */}
       <div ref={wrap} className="overflow-hidden">
