@@ -22,7 +22,7 @@ function splitPeriod(period: string): [string, string | null] {
 }
 
 export function Experience({ items = [] }: { items?: ExperienceItem[] }) {
-  const [activeIndex, setActiveIndex] = useState(0)
+  const [activeIndex, setActiveIndex] = useState(-1)
   const [canHover, setCanHover] = useState(true)
   const rowRefs = useRef<(HTMLElement | null)[]>([])
   const prefersReducedMotion = useReducedMotion()
@@ -31,25 +31,46 @@ export function Experience({ items = [] }: { items?: ExperienceItem[] }) {
     const hoverQuery = window.matchMedia('(hover: hover)')
     setCanHover(hoverQuery.matches)
 
-    if (hoverQuery.matches || items.length === 0) return
+    if (items.length === 0) return
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            const idx = Number((entry.target as HTMLElement).dataset.index)
-            if (!Number.isNaN(idx)) setActiveIndex(idx)
-          }
+    let raf = 0
+
+    const updateActiveByScroll = () => {
+      raf = 0
+      const focusY = window.innerHeight * 0.5
+      let closestIdx = -1
+      let minDist = Infinity
+
+      rowRefs.current.forEach((el, idx) => {
+        if (!el) return
+        const rect = el.getBoundingClientRect()
+        // Do not highlight any row until it reaches the 50% screen threshold
+        if (idx === 0 && rect.top > focusY) return
+        if (rect.top > focusY && closestIdx === -1) return
+        const center = rect.top + rect.height / 2
+        const dist = Math.abs(center - focusY)
+        if (dist < minDist) {
+          minDist = dist
+          closestIdx = idx
         }
-      },
-      { rootMargin: '-45% 0px -45% 0px', threshold: 0 },
-    )
+      })
 
-    rowRefs.current.forEach((el) => {
-      if (el) observer.observe(el)
-    })
+      setActiveIndex((prev) => (prev === closestIdx ? prev : closestIdx))
+    }
 
-    return () => observer.disconnect()
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(updateActiveByScroll)
+    }
+
+    updateActiveByScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll, { passive: true })
+
+    return () => {
+      if (raf) cancelAnimationFrame(raf)
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+    }
   }, [items.length])
 
   return (
@@ -68,7 +89,7 @@ export function Experience({ items = [] }: { items?: ExperienceItem[] }) {
       </motion.h2>
 
       {items.length === 0 ? (
-        <div className="border-y border-[rgba(19,19,19,0.35)] py-10 text-[clamp(12px,0.85vw,16px)] !text-[#787878]">
+        <div className="border-y border-[rgba(19,19,19,0.2)] py-10 text-[clamp(12px,0.85vw,16px)] !text-[rgba(19,19,19,0.4)]">
           No experience entries added yet. Add roles from the admin dashboard.
         </div>
       ) : (
@@ -76,8 +97,9 @@ export function Experience({ items = [] }: { items?: ExperienceItem[] }) {
           {items.map((item, idx) => {
             const isActive = idx === activeIndex
             const [startDate, endDate] = splitPeriod(item.period)
-            const textColor = isActive ? '#131313' : '#787878'
-            const lineColor = isActive ? '#131313' : 'rgba(19,19,19,0.35)'
+            const textColor = isActive ? '#131313' : 'rgba(19, 19, 19, 0.28)'
+            const lineColor = isActive ? '#131313' : 'rgba(19, 19, 19, 0.14)'
+            const tickColor = isActive ? '#131313' : 'rgba(19, 19, 19, 0.18)'
 
             return (
               <motion.article
@@ -102,16 +124,22 @@ export function Experience({ items = [] }: { items?: ExperienceItem[] }) {
                 {/* Header Row with left-to-right animated bottom line */}
                 <div className="relative pb-[18px]">
                   <div
-                    className="grid grid-cols-1 items-center gap-y-1.5 text-[clamp(14px,1.06vw,20px)] uppercase leading-[20px] tracking-[-0.04em] transition-[color] duration-200 min-[700px]:grid-cols-[309fr_925fr_616fr] min-[700px]:gap-y-0"
+                    className="grid grid-cols-1 items-center gap-y-1.5 text-[clamp(14px,1.06vw,20px)] uppercase leading-[20px] tracking-[-0.04em] transition-colors duration-[180ms] ease-out min-[700px]:grid-cols-[309fr_925fr_616fr] min-[700px]:gap-y-0"
                     style={{ color: textColor }}
                   >
                     {/* Date cell */}
                     <div className="flex flex-wrap items-center gap-[28px] tabular-nums">
-                      <span className="transition-colors duration-200" style={{ color: textColor }}>
+                      <span
+                        className="transition-colors duration-[180ms] ease-out"
+                        style={{ color: textColor }}
+                      >
                         {startDate}
                       </span>
                       {endDate && (
-                        <span className="transition-colors duration-200" style={{ color: textColor }}>
+                        <span
+                          className="transition-colors duration-[180ms] ease-out"
+                          style={{ color: textColor }}
+                        >
                           {endDate}
                         </span>
                       )}
@@ -121,10 +149,11 @@ export function Experience({ items = [] }: { items?: ExperienceItem[] }) {
                     <div className="relative flex items-center min-[700px]:pl-[26px]">
                       <span
                         aria-hidden="true"
-                        className="hidden h-[25px] w-px shrink-0 bg-[rgba(19,19,19,0.5)] min-[700px]:absolute min-[700px]:left-0 min-[700px]:top-1/2 min-[700px]:block min-[700px]:-translate-y-1/2"
+                        className="hidden h-[25px] w-px shrink-0 transition-colors duration-[180ms] ease-out min-[700px]:absolute min-[700px]:left-0 min-[700px]:top-1/2 min-[700px]:block min-[700px]:-translate-y-1/2"
+                        style={{ backgroundColor: tickColor }}
                       />
                       <h3
-                        className="m-0 text-[inherit] font-normal uppercase leading-[20px] tracking-[-0.04em] transition-colors duration-200"
+                        className="m-0 text-[inherit] font-normal uppercase leading-[20px] tracking-[-0.04em] transition-colors duration-[180ms] ease-out"
                         style={{ color: textColor }}
                       >
                         {item.role}
@@ -135,10 +164,11 @@ export function Experience({ items = [] }: { items?: ExperienceItem[] }) {
                     <div className="relative flex items-center min-[700px]:pl-[26px]">
                       <span
                         aria-hidden="true"
-                        className="hidden h-[25px] w-px shrink-0 bg-[rgba(19,19,19,0.5)] min-[700px]:absolute min-[700px]:left-0 min-[700px]:top-1/2 min-[700px]:block min-[700px]:-translate-y-1/2"
+                        className="hidden h-[25px] w-px shrink-0 transition-colors duration-[180ms] ease-out min-[700px]:absolute min-[700px]:left-0 min-[700px]:top-1/2 min-[700px]:block min-[700px]:-translate-y-1/2"
+                        style={{ backgroundColor: tickColor }}
                       />
                       <span
-                        className="transition-colors duration-200"
+                        className="transition-colors duration-[180ms] ease-out"
                         style={{ color: textColor }}
                       >
                         {item.company}
@@ -157,7 +187,7 @@ export function Experience({ items = [] }: { items?: ExperienceItem[] }) {
                       delay: Math.min(idx * 0.08, 0.32),
                       ease: FRAMER_EASE,
                     }}
-                    className="absolute inset-x-0 bottom-0 h-px origin-left transition-[background-color] duration-200"
+                    className="absolute inset-x-0 bottom-0 h-px origin-left transition-[background-color,transform] duration-[180ms] ease-out"
                     style={{ backgroundColor: lineColor }}
                   />
                 </div>
@@ -168,10 +198,11 @@ export function Experience({ items = [] }: { items?: ExperienceItem[] }) {
                   <div className="relative pl-0 min-[700px]:pl-[26px]">
                     <span
                       aria-hidden="true"
-                      className="hidden h-[23px] w-px bg-[rgba(19,19,19,0.5)] min-[700px]:absolute min-[700px]:left-0 min-[700px]:top-0 min-[700px]:block"
+                      className="hidden h-[23px] w-px transition-colors duration-[180ms] ease-out min-[700px]:absolute min-[700px]:left-0 min-[700px]:top-0 min-[700px]:block"
+                      style={{ backgroundColor: tickColor }}
                     />
                     <p
-                      className="m-0 text-[clamp(12px,0.85vw,16px)] font-normal leading-[22.5px] tracking-[-0.04em] transition-colors duration-200"
+                      className="m-0 text-[clamp(12px,0.85vw,16px)] font-normal leading-[22.5px] tracking-[-0.04em] transition-colors duration-[180ms] ease-out"
                       style={{ color: textColor }}
                     >
                       {item.description}
