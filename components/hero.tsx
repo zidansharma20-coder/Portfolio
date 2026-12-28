@@ -89,7 +89,6 @@ export function Hero({ profile }: { profile?: any }) {
     offset: ['start start', 'end start'],
   })
 
-  const imgY = useTransform(scrollYProgress, [0, 1], ['0%', '8%'])
   const headlineY = useTransform(scrollYProgress, [0, 1], [0, -56])
   const headlineOpacity = useTransform(scrollYProgress, [0, 0.72], [1, 0.15])
 
@@ -120,14 +119,10 @@ export function Hero({ profile }: { profile?: any }) {
       style={{ ['--guide-color' as string]: '#a3a3a31f', color: '#fff' }}
       className="relative flex min-h-[100svh] w-full flex-col justify-end overflow-hidden px-5 py-10 md:px-10 min-[1200px]:px-[72px]"
     >
-      <motion.img
+      <img
         src="/hero.jpg"
         alt=""
-        initial={reduce ? false : { scale: 1.05 }}
-        animate={{ scale: 1 }}
-        transition={{ duration: 1.35, ease: FRAMER_EASE }}
-        style={reduce ? undefined : { y: imgY }}
-        className="absolute inset-0 -z-10 h-full w-full object-cover will-change-transform"
+        className="absolute inset-0 -z-10 h-full w-full object-cover"
       />
 
       {/* Header (logo + menus) */}

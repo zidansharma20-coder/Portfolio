@@ -9,11 +9,9 @@ export type StatItem = {
   label: string
 }
 
-/* Tuning — same scroll-driven rise as Showcase, finishing in half the scroll distance/time */
-const START_AT = 0.92 // starts rising when top of #about hits 92% of viewport height
-const END_AT = 0.62 // fully settled when top of #about hits 62% of viewport height (short, fast range)
-const TRAVEL = 0.26 // vertical rise in screen heights
-const SMOOTHING = 0.28 // ~2x faster than Showcase
+/* Tuning — one-time smooth upward rise triggered when entering viewport */
+const TRAVEL = 0.52 // vertical rise in screen heights
+const DURATION = 1400 // ms for the full glide
 
 const CHANCE = 45 // % of word gaps that get extra space (0-100)
 const MIN_EXTRA = 0.2 // smallest extra gap, in em
@@ -67,78 +65,68 @@ export function Stats({
   profile?: any
 }) {
   const sectionRef = useRef<HTMLElement>(null)
+  const labelRef = useRef<HTMLParagraphElement>(null)
   const contentRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     const section = sectionRef.current
+    const labelEl = labelRef.current
     const el = contentRef.current
     if (!section || !el) return
 
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const setTransform = (px: number) => {
+      const transform = `translate3d(0, ${px}px, 0)`
+      el.style.transform = transform
+      if (labelEl) labelEl.style.transform = transform
+    }
+
+    if (reduce) {
+      setTransform(0)
+      return
+    }
+
+    const startOffset = window.innerHeight * TRAVEL
+    setTransform(startOffset)
+
     let raf = 0
-    let last = 0
-    let vh = window.innerHeight
-    let startScroll = 0
-    let endScroll = 1
-    let target = reduce ? 1 : 0
-    let current = target
+    let played = false
 
-    const apply = (p: number) => {
-      el.style.transform = `translate3d(0, ${(1 - easeOut(p)) * vh * TRAVEL}px, 0)`
-    }
+    const playOnce = () => {
+      if (played) return
+      played = true
+      const startTime = performance.now()
+      const from = window.innerHeight * TRAVEL
 
-    const measure = () => {
-      vh = window.innerHeight
-      const top = section.getBoundingClientRect().top + window.scrollY
-      startScroll = top - START_AT * vh
-      endScroll = Math.max(startScroll + 1, top - END_AT * vh)
-    }
-
-    const readTarget = () => {
-      if (reduce) return
-      target = clamp01((window.scrollY - startScroll) / (endScroll - startScroll))
-    }
-
-    const tick = (now: number) => {
-      const dt = last ? Math.min(now - last, 50) : 16.7
-      last = now
-      const k = 1 - Math.pow(1 - SMOOTHING, dt / 16.7)
-      current += (target - current) * k
-
-      if (Math.abs(target - current) < 0.0005) {
-        current = target
-        apply(current)
-        raf = 0
-        last = 0
-        return
+      const tick = (now: number) => {
+        const t = clamp01((now - startTime) / DURATION)
+        setTransform((1 - easeOut(t)) * from)
+        if (t < 1) {
+          raf = requestAnimationFrame(tick)
+        } else {
+          setTransform(0)
+          raf = 0
+        }
       }
-      apply(current)
+
       raf = requestAnimationFrame(tick)
     }
 
-    const onScroll = () => {
-      readTarget()
-      if (!raf) raf = requestAnimationFrame(tick)
-    }
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          playOnce()
+          io.disconnect()
+        }
+      },
+      { threshold: 0.05 },
+    )
 
-    const onResize = () => {
-      measure()
-      readTarget()
-      if (!raf) raf = requestAnimationFrame(tick)
-    }
-
-    measure()
-    readTarget()
-    current = target
-    apply(current)
-
-    window.addEventListener('scroll', onScroll, { passive: true })
-    window.addEventListener('resize', onResize)
+    io.observe(section)
 
     return () => {
       if (raf) cancelAnimationFrame(raf)
-      window.removeEventListener('scroll', onScroll)
-      window.removeEventListener('resize', onResize)
+      io.disconnect()
     }
   }, [])
 
@@ -153,10 +141,14 @@ export function Stats({
     <section
       ref={sectionRef}
       id="about"
-      className="flex w-full flex-col items-start justify-between gap-[32px] bg-transparent px-[20px] pt-[48px] pb-[24px] text-[#131313] min-[900px]:flex-row min-[900px]:gap-0 min-[900px]:px-[48px] min-[900px]:pt-[90px] min-[900px]:pb-[24px]"
+      className="flex w-full flex-col items-start justify-between gap-[32px] bg-transparent px-[20px] pt-[48px] pb-[48px] text-[#131313] min-[900px]:flex-row min-[900px]:gap-0 min-[900px]:px-[48px] min-[900px]:pt-[90px] min-[900px]:pb-[96px]"
       aria-label="About"
     >
-      <p className="m-0 shrink-0 text-[32px] font-medium leading-none tracking-[-0.04em] text-[#131313]">
+      <p
+        ref={labelRef}
+        className="m-0 shrink-0 text-[32px] font-medium leading-none tracking-[-0.04em] text-[#131313] will-change-transform"
+        style={{ transform: 'translate3d(0, 0px, 0)' }}
+      >
         /About.
       </p>
 
