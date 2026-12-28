@@ -9,16 +9,17 @@ export type StatItem = {
   label: string
 }
 
-/* Tuning — one-time smooth upward rise triggered when entering viewport */
+/* Tuning — delayed one-time upward glide with gradual exponential deceleration */
 const TRAVEL = 0.52 // vertical rise in screen heights
-const DURATION = 1400 // ms for the full glide
+const DURATION = 4200 // ms for the full silky settle
 
 const CHANCE = 45 // % of word gaps that get extra space (0-100)
 const MIN_EXTRA = 0.2 // smallest extra gap, in em
 const MAX_EXTRA = 0.9 // largest extra gap, in em
 
 const clamp01 = (n: number) => Math.min(1, Math.max(0, n))
-const easeOut = (t: number) => 1 - Math.pow(1 - t, 3)
+// Releases cleanly, then feathers down progressively slower into rest
+const easeOutGradual = (t: number) => 1 - Math.pow(1 - t, 6)
 
 /* Same input always gives the same output, so server and browser match */
 function extraGap(block: number, line: number, word: number) {
@@ -108,7 +109,7 @@ export function Stats({
 
       const tick = (now: number) => {
         const t = clamp01((now - startTime) / DURATION)
-        setTransform((1 - easeOut(t)) * from)
+        setTransform((1 - easeOutGradual(t)) * from)
         if (t < 1) {
           raf = requestAnimationFrame(tick)
         } else {
@@ -134,7 +135,8 @@ export function Stats({
         playOnce()
         io.disconnect()
       },
-      { threshold: 0.05 },
+      // Start slightly earlier (~16% of the viewport shows #about before rising)
+      { rootMargin: '0px 0px -16% 0px', threshold: 0.01 },
     )
 
     io.observe(section)
