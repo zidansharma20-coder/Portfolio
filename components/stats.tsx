@@ -11,7 +11,7 @@ export type StatItem = {
 
 /* Tuning — delayed one-time upward glide with gradual exponential deceleration */
 const TRAVEL = 0.52 // vertical rise in screen heights
-const DURATION = 4200 // ms for the full silky settle
+const DURATION = 2100 // ms for the full silky settle
 
 const CHANCE = 45 // % of word gaps that get extra space (0-100)
 const MIN_EXTRA = 0.2 // smallest extra gap, in em
