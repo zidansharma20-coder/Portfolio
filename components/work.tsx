@@ -113,7 +113,7 @@ export function Work({ initialProjects = [] }: { initialProjects?: Project[] }) 
         </motion.div>
       </div>
 
-      <div className="relative z-[1] mx-auto grid w-full max-w-[1377px] grid-cols-2 gap-[16px] max-[700px]:grid-cols-1">
+      <div className="relative z-[1] grid w-full grid-cols-2 gap-[16px] max-[700px]:grid-cols-1">
         {projects.map((project, idx) => {
           const categoryLabel =
             project.category?.trim() ||

@@ -11,7 +11,7 @@ export default async function AdminLayout({
   const session = await getServerSession(authOptions)
 
   return (
-    <div className="min-h-screen bg-neutral-950 text-white flex flex-col md:flex-row">
+    <div className="admin-panel min-h-screen bg-neutral-950 text-white flex flex-col md:flex-row">
       {session && (
         <aside className="w-full md:w-64 bg-neutral-900 border-r border-neutral-800 p-6 flex flex-col gap-6">
           <div className="font-bold text-xl tracking-tight">Admin Dashboard</div>

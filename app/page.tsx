@@ -9,8 +9,7 @@ import { Showcase } from '@/components/showcase'
 import { SiteFooter } from '@/components/site-footer'
 import prisma from '@/lib/prisma'
 
-export const dynamic = 'force-dynamic'
-export const revalidate = 0
+export const revalidate = 60
 
 export default async function Page() {
   const [dbProjects, dbExperiences, dbBrands, dbStats, profile] = await Promise.all([

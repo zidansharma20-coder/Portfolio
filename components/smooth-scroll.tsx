@@ -2,9 +2,11 @@
 
 import {
   createContext,
+  useCallback,
   useContext,
   useEffect,
-  useState,
+  useMemo,
+  useRef,
   type ReactNode,
 } from 'react'
 import Lenis from 'lenis'
@@ -26,21 +28,21 @@ export function useSmoothScroll() {
 }
 
 export function SmoothScroll({ children }: { children: ReactNode }) {
-  const [lenis, setLenis] = useState<Lenis | null>(null)
+  const lenisRef = useRef<Lenis | null>(null)
 
   useEffect(() => {
     const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
     if (mediaQuery.matches) return
 
     const instance = new Lenis({
-      lerp: 0.09,
+      lerp: 0.1,
       smoothWheel: true,
       syncTouch: false,
       wheelMultiplier: 1,
       anchors: { offset: HEADER_OFFSET },
     })
 
-    setLenis(instance)
+    lenisRef.current = instance
 
     let rafId = 0
     const raf = (time: number) => {
@@ -52,13 +54,13 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
     return () => {
       cancelAnimationFrame(rafId)
       instance.destroy()
-      setLenis(null)
+      lenisRef.current = null
     }
   }, [])
 
-  const scrollTo = (target: string | number | HTMLElement, offset = HEADER_OFFSET) => {
-    if (lenis) {
-      lenis.scrollTo(target, { offset })
+  const scrollTo = useCallback((target: string | number | HTMLElement, offset = HEADER_OFFSET) => {
+    if (lenisRef.current) {
+      lenisRef.current.scrollTo(target, { offset })
       return
     }
 
@@ -70,10 +72,20 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
     } else {
       target.scrollIntoView({ behavior: 'auto' })
     }
-  }
+  }, [])
+
+  const value = useMemo(
+    () => ({
+      get lenis() {
+        return lenisRef.current
+      },
+      scrollTo,
+    }),
+    [scrollTo],
+  )
 
   return (
-    <SmoothScrollContext.Provider value={{ lenis, scrollTo }}>
+    <SmoothScrollContext.Provider value={value}>
       {children}
     </SmoothScrollContext.Provider>
   )

@@ -73,19 +73,27 @@ html {
   overflow-x: clip;
 }
 
-body,
-h1,
-h2,
-h3,
-h4,
-h5,
-h6,
-p,
-a,
-button {
-  font-family: var(--font-main), system-ui, sans-serif;
-  color: var(--text);
-  font-weight: 500;
+@layer base {
+  body,
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  p,
+  a,
+  button {
+    font-family: var(--font-main), system-ui, sans-serif;
+    color: var(--text);
+    font-weight: 500;
+  }
+}
+
+.admin-panel {
+  --text: #ffffff;
+  --muted: #a3a3a3;
+  color-scheme: dark;
 }
 
 body {

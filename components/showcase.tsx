@@ -45,7 +45,7 @@ function Tile({ project }: { project: ShowcaseProject | null }) {
       <img
         src={project.image}
         alt=""
-        loading="eager"
+        loading="lazy"
         decoding="async"
         draggable={false}
         className={ZOOM}
@@ -166,10 +166,16 @@ export function Showcase({ projects = [] }: { projects?: ShowcaseProject[] }) {
       }, 140)
     }
 
+    let decoded = false
+    let resizeRaf = 0
     const onResize = () => {
-      measure()
-      readTarget()
-      if (!raf) raf = requestAnimationFrame(tick)
+      if (resizeRaf) return
+      resizeRaf = requestAnimationFrame(() => {
+        resizeRaf = 0
+        measure()
+        readTarget()
+        if (!raf) raf = requestAnimationFrame(tick)
+      })
     }
 
     // the scroll listener only runs while the grid is near the screen
@@ -177,6 +183,12 @@ export function Showcase({ projects = [] }: { projects?: ShowcaseProject[] }) {
       ([entry]) => {
         if (entry.isIntersecting && !listening) {
           listening = true
+          if (!decoded) {
+            decoded = true
+            el.querySelectorAll('img').forEach((img) => {
+              img.decode?.().catch(() => {})
+            })
+          }
           measure()
           onScroll()
           window.addEventListener('scroll', onScroll, { passive: true })
@@ -198,18 +210,14 @@ export function Showcase({ projects = [] }: { projects?: ShowcaseProject[] }) {
     apply(current)
     io.observe(el)
 
-    // re-measure if the page above changes height (fonts, images, window resize)
+    // re-measure only on viewport resize or showcase size change (never on every body mutation)
     const ro = new ResizeObserver(onResize)
-    ro.observe(document.body)
-    window.addEventListener('resize', onResize)
-
-    // decode the images ahead of time so they don't stutter the first time they appear
-    el.querySelectorAll('img').forEach((img) => {
-      img.decode?.().catch(() => {})
-    })
+    if (section) ro.observe(section)
+    window.addEventListener('resize', onResize, { passive: true })
 
     return () => {
       if (raf) cancelAnimationFrame(raf)
+      if (resizeRaf) cancelAnimationFrame(resizeRaf)
       if (idleTimer) clearTimeout(idleTimer)
       el.style.pointerEvents = ''
       io.disconnect()
@@ -223,7 +231,7 @@ export function Showcase({ projects = [] }: { projects?: ShowcaseProject[] }) {
     <section
       id="showcase"
       aria-label="Selected visuals"
-      className="relative w-full pt-[clamp(56px,7vw,128px)] pb-[clamp(48px,6vw,100px)]"
+      className="relative w-full pt-[clamp(48px,6vw,100px)] pb-[clamp(48px,6vw,100px)]"
     >
       {/* clips the bottom edge so columns rise out of it instead of sliding over the next section */}
       <div ref={wrap} className="overflow-hidden">

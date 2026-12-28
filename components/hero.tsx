@@ -122,6 +122,8 @@ export function Hero({ profile }: { profile?: any }) {
       <img
         src="/hero.jpg"
         alt=""
+        fetchPriority="high"
+        decoding="sync"
         className="absolute inset-0 -z-10 h-full w-full object-cover"
       />
 
