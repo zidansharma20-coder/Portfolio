@@ -1,7 +1,23 @@
+'use client'
+
+import { useRef } from 'react'
+import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
+
 const W = { color: '#fff' }
 const FEATURES = '"blwf" 1, "cv09" 1, "cv03" 1, "cv04" 1, "cv11" 1'
+const FRAMER_EASE = [0.22, 1, 0.36, 1] as const
 
-function NavLink({ href, children, arrow, external }: { href: string; children: React.ReactNode; arrow?: boolean; external?: boolean }) {
+function NavLink({
+  href,
+  children,
+  arrow,
+  external,
+}: {
+  href: string
+  children: React.ReactNode
+  arrow?: boolean
+  external?: boolean
+}) {
   return (
     <a
       href={href}
@@ -10,7 +26,10 @@ function NavLink({ href, children, arrow, external }: { href: string; children: 
       style={W}
     >
       <span className="relative block overflow-hidden">
-        <span className="block transition-transform duration-300 group-hover:-translate-y-full" style={W}>
+        <span
+          className="block transition-transform duration-300 group-hover:-translate-y-full"
+          style={W}
+        >
           {children}
         </span>
         <span
@@ -33,7 +52,47 @@ function NavLink({ href, children, arrow, external }: { href: string; children: 
   )
 }
 
+function MaskedWord({
+  children,
+  delay,
+  className,
+  style,
+  reduce,
+}: {
+  children: React.ReactNode
+  delay: number
+  className?: string
+  style?: React.CSSProperties
+  reduce: boolean
+}) {
+  return (
+    <span className="inline-block overflow-hidden align-top">
+      <motion.span
+        initial={reduce ? false : { y: '108%', opacity: 0 }}
+        animate={{ y: '0%', opacity: 1 }}
+        transition={{ duration: 0.9, delay, ease: FRAMER_EASE }}
+        className={`inline-block ${className ?? ''}`}
+        style={style}
+      >
+        {children}
+      </motion.span>
+    </span>
+  )
+}
+
 export function Hero({ profile }: { profile?: any }) {
+  const sectionRef = useRef<HTMLElement>(null)
+  const reduce = Boolean(useReducedMotion())
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start start', 'end start'],
+  })
+
+  const imgY = useTransform(scrollYProgress, [0, 1], ['0%', '8%'])
+  const headlineY = useTransform(scrollYProgress, [0, 1], [0, -56])
+  const headlineOpacity = useTransform(scrollYProgress, [0, 0.72], [1, 0.15])
+
   const name = profile?.name?.trim() ? profile.name : 'Zidan Sharma'
 
   const socials: { label: string; href: string }[] = []
@@ -56,60 +115,104 @@ export function Hero({ profile }: { profile?: any }) {
 
   return (
     <section
+      ref={sectionRef}
       id="hero"
       style={{ ['--guide-color' as string]: '#a3a3a31f', color: '#fff' }}
       className="relative flex min-h-[100svh] w-full flex-col justify-end overflow-hidden px-5 py-10 md:px-10 min-[1200px]:px-[72px]"
     >
-      <img src="/hero.jpg" alt="" className="absolute inset-0 -z-10 h-full w-full object-cover" />
+      <motion.img
+        src="/hero.jpg"
+        alt=""
+        initial={reduce ? false : { scale: 1.05 }}
+        animate={{ scale: 1 }}
+        transition={{ duration: 1.35, ease: FRAMER_EASE }}
+        style={reduce ? undefined : { y: imgY }}
+        className="absolute inset-0 -z-10 h-full w-full object-cover will-change-transform"
+      />
 
       {/* Header (logo + menus) */}
       <header className="absolute inset-x-0 top-0 z-10 grid grid-cols-1 px-5 pt-10 md:grid-cols-2 md:px-10 min-[1200px]:px-[72px]">
         <p
           style={{ ...W, fontFeatureSettings: FEATURES }}
-          className="text-[22px] font-medium leading-[1.2em] tracking-[-0.04em]"
+          className="overflow-hidden text-[22px] font-medium leading-[1.2em] tracking-[-0.04em]"
         >
-          {name}©
+          <motion.span
+            initial={reduce ? false : { y: '105%', opacity: 0 }}
+            animate={{ y: '0%', opacity: 1 }}
+            transition={{ duration: 0.75, delay: 0.08, ease: FRAMER_EASE }}
+            className="inline-block"
+            style={W}
+          >
+            {name}©
+          </motion.span>
         </p>
 
         <div className={`hidden gap-3 md:flex ${navText}`}>
-          <nav className="flex flex-1 flex-col gap-1">
+          <motion.nav
+            initial={reduce ? false : { y: 14, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ duration: 0.7, delay: 0.14, ease: FRAMER_EASE }}
+            className="flex flex-1 flex-col gap-1"
+          >
             {nav.map((l) => (
               <NavLink key={l.label} href={l.href}>
                 {l.label}
               </NavLink>
             ))}
-          </nav>
-          <nav className="flex flex-1 flex-col gap-1">
+          </motion.nav>
+          <motion.nav
+            initial={reduce ? false : { y: 14, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ duration: 0.7, delay: 0.22, ease: FRAMER_EASE }}
+            className="flex flex-1 flex-col gap-1"
+          >
             {services.map((s) => (
               <NavLink key={s} href="#works">
                 {s}
               </NavLink>
             ))}
-          </nav>
-          <nav className="flex max-w-[128px] flex-1 flex-col gap-1">
+          </motion.nav>
+          <motion.nav
+            initial={reduce ? false : { y: 14, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ duration: 0.7, delay: 0.3, ease: FRAMER_EASE }}
+            className="flex max-w-[128px] flex-1 flex-col gap-1"
+          >
             {socials.map((s) => (
               <NavLink key={s.label} href={s.href} arrow external>
                 {s.label}
               </NavLink>
             ))}
-          </nav>
+          </motion.nav>
         </div>
       </header>
 
-      {/* Container: fills the space inside the padding (1352 x 562.4 on your screen) */}
+      {/* Container: fills the space inside the padding */}
       <div className="relative z-[1] flex flex-1 flex-col items-center justify-between">
         <div className="min-h-[40px] w-full" />
 
-        {/* Mid: headline */}
-        <div className="flex w-full flex-col items-center gap-[2px] md:flex-row md:justify-between md:gap-0">
+        {/* Mid: headline with masked word reveal + subtle scroll drift */}
+        <motion.div
+          style={reduce ? undefined : { y: headlineY, opacity: headlineOpacity }}
+          className="flex w-full flex-col items-center gap-[2px] will-change-transform md:flex-row md:justify-between md:gap-0"
+        >
           <h1
-            style={{ ...W, fontWeight: 500, letterSpacing: '-0.06em', fontFeatureSettings: FEATURES }}
-            className={`${bigText} md:flex-1 text-left`}
+            style={{
+              ...W,
+              fontWeight: 500,
+              letterSpacing: '-0.06em',
+              fontFeatureSettings: FEATURES,
+            }}
+            className={`${bigText} text-left md:flex-1`}
           >
-            Bold design
+            <MaskedWord delay={0.22} reduce={reduce} style={W}>
+              Bold design
+            </MaskedWord>
           </h1>
           <div className="flex items-center gap-[18px] md:flex-1 md:justify-end">
-            <span
+            <MaskedWord
+              delay={0.36}
+              reduce={reduce}
               style={{
                 ...W,
                 fontFamily: "'Instrument Serif', Georgia, 'Times New Roman', serif",
@@ -120,29 +223,54 @@ export function Hero({ profile }: { profile?: any }) {
               className={bigText}
             >
               real
-            </span>
-            <span
-              style={{ ...W, fontWeight: 500, letterSpacing: '-0.06em', fontFeatureSettings: FEATURES }}
+            </MaskedWord>
+            <MaskedWord
+              delay={0.44}
+              reduce={reduce}
+              style={{
+                ...W,
+                fontWeight: 500,
+                letterSpacing: '-0.06em',
+                fontFeatureSettings: FEATURES,
+              }}
               className={bigText}
             >
               impact.
-            </span>
+            </MaskedWord>
           </div>
-        </div>
+        </motion.div>
 
-        {/* Bottom */}
-        <div className={`flex w-full flex-col items-start justify-between gap-4 md:flex-row md:items-end ${small}`} style={{ fontFeatureSettings: FEATURES }}>
-          <div className="w-[272px] max-w-full">
-            <p style={W}>Content <strong style={{ ...W, fontWeight: 700 }}>Creator</strong></p>
-            <p style={W}>Graphic &amp; Web <strong style={{ ...W, fontWeight: 700 }}>Designer</strong></p>
+        {/* Bottom metadata */}
+        <div
+          className={`flex w-full flex-col items-start justify-between gap-4 md:flex-row md:items-end ${small}`}
+          style={{ fontFeatureSettings: FEATURES }}
+        >
+          <motion.div
+            initial={reduce ? false : { y: 16, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ duration: 0.75, delay: 0.5, ease: FRAMER_EASE }}
+            className="w-[272px] max-w-full"
+          >
             <p style={W}>
-              Powered by <strong style={{ ...W, fontWeight: 700 }}>curiosity (and a lot of coffee)</strong>
+              Content <strong style={{ ...W, fontWeight: 700 }}>Creator</strong>
             </p>
-          </div>
-          <div className="flex flex-col items-start md:items-end">
+            <p style={W}>
+              Graphic &amp; Web <strong style={{ ...W, fontWeight: 700 }}>Designer</strong>
+            </p>
+            <p style={W}>
+              Powered by{' '}
+              <strong style={{ ...W, fontWeight: 700 }}>curiosity (and a lot of coffee)</strong>
+            </p>
+          </motion.div>
+          <motion.div
+            initial={reduce ? false : { y: 16, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ duration: 0.75, delay: 0.58, ease: FRAMER_EASE }}
+            className="flex flex-col items-start md:items-end"
+          >
             <p style={W}>Made by</p>
             <p style={{ ...W, fontWeight: 700 }}>{name}</p>
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>
