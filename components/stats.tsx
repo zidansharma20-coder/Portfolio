@@ -86,6 +86,14 @@ export function Stats({
       return
     }
 
+    // If the user is already scrolled past/inside #about (e.g. scrolling up from below),
+    // keep it completely still in its final position with zero animation.
+    const initialRect = section.getBoundingClientRect()
+    if (initialRect.top < window.innerHeight * 0.5) {
+      setTransform(0)
+      return
+    }
+
     const startOffset = window.innerHeight * TRAVEL
     setTransform(startOffset)
 
@@ -114,10 +122,17 @@ export function Stats({
 
     const io = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
-          playOnce()
+        if (!entry.isIntersecting) return
+        // Scrolling up from below: snap straight to rest and stay still
+        if (entry.boundingClientRect.top < 0) {
+          played = true
+          setTransform(0)
           io.disconnect()
+          return
         }
+        // Scrolling down from above: play the one-time upward glide
+        playOnce()
+        io.disconnect()
       },
       { threshold: 0.05 },
     )
