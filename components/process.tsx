@@ -64,7 +64,7 @@ export function Process() {
             <div
               aria-hidden="true"
               className="pointer-events-none absolute inset-0"
-              style={{ maskImage: FADE, WebkitMaskImage: FADE }}
+              style={{ maskImage: FADE, WebkitMaskImage: FADE, contain: 'layout style paint' }}
             >
               {ORBITS.map((o) => (
                 <div
@@ -73,7 +73,7 @@ export function Process() {
                   style={{ width: `${o.size}%` }}
                 >
                   <motion.div
-                    className="relative h-full w-full rounded-full border"
+                    className="relative h-full w-full rounded-full border will-change-transform"
                     style={{ borderColor: `rgba(20, 20, 20, ${o.opacity})` }}
                     initial={{ rotate: o.start }}
                     animate={prefersReducedMotion ? undefined : { rotate: o.start + 360 * o.dir }}
@@ -89,11 +89,13 @@ export function Process() {
             </div>
 
             <Image
-              src="/images/process-laptop.png"
+              src="/images/process-laptop.webp"
               alt="Laptop held by two hands showing four steps: research and insights, concept development, visual design, prototyping and testing"
               width={1304}
               height={1024}
               sizes="(max-width: 1320px) 100vw, 1320px"
+              loading="lazy"
+              decoding="async"
               className="relative block h-auto w-full select-none translate-x-[4%]"
             />
           </motion.div>
