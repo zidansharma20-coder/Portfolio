@@ -18,8 +18,8 @@ const MIN_EXTRA = 0.2 // smallest extra gap, in em
 const MAX_EXTRA = 0.9 // largest extra gap, in em
 
 const clamp01 = (n: number) => Math.min(1, Math.max(0, n))
-// Releases cleanly, then feathers down progressively slower into rest
-const easeOutGradual = (t: number) => 1 - Math.pow(1 - t, 6)
+// Deeper gradual deceleration: moves smoothly early, coasts noticeably slower into rest
+const easeOutGradual = (t: number) => (t === 1 ? 1 : 1 - Math.pow(2, -10 * t))
 
 /* Same input always gives the same output, so server and browser match */
 function extraGap(block: number, line: number, word: number) {
@@ -135,8 +135,8 @@ export function Stats({
         playOnce()
         io.disconnect()
       },
-      // Start slightly earlier (~16% of the viewport shows #about before rising)
-      { rootMargin: '0px 0px -16% 0px', threshold: 0.01 },
+      // Trigger slightly later (~22% of the viewport shows #about before rising)
+      { rootMargin: '0px 0px -22% 0px', threshold: 0.01 },
     )
 
     io.observe(section)
