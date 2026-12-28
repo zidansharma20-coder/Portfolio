@@ -140,6 +140,8 @@ export function Work({ initialProjects = [] }: { initialProjects?: Project[] }) 
                     alt={project.title}
                     fill
                     sizes="(max-width: 700px) 100vw, 50vw"
+                    loading="lazy"
+                    decoding="async"
                     className="block transform-gpu object-cover transition-transform duration-[1000ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
                     unoptimized
                   />

@@ -22,7 +22,7 @@ export function Brands({ items = [] }: { items?: BrandItem[] }) {
             No brand logos added yet. Upload logos from the admin dashboard.
           </div>
         ) : (
-          <div className="relative overflow-hidden py-2">
+          <div className="relative overflow-hidden py-2" style={{ contain: 'layout paint' }}>
             <div className="animate-brands-marquee flex w-max items-center gap-4 will-change-transform hover:[animation-play-state:paused]">
               {track.map((brand, idx) => (
                 <div
@@ -36,6 +36,8 @@ export function Brands({ items = [] }: { items?: BrandItem[] }) {
                       alt={brand.name}
                       fill
                       sizes="176px"
+                      loading="lazy"
+                      decoding="async"
                       className="object-contain grayscale transition-all duration-300 ease-out group-hover:grayscale-0"
                       unoptimized
                     />

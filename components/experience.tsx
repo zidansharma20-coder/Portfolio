@@ -24,16 +24,19 @@ function splitPeriod(period: string): [string, string | null] {
 export function Experience({ items = [] }: { items?: ExperienceItem[] }) {
   const [activeIndex, setActiveIndex] = useState(-1)
   const [canHover, setCanHover] = useState(true)
+  const sectionRef = useRef<HTMLElement>(null)
   const rowRefs = useRef<(HTMLElement | null)[]>([])
   const prefersReducedMotion = useReducedMotion()
 
   useEffect(() => {
+    const section = sectionRef.current
     const hoverQuery = window.matchMedia('(hover: hover)')
     setCanHover(hoverQuery.matches)
 
-    if (items.length === 0) return
+    if (!section || items.length === 0) return
 
     let raf = 0
+    let listening = false
 
     const updateActiveByScroll = () => {
       raf = 0
@@ -44,7 +47,6 @@ export function Experience({ items = [] }: { items?: ExperienceItem[] }) {
       rowRefs.current.forEach((el, idx) => {
         if (!el) return
         const rect = el.getBoundingClientRect()
-        // Do not highlight any row until it reaches the 50% screen threshold
         if (idx === 0 && rect.top > focusY) return
         if (rect.top > focusY && closestIdx === -1) return
         const center = rect.top + rect.height / 2
@@ -62,12 +64,27 @@ export function Experience({ items = [] }: { items?: ExperienceItem[] }) {
       if (!raf) raf = requestAnimationFrame(updateActiveByScroll)
     }
 
-    updateActiveByScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    window.addEventListener('resize', onScroll, { passive: true })
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting && !listening) {
+          listening = true
+          updateActiveByScroll()
+          window.addEventListener('scroll', onScroll, { passive: true })
+          window.addEventListener('resize', onScroll, { passive: true })
+        } else if (!entry.isIntersecting && listening) {
+          listening = false
+          window.removeEventListener('scroll', onScroll)
+          window.removeEventListener('resize', onScroll)
+        }
+      },
+      { rootMargin: '30% 0px 30% 0px' },
+    )
+
+    io.observe(section)
 
     return () => {
       if (raf) cancelAnimationFrame(raf)
+      io.disconnect()
       window.removeEventListener('scroll', onScroll)
       window.removeEventListener('resize', onScroll)
     }
@@ -75,6 +92,7 @@ export function Experience({ items = [] }: { items?: ExperienceItem[] }) {
 
   return (
     <section
+      ref={sectionRef}
       id="experience"
       className="w-full rounded-none bg-transparent px-[16px] py-[40px] shadow-none"
     >
