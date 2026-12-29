@@ -101,7 +101,7 @@ export function Experience({ items = [] }: { items?: ExperienceItem[] }) {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.3 }}
         transition={{ duration: 0.7, ease: FRAMER_EASE }}
-        className="mb-[32px] text-[clamp(24px,2.1vw,32px)] font-normal leading-none tracking-[-0.04em] !text-[#131313]"
+        className="sec-label mb-[41px]"
       >
         /Experience.
       </motion.h2>
@@ -146,16 +146,16 @@ export function Experience({ items = [] }: { items?: ExperienceItem[] }) {
                     style={{ color: textColor }}
                   >
                     {/* Date cell */}
-                    <div className="flex flex-wrap items-center gap-[28px] tabular-nums">
+                    <div className="flex flex-wrap items-center gap-[28px] font-bold tabular-nums">
                       <span
-                        className="transition-colors duration-[180ms] ease-out"
+                        className="font-bold transition-colors duration-[180ms] ease-out"
                         style={{ color: textColor }}
                       >
                         {startDate}
                       </span>
                       {endDate && (
                         <span
-                          className="transition-colors duration-[180ms] ease-out"
+                          className="font-bold transition-colors duration-[180ms] ease-out"
                           style={{ color: textColor }}
                         >
                           {endDate}
@@ -171,7 +171,7 @@ export function Experience({ items = [] }: { items?: ExperienceItem[] }) {
                         style={{ backgroundColor: tickColor }}
                       />
                       <h3
-                        className="m-0 text-[inherit] font-normal uppercase leading-[20px] tracking-[-0.04em] transition-colors duration-[180ms] ease-out"
+                        className="m-0 text-[inherit] font-bold uppercase leading-[20px] tracking-[-0.04em] transition-colors duration-[180ms] ease-out"
                         style={{ color: textColor }}
                       >
                         {item.role}
@@ -186,7 +186,7 @@ export function Experience({ items = [] }: { items?: ExperienceItem[] }) {
                         style={{ backgroundColor: tickColor }}
                       />
                       <span
-                        className="transition-colors duration-[180ms] ease-out"
+                        className="font-bold transition-colors duration-[180ms] ease-out"
                         style={{ color: textColor }}
                       >
                         {item.company}
