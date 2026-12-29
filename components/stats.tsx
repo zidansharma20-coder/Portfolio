@@ -1,6 +1,6 @@
 'use client'
 
-import { Fragment, useEffect, useRef } from 'react'
+import { useEffect, useRef } from 'react'
 
 export type StatItem = {
   id?: string
@@ -13,50 +13,9 @@ export type StatItem = {
 const TRAVEL = 0.52 // vertical rise in screen heights
 const DURATION = 2100 // ms for the full silky settle
 
-const CHANCE = 45 // % of word gaps that get extra space (0-100)
-const MIN_EXTRA = 0.2 // smallest extra gap, in em
-const MAX_EXTRA = 0.9 // largest extra gap, in em
-
 const clamp01 = (n: number) => Math.min(1, Math.max(0, n))
 // Deeper gradual deceleration: moves smoothly early, coasts noticeably slower into rest
 const easeOutGradual = (t: number) => (t === 1 ? 1 : 1 - Math.pow(2, -10 * t))
-
-/* Same input always gives the same output, so server and browser match */
-function extraGap(block: number, line: number, word: number) {
-  const h =
-    (Math.imul(block + 1, 73856093) ^
-      Math.imul(line + 1, 83492791) ^
-      Math.imul(word + 1, 19349663)) >>>
-    0
-  if (h % 100 >= CHANCE) return 0
-  const t = ((h >>> 8) % 100) / 100
-  return Number((MIN_EXTRA + t * (MAX_EXTRA - MIN_EXTRA)).toFixed(2))
-}
-
-function SpacedText({ text, block }: { text: string; block: number }) {
-  const lines = text.split(/\r?\n/)
-  return (
-    <>
-      {lines.map((line, l) => {
-        const words = line.trim().split(/\s+/).filter(Boolean)
-        return (
-          <Fragment key={l}>
-            {words.map((w, i) => {
-              const extra = i < words.length - 1 ? extraGap(block, l, i) : 0
-              return (
-                <Fragment key={i}>
-                  <span style={extra ? { marginRight: `${extra}em` } : undefined}>{w}</span>
-                  {i < words.length - 1 ? ' ' : null}
-                </Fragment>
-              )
-            })}
-            {l < lines.length - 1 ? <br /> : null}
-          </Fragment>
-        )
-      })}
-    </>
-  )
-}
 
 export function Stats({
   items = [],
@@ -174,14 +133,30 @@ export function Stats({
         className="flex w-full max-w-[750px] flex-col will-change-transform"
         style={{ transform: 'translate3d(0, 0px, 0)' }}
       >
-        <div className="flex flex-col gap-[20px]">
-          <p className="m-0 whitespace-pre-line text-left text-[24px] font-medium leading-[1.1] tracking-[-0.06em] text-[#131313] min-[900px]:text-justify min-[900px]:text-[40px]">
-            <SpacedText text={headline} block={0} />
-          </p>
+        <div className="flex flex-col gap-[24px]">
+          {headline
+            .split(/\r?\n\s*\r?\n/)
+            .filter((p: string) => p.trim())
+            .map((paragraph: string, idx: number) => (
+              <p
+                key={`h-${idx}`}
+                className="m-0 whitespace-pre-line text-left text-[24px] font-medium leading-[1.12] tracking-[-0.04em] text-[#131313] min-[900px]:text-justify min-[900px]:[text-align-last:left] min-[900px]:text-[40px]"
+              >
+                {paragraph.trim()}
+              </p>
+            ))}
 
-          <p className="m-0 whitespace-pre-line text-left text-[24px] font-medium leading-[1.1] tracking-[-0.06em] text-[#131313] min-[900px]:text-justify min-[900px]:text-[40px]">
-            <SpacedText text={subtext} block={1} />
-          </p>
+          {subtext
+            .split(/\r?\n\s*\r?\n/)
+            .filter((p: string) => p.trim())
+            .map((paragraph: string, idx: number) => (
+              <p
+                key={`s-${idx}`}
+                className="m-0 whitespace-pre-line text-left text-[24px] font-medium leading-[1.12] tracking-[-0.04em] text-[#131313] min-[900px]:text-justify min-[900px]:[text-align-last:left] min-[900px]:text-[40px]"
+              >
+                {paragraph.trim()}
+              </p>
+            ))}
         </div>
 
         <a
