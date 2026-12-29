@@ -96,7 +96,7 @@ export function Work({ initialProjects = [] }: { initialProjects?: Project[] }) 
   return (
     <section
       id="work"
-      className="relative w-full overflow-hidden bg-transparent px-[32px] py-[40px] max-[700px]:px-[20px]"
+      className="relative w-full overflow-hidden bg-transparent px-[32px] pt-[40px] pb-[clamp(48px,6vw,100px)] max-[700px]:px-[20px]"
     >
       <div className="relative">
         <motion.div

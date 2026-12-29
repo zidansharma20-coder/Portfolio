@@ -1,14 +1,8 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
-import { Inter } from 'next/font/google'
+import '@fontsource-variable/inter'
 import { SmoothScroll } from '@/components/smooth-scroll'
 import './globals.css'
-
-const inter = Inter({
-  subsets: ['latin'],
-  weight: ['400', '500'],
-  variable: '--font-main',
-})
 
 export const metadata: Metadata = {
   title: 'Zidan Sharma — Visualizer',
@@ -28,7 +22,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className={inter.variable}>
+    <html lang="en" style={{ '--font-main': "'Inter Variable', sans-serif" } as React.CSSProperties}>
       <body className="relative antialiased">
         <SmoothScroll>
           {children}

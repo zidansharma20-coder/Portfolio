@@ -231,7 +231,7 @@ export function Showcase({ projects = [] }: { projects?: ShowcaseProject[] }) {
     <section
       id="showcase"
       aria-label="Selected visuals"
-      className="relative w-full pt-[clamp(48px,6vw,100px)] pb-[clamp(48px,6vw,100px)]"
+      className="relative w-full pt-[clamp(48px,6vw,100px)] pb-[clamp(44px,5vw,76px)]"
     >
       {/* clips the bottom edge so columns rise out of it instead of sliding over the next section */}
       <div ref={wrap} className="overflow-hidden">

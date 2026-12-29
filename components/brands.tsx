@@ -175,7 +175,7 @@ export function Brands({ items = [] }: { items?: BrandItem[] }) {
     <section
       ref={sectionRef}
       id="brands"
-      className="relative w-full bg-transparent py-[clamp(44px,5vw,76px)]"
+      className="relative w-full bg-transparent pt-[40px] pb-[clamp(44px,5vw,76px)]"
       aria-label="Brands I've designed for"
     >
       {/* Top metadata header matching other section headings */}
