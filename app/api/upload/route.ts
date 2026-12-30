@@ -1,11 +1,11 @@
 import { NextResponse } from "next/server"
 import { getServerSession } from "next-auth/next"
 import { authOptions } from "@/lib/auth"
-import { mkdir, writeFile } from "node:fs/promises"
+import { put } from "@vercel/blob"
 import path from "node:path"
 import crypto from "node:crypto"
 
-const MAX_FILE_SIZE_BYTES = 5 * 1024 * 1024 // 5 MB
+const MAX_FILE_SIZE_BYTES = 4 * 1024 * 1024 // 4 MB
 
 const ALLOWED_TYPES: Record<string, string> = {
   "image/jpeg": ".jpg",
@@ -45,16 +45,10 @@ export async function POST(request: Request) {
 
     if (file.size > MAX_FILE_SIZE_BYTES) {
       return NextResponse.json(
-        { error: "File is too large. Maximum allowed size is 5 MB." },
+        { error: "File is too large. Maximum allowed size is 4 MB." },
         { status: 400 },
       )
     }
-
-    const buffer = Buffer.from(await file.arrayBuffer())
-
-    // Save locally under public/uploads with a sanitized unique filename
-    const uploadDir = path.join(process.cwd(), "public", "uploads")
-    await mkdir(uploadDir, { recursive: true })
 
     const baseName = path
       .basename(file.name || "image", ext)
@@ -64,14 +58,16 @@ export async function POST(request: Request) {
       .replace(/^-|-$/g, "")
       .slice(0, 40) || "image"
 
-    const uniqueName = `${baseName}-${Date.now()}-${crypto.randomBytes(4).toString("hex")}${mappedExt}`
-    const targetPath = path.join(uploadDir, uniqueName)
+    const uniqueName = `uploads/${baseName}-${Date.now()}-${crypto.randomBytes(4).toString("hex")}${mappedExt}`
 
-    await writeFile(targetPath, buffer)
+    const blob = await put(uniqueName, file, {
+      access: "public",
+      contentType: file.type,
+    })
 
     return NextResponse.json({
-      url: `/uploads/${uniqueName}`,
-      name: uniqueName,
+      url: blob.url,
+      name: blob.pathname,
       size: file.size,
       type: file.type,
     })

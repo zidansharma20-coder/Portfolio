@@ -115,7 +115,7 @@ export function ImageUpload({
           </button>
         )}
 
-        <span className="text-xs text-neutral-500">JPG, PNG, WebP (max 5 MB)</span>
+        <span className="text-xs text-neutral-500">JPG, PNG, WebP (max 4 MB)</span>
       </div>
 
       {error && <p className="text-xs text-red-400">{error}</p>}
